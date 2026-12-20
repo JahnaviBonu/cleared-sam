@@ -3,802 +3,834 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cleared | Readiness proof of concept</title>
-<meta name="claude:search" content="A working proof of concept called Cleared, a readiness app for new hires in healthcare claims work. A versioned rulebook drives generated practice claims, rule-based scoring, a search-based tutor, trainer flags and supervisor release decisions, with a guided tour and an ROI calculator. Also called a product prototype, onboarding readiness demo or PM case submission.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Cleared | SAM case submission, Jahnavi Bonu</title>
+<meta name="claude:search" content="A case submission for Sagility's SAM programme built around Cleared, a working readiness app for new hires in healthcare claims work. It has a short thesis with ranked features, a working prototype where you answer practice claims, assign practice as a trainer and approve release as a supervisor, and an adjustable 12-month ROI model. Also called a PM case study, product prototype or onboarding readiness demo.">
 <style>
-:root{color-scheme:light dark;
- --bg:light-dark(#f4f5f6,#0f1215);--card:light-dark(#ffffff,#171b1f);--ink:light-dark(#111418,#e9ecef);--soft:light-dark(#4d5660,#a8b0b9);--mute:light-dark(#727b85,#8a939c);
- --rule:light-dark(#e3e6e9,#272d33);--fill:light-dark(#eef0f2,#20262b);
- --go:light-dark(#0b6e5a,#4fc7a5);--gobg:light-dark(#e7f4f0,#12281f);--warn:light-dark(#9a5b00,#f0b35b);--warnbg:light-dark(#fdf3e3,#2b2112);--bad:light-dark(#b42318,#f1857a);--badbg:light-dark(#fdeeec,#2d1a18);
- --btn:light-dark(#111418,#e9ecef);--btnink:light-dark(#ffffff,#111418)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+ --bg:#f5f6f7;--card:#ffffff;--ink:#14181d;--soft:#4a535d;--mute:#6f7883;--rule:#e2e5e9;--fill:#eef0f2;
+ --go:#0b6e5a;--gobg:#e5f3ee;--warn:#8a5300;--warnbg:#fdf2df;--bad:#b42318;--badbg:#fdecea;--blue:#1f4fa8;--bluebg:#e9effa}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
 button{font:inherit;color:inherit}
-h1,h2,h3{margin:0;line-height:1.15}
+h1,h2,h3,h4{margin:0;line-height:1.2}
 p{margin:0}
-.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
-
-/* top bar */
-.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.01em;background:none;border:0;cursor:pointer;padding:6px 0}
-.mark{width:26px;height:26px;border-radius:7px;background:var(--go);display:grid;place-items:center}
-.mark svg{width:15px;height:15px}
-.brand small{font-weight:600;font-size:12px;color:var(--mute)}
-nav.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-nav.tabs button{flex:none;background:none;border:0;padding:0 12px;min-height:60px;font-size:14.5px;font-weight:700;color:var(--soft);cursor:pointer;border-bottom:2px solid transparent}
-nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
-@media (max-width:640px){.top .wrap{gap:0}nav.tabs{margin-left:0;width:100%;border-top:1px solid var(--rule)}nav.tabs button{min-height:46px;flex:1}}
-.page{display:none;padding:28px 0 60px}
-.page.on{display:block}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--go);outline-offset:2px}
-
-/* shared */
-.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);font-weight:700;font-size:15px;cursor:pointer}
-.btn.go{background:var(--go);border-color:var(--go);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
-.btn:disabled{opacity:.4;cursor:default}
-.lbl{font-size:12.5px;font-weight:700;color:var(--mute)}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--fill);color:var(--soft)}
-.pill.go{background:var(--gobg);color:var(--go)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
 .mute{color:var(--mute)}.soft{color:var(--soft)}
-.sm{font-size:14px}.xs{font-size:12.5px}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
-th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-size:12.5px;color:var(--mute);font-weight:700}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0}
+.sm{font-size:15px}.xs{font-size:13.5px}
+button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
-/* landing */
-.hero{padding:34px 0 10px;text-align:center}
-.hero h1{font-size:clamp(38px,7vw,64px);letter-spacing:-.025em}
-.hero .tag{font-size:clamp(17px,2.4vw,21px);color:var(--soft);max-width:34ch;margin:14px auto 0;line-height:1.45}
-.hero .by{margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:34px auto 30px;max-width:820px}
-.stat{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px;text-align:left}
-.stat b{display:block;font-size:clamp(24px,3.6vw,32px);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.stat span{font-size:13.5px;color:var(--soft)}
-@media (max-width:640px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:baseline;gap:12px}.stat b{min-width:120px}}
-.cta{display:flex;flex-direction:column;align-items:center;gap:12px}
-.cta .btn{min-height:54px;padding:0 30px;font-size:16.5px}
+/* header + nav */
+header.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;background:none;border:0;padding:8px 0;cursor:pointer}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--go);display:grid;place-items:center;flex:none}
+.brand small{font-weight:600;font-size:12.5px;color:var(--mute)}
+nav.main{display:flex;margin-left:auto;gap:4px}
+nav.main button{background:none;border:0;border-bottom:3px solid transparent;min-height:58px;padding:0 12px;font-size:15px;font-weight:700;color:var(--soft);cursor:pointer}
+nav.main button[aria-current=page]{color:var(--ink);border-color:var(--go)}
+nav.main button .ic{display:none}
+@media (max-width:720px){
+  nav.main{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;background:var(--card);border-top:1px solid var(--rule);gap:0;padding-bottom:env(safe-area-inset-bottom)}
+  nav.main button{flex:1;min-height:60px;border-bottom:0;border-top:3px solid transparent;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px}
+  nav.main button[aria-current=page]{border-color:var(--go);color:var(--go)}
+  nav.main button .ic{display:block;font-size:18px;line-height:1}
+  body{padding-bottom:76px}
+}
+.page{display:none;padding:22px 0 48px}
+.page.on{display:block}
 
-/* demo */
-.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.prog{display:flex;gap:5px;flex:1;min-width:160px;max-width:360px}
-.prog i{flex:1;height:5px;border-radius:3px;background:var(--rule)}
-.prog i.done{background:var(--go)}.prog i.cur{background:var(--ink)}
-.who{display:flex;align-items:center;gap:10px}
-.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--fill)}
-.av.l{background:#dcefe9;color:#0b6e5a}.av.t{background:#fbe9cf;color:#7a4700}.av.s{background:#dfe6f5;color:#1f3e86}
-.hint{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--go);border-radius:12px;padding:14px 16px;margin-bottom:16px}
-.hint b{display:block;font-size:16px}
-.hint p{color:var(--soft);font-size:14.5px;margin-top:2px}
-.screen{min-height:340px}
-.dnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
-.claim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:14px 0}
-.claim div{background:var(--card);padding:10px 12px;font-size:14px}
-.claim span{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
-.claim .hl{background:var(--warnbg)}
-@media (max-width:700px){.claim{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (max-width:640px){.opts{grid-template-columns:1fr}}
-.opt{text-align:left;border:1.5px solid var(--rule);background:var(--card);border-radius:10px;padding:13px 14px;min-height:54px;cursor:pointer;font-size:15px;font-weight:600}
-.opt:hover:not(:disabled){border-color:var(--ink)}
+/* basics */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.stack>*+*{margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:11px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:16px;cursor:pointer;text-align:center}
+.btn.go{background:var(--go);border-color:var(--go)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--rule)}
+.btn.wide{width:100%}
+.btn:disabled{background:var(--fill);border-color:var(--fill);color:var(--mute);cursor:default}
+.link{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;min-height:44px;padding:0 4px;font-size:15px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.01em}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--fill);color:var(--soft);white-space:nowrap}
+.pill.go{background:var(--gobg);color:var(--go)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
+h2.t{font-size:clamp(24px,4vw,30px);margin-bottom:6px}
+.lead{font-size:17px;color:var(--soft);max-width:60ch}
+details.more{border-top:1px solid var(--rule);margin-top:14px;padding-top:4px}
+details.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style-position:inside}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:720px){.two,.three{grid-template-columns:1fr}}
+
+/* home */
+.hero{padding:22px 0 6px}
+.hero h1{font-size:clamp(36px,8vw,56px);letter-spacing:-.02em}
+.hero .tag{font-size:clamp(18px,3vw,21px);color:var(--soft);margin-top:10px;max-width:36ch;line-height:1.45}
+.who4{margin-top:12px;font-size:15px;color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.num{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.num b{display:block;font-size:clamp(24px,4vw,30px);letter-spacing:-.01em}
+.num span{font-size:14px;color:var(--soft)}
+@media (max-width:720px){.nums{grid-template-columns:1fr}.num{display:flex;align-items:baseline;gap:12px}.num b{min-width:118px;font-size:24px}}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.part{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;text-align:left;cursor:pointer;min-height:44px}
+.part b{display:block;font-size:16px}.part span{font-size:14px;color:var(--soft)}
+@media (max-width:720px){.parts{grid-template-columns:1fr}}
+
+/* thesis */
+.sec{margin-top:26px}
+.sec h3{font-size:19px;margin-bottom:10px}
+ol.plain,ul.plain{margin:0;padding-left:20px}
+ol.plain li,ul.plain li{margin:6px 0}
+.conf-list .item{padding:12px 0;border-bottom:1px solid var(--rule)}
+.conf-list .item:last-child{border-bottom:0}
+.conf-list b{display:block}
+.conf-list .so{color:var(--go);font-weight:600;font-size:15px;margin-top:2px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}
+.flow div{background:var(--fill);border-radius:10px;padding:12px;font-size:14px}
+.flow div b{display:block;font-size:15px;margin-bottom:2px}
+.flow div.k{background:var(--go);color:#fff}
+@media (max-width:720px){.flow{grid-template-columns:1fr}.flow div{position:relative}}
+.feat{display:grid;grid-template-columns:46px 1fr;gap:12px}
+.feat .rk{width:40px;height:40px;border-radius:50%;background:var(--go);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+.feat h4{font-size:17px;margin:6px 0 8px}
+.feat dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:15px}
+.feat dt{font-weight:700;color:var(--mute)}.feat dd{margin:0}
+@media (max-width:520px){.feat dl{grid-template-columns:1fr;gap:0}.feat dd{margin-bottom:8px}}
+.jr{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.jr:last-child{border-bottom:0}
+.jr .b{color:var(--soft)}.jr .a{color:var(--go);font-weight:600}
+@media (max-width:720px){.jr{grid-template-columns:1fr;gap:2px}.jr .b::before{content:"Today: ";font-weight:700;color:var(--mute)}.jr .a::before{content:"With Cleared: ";font-weight:700;color:var(--mute)}}
+
+/* prototype */
+.tour{background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.tour .row1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tour .n{font-size:13px;font-weight:700;opacity:.75}
+.tour h4{font-size:17px;margin-top:6px}
+.tour p{font-size:15px;opacity:.85;margin-top:3px}
+.tour .ctl{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.tour .btn{min-height:44px;font-size:15px;background:#fff;color:var(--ink);border-color:#fff}
+.tour .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.tour .btn:disabled{background:rgba(255,255,255,.15);border-color:transparent;color:rgba(255,255,255,.6)}
+.tour .done{font-size:14px;font-weight:700;color:#7fe0c3}
+.tour .x{background:none;border:0;color:#fff;opacity:.75;font-size:14px;font-weight:700;min-height:44px;cursor:pointer;padding:0 4px}
+.tourstart{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--bluebg);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fill);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.roles button{border:0;background:none;border-radius:9px;min-height:46px;font-weight:700;font-size:15px;color:var(--soft);cursor:pointer;line-height:1.15;padding:4px}
+.roles button small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.roles button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.view{display:none}.view.on{display:block}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}}
+.situ{font-size:17px;line-height:1.6}
+.situ p+p{margin-top:6px}
+.situ b{background:var(--warnbg);padding:0 3px;border-radius:4px}
+.rules{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+.rules th,.rules td{padding:8px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.rules th{font-size:13px;color:var(--mute)}
+.rules .hl{background:var(--gobg)}
+.rules td:first-child{font-weight:700;color:var(--soft);width:30%}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;border:2px solid var(--rule);background:var(--card);border-radius:11px;padding:12px 14px;min-height:52px;cursor:pointer;font-size:16px;font-weight:600}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--fill)}
 .opt.ok{border-color:var(--go);background:var(--gobg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
-.opt:disabled{cursor:default}
-.fb{border-radius:10px;padding:13px 15px;margin-top:14px;font-size:14.5px}
+.opt:disabled{cursor:default;color:var(--ink)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.seg2 button{border:2px solid var(--rule);background:var(--card);border-radius:11px;min-height:48px;font-weight:700;cursor:pointer;font-size:15px}
+.seg2 button[aria-pressed=true]{border-color:var(--ink);background:var(--fill)}
+.fb{border-radius:12px;padding:14px;margin-top:14px;font-size:16px}
 .fb.ok{background:var(--gobg)}.fb.no{background:var(--badbg)}
-.src{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--soft);border-bottom:1px dotted var(--mute)}
-.chips{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-.chip{text-align:left;border:1.5px solid var(--rule);background:var(--card);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer;font-weight:600;font-size:14.5px}
-.chip:hover:not(:disabled){border-color:var(--ink)}
-.bub{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14.5px;max-width:560px}
-.bub.me{background:var(--fill);margin-left:auto}
-.bub.ai{background:var(--card);border:1px solid var(--rule)}
-.sk{margin:12px 0}
-.sk .r{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
-.bar{height:9px;border-radius:5px;background:var(--fill);margin-top:5px;overflow:hidden;position:relative}
-.bar i{display:block;height:100%;border-radius:5px;background:var(--go);transition:width .9s ease}
-.bar i.w{background:var(--warn)}.bar i.b{background:var(--bad)}
-.bar .rule{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);left:85%}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.row:last-child{border-bottom:0}
-.row .g{flex:1}
-.row.flag{background:var(--warnbg);margin:0 -14px;padding:12px 14px;border-radius:10px;border:0}
-.ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
-.ev div{background:var(--fill);border-radius:10px;padding:12px}
-.ev b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-.ev span{font-size:12.5px;color:var(--soft)}
-@media (max-width:640px){.ev{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.big{font-size:clamp(44px,8vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.cmp div{border-radius:12px;padding:16px;background:var(--fill)}
-.cmp div.go{background:var(--gobg)}
-.cmp b{display:block;font-size:30px}
-.timeline{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:6px}
-
-/* content tabs */
-.sec h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.01em;margin-bottom:16px}
-.lines{list-style:none;padding:0;margin:0 0 26px}
-.lines li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
-.lines li b{flex:none;width:26px;color:var(--go)}
-.fc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;margin-bottom:14px}
-.fc .rk{font-size:40px;font-weight:800;line-height:1;color:var(--go)}
-.fc h3{font-size:19px;margin-bottom:10px}
-.fc dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:7px 12px;margin:0;font-size:14.5px}
-.fc dt{font-weight:700;color:var(--mute)}.fc dd{margin:0}
-@media (max-width:560px){.fc{grid-template-columns:1fr}.fc dl{grid-template-columns:1fr;gap:1px}.fc dd{margin-bottom:8px}}
-details{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
-summary{cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center}
-.scroll{overflow-x:auto}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-size:12px;font-weight:700;color:var(--mute)}}
-
-/* business case */
-.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.kp div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px}
-.kp b{display:block;font-size:clamp(20px,2.8vw,26px);font-variant-numeric:tabular-nums}
-.kp span{font-size:12.5px;color:var(--soft)}
-@media (max-width:640px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.seg{display:inline-flex;background:var(--fill);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
-.seg button{border:0;background:none;padding:0 14px;min-height:38px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;color:var(--soft)}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.bc{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;margin-top:18px}
-@media (max-width:860px){.bc{grid-template-columns:1fr}}
-.inp{margin:4px 0 16px}
-.inp label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
-.inp .v{font-variant-numeric:tabular-nums}
-.inp .why{font-size:12.5px;color:var(--mute);line-height:1.4}
-input[type=range]{width:100%;height:30px;accent-color:var(--go)}
-#chart svg{display:block;width:100%;height:auto}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--btn);color:var(--btnink);padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60;max-width:92vw}
-.toast.on{opacity:1}
-footer{padding:10px 0 34px;text-align:center;font-size:12.5px;color:var(--mute)}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i++;const h=c.closest('table').rows[0];c.dataset.l=h&&h.cells[i]?h.cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
-<style>
-.tour{background:var(--ink);color:var(--bg)}
-.tour .wrap{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.tour .n{font-size:12.5px;font-weight:800;opacity:.7;white-space:nowrap}
-.tour .t{flex:1;min-width:200px;font-size:15px;font-weight:600}
-.tour .t span{display:block;font-weight:500;font-size:13px;opacity:.75}
-.tour button{min-height:40px;padding:0 14px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit}
-.tour button.p{background:var(--bg);color:var(--ink);border-color:var(--bg)}
-.tour button:disabled{opacity:.35;cursor:default}
-.grid2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
-.grid2.r{grid-template-columns:minmax(0,1fr) 320px}
-@media (max-width:880px){.grid2,.grid2.r{grid-template-columns:1fr}}
-.card+.card{margin-top:16px}
-.chk{list-style:none;padding:0;margin:10px 0 0}
-.chk li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
-.chk li:last-child{border-bottom:0}
-.chk .ok{color:var(--go);font-weight:800}.chk .no{color:var(--mute);font-weight:700}
-.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
-.conf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
-.banner{border-radius:10px;padding:10px 13px;background:var(--warnbg);font-size:14px;margin-bottom:14px}
+.src{display:block;margin-top:6px;font-size:13.5px;color:var(--soft)}
+.meter{height:10px;border-radius:5px;background:var(--fill);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--go);border-radius:5px;transition:width .6s ease}
+.meter i.w{background:#c08a1a}.meter i.b{background:var(--bad)}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px}
+.checks .mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--fill);color:var(--mute);margin-top:1px}
+.checks .mk.ok{background:var(--go);color:#fff}
+.checks small{display:block;color:var(--mute);font-size:13px}
+.skill{margin:10px 0}
+.skill .r{display:flex;justify-content:space-between;font-size:15px}
+.flash{animation:fl 1.4s ease}
+@keyframes fl{0%{background:#fff3c4}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+.person{display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--gobg);color:var(--go);flex:none}
+.lc{border:1px solid var(--rule);border-radius:12px;padding:14px;background:var(--card)}
+.lc+.lc{margin-top:10px}
+.lc.hi{border-color:#e7b55c;background:#fffaf0}
+.lc .why{font-size:15px;color:var(--soft);margin:8px 0 10px}
+.ev{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.ev div{background:var(--fill);border-radius:10px;padding:10px}
+.ev b{display:block;font-size:19px}
+.ev span{font-size:13px;color:var(--soft)}
+.ev div.ok{background:var(--gobg)}
 .qin{display:flex;gap:8px;margin-top:10px}
-.qin input{flex:1;font:inherit;font-size:16px;border:1.5px solid var(--rule);border-radius:10px;padding:0 12px;min-height:46px;background:var(--card);color:var(--ink)}
-.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.sugg button{border:1px solid var(--rule);background:var(--card);border-radius:99px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;text-align:left}
-.log{max-height:300px;overflow-y:auto}
-table.lt td,table.lt th{padding:10px 8px 10px 0}
-table.lt tr.sel td{background:var(--fill)}
-table.lt tbody tr{cursor:pointer}
-.mini{font-size:12.5px;color:var(--mute)}
-textarea{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--rule);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);min-height:70px}
-.foot{display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap}
-.tour .t{font-size:14px}
-@media (max-width:640px){nav.tabs button{font-size:12.5px;padding:0 4px;line-height:1.2}}
-.linkbtn{background:none;border:0;text-decoration:underline;cursor:pointer;font-size:12.5px;color:var(--mute);min-height:32px}
+.qin input,textarea{flex:1;font:inherit;font-size:16px;border:1.5px solid var(--rule);border-radius:11px;padding:10px 12px;min-height:48px;background:#fff;color:var(--ink);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--rule);background:#fff;border-radius:99px;padding:8px 13px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px;text-align:left}
+.bub{border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15.5px}
+.bub.me{background:var(--fill)}.bub.ai{background:#fff;border:1px solid var(--rule)}
+.rng{margin:10px 0 16px}
+.rng label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+input[type=range]{width:100%;height:36px;accent-color:var(--go)}
+.rng .why{font-size:13.5px;color:var(--mute);line-height:1.4}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60;max-width:92vw;text-align:center}
+@media (max-width:720px){.toast{bottom:88px}}
+.toast.on{opacity:1}
+
+/* ROI */
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kp div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px}
+.kp b{display:block;font-size:clamp(20px,3vw,26px)}
+.kp span{font-size:13.5px;color:var(--soft)}
+@media (max-width:720px){.kp{grid-template-columns:1fr 1fr}}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fill);border-radius:12px;padding:4px;gap:4px;max-width:420px;margin:14px 0}
+.scen button{border:0;background:none;border-radius:9px;min-height:44px;font-weight:700;cursor:pointer;color:var(--soft)}
+.scen button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bcg{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+@media (max-width:860px){.bcg{grid-template-columns:1fr}}
+#chart svg{display:block;width:100%;height:auto}
+.vt{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.vt td{padding:10px 6px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.vt td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+footer{padding:8px 0 28px;text-align:center;font-size:13.5px;color:var(--mute)}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-  <button class="brand" data-go="home" aria-label="Cleared home"><span class="mark"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Cleared <small>by SAM</small></button>
-  <nav class="tabs" role="tablist" aria-label="Screens">
-    <button role="tab" data-go="learner" aria-selected="false">Learner</button>
-    <button role="tab" data-go="trainer" aria-selected="false">Trainer</button>
-    <button role="tab" data-go="super" aria-selected="false">Supervisor</button>
-    <button role="tab" data-go="case" aria-selected="false">Business case</button>
-    <button role="tab" data-go="why" aria-selected="false">Why</button>
+  <button class="brand" data-go="home" aria-label="Cleared, overview"><span class="mark"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Cleared <small>for SAM</small></button>
+  <nav class="main" aria-label="Sections">
+    <button data-go="home" aria-current="page"><span class="ic" aria-hidden="true">⌂</span>Overview</button>
+    <button data-go="thesis"><span class="ic" aria-hidden="true">①</span>Thesis</button>
+    <button data-go="proto"><span class="ic" aria-hidden="true">②</span>Prototype</button>
+    <button data-go="roi"><span class="ic" aria-hidden="true">③</span>ROI</button>
   </nav>
 </div></header>
-<div class="tour" id="tour" hidden><div class="wrap">
-  <span class="n" id="tourN"></span>
-  <div class="t" id="tourT"></div>
-  <button id="tourSkip">End tour</button>
-  <button class="p" id="tourNext">Next</button>
-</div></div>
 
 <main class="wrap">
 
-<!-- HOME -->
+<!-- ============ OVERVIEW ============ -->
 <section class="page on" id="p-home">
   <div class="hero">
-    <h1>Cleared</h1>
-    <p class="tag">Gets new hires from day one to independent work faster, by proving readiness on cases that look like the floor.</p>
-    <p class="by xs mute">A working proof of concept for Sagility's SAM programme · Jahnavi Bonu</p>
+    <div class="lbl">Sagility · SAM | Manager, AI Transformation case · Jahnavi Bonu</div>
+    <h1 style="margin-top:8px">Cleared</h1>
+    <p class="tag">A readiness app that gets new claims staff working on their own sooner, without more mistakes on the floor.</p>
+    <p class="who4"><b>For:</b> new hires, their trainers, and the supervisors who release them to live work.</p>
   </div>
-  <div class="stats">
-    <div class="stat"><b>30 → 24</b><span>working days to independent work</span></div>
-    <div class="stat"><b>24% → 12%</b><span>of cleared hires needing repeated help</span></div>
-    <div class="stat"><b id="hRoi">–</b><span id="hRoiL">12-month base case</span></div>
+  <div class="nums">
+    <div class="num"><b>30 → 24</b><span>working days from hiring to working alone</span></div>
+    <div class="num"><b>24% → 12%</b><span>of released hires who still need repeated help</span></div>
+    <div class="num"><b id="hRoi">80% ROI</b><span id="hRoiL">in 12 months, paid back by month 9</span></div>
   </div>
-  <div class="cta">
-    <button class="btn go" id="startTour">Start the guided demo</button>
-    <button class="linkbtn" data-go="learner">or explore on your own</button>
-    <span class="xs mute">Everything runs in this page: a versioned rulebook, generated cases, real scoring. Sample data only.</span>
-  </div>
-</section>
-
-<!-- LEARNER -->
-<section class="page" id="p-learner">
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="who"><div class="av l">MS</div><div><b>Meera S.</b><div class="xs mute" id="lMeta"></div></div></div>
-        <div class="lbl" style="margin-top:16px">Release rule for her process</div>
-        <ul class="chk" id="lChk"></ul>
-        <div id="lStatus" style="margin-top:12px"></div>
-      </div>
-      <div class="card"><div class="lbl">Mastery by skill</div><div id="lSkills"></div></div>
-    </div>
-    <div>
-      <div class="card" id="caseCard"></div>
-      <div class="card">
-        <div class="lbl">Ask Cleared · private to you</div>
-        <div class="xs mute" style="margin-top:2px">Answers only from the current rulebook, with the source. If nothing matches, your trainer gets the question without your name shown to the batch.</div>
-        <div class="sugg" id="sugg"></div>
-        <div class="qin"><input type="text" id="qIn" placeholder="e.g. what proof does Lakeside accept?" aria-label="Question for Cleared"><button class="btn" id="qGo">Ask</button></div>
-        <div id="qOut" aria-live="polite"></div>
-      </div>
-    </div>
+  <button class="btn go wide" data-go="proto" style="max-width:420px">Try the working prototype</button>
+  <div class="parts">
+    <button class="part" data-go="thesis"><b>1 · Thesis and design</b><span>The problem, what the data shows, and three ranked features</span></button>
+    <button class="part" data-go="proto"><b>2 · Prototype</b><span>Answer a claim, coach as a trainer, approve as a supervisor</span></button>
+    <button class="part" data-go="roi"><b>3 · Business case</b><span>12-month ROI with assumptions you can change</span></button>
   </div>
 </section>
 
-<!-- TRAINER -->
-<section class="page" id="p-trainer">
-  <div class="grid2 r">
+<!-- ============ THESIS ============ -->
+<section class="page" id="p-thesis">
+  <h2 class="t">Thesis and design</h2>
+  <p class="lead">Leadership asked how to shorten the path from hiring to productive work without hurting quality. My answer: stop measuring course completion and start measuring readiness on real-looking claims.</p>
+
+  <div class="sec card">
+    <h3>The problem</h3>
+    <ol class="plain">
+      <li>Training takes 20 working days, but people only work alone at about day 30. The 10 days in between (supervised practice and an approval queue) have no owner.</li>
+      <li>12 of 50 people cleared for live work still needed repeated help, some of them top scorers. The exam tests memory; live work tests different client rules and exceptions.</li>
+      <li>Required training content can't be cut and trainers won't be cut, so the gain has to come from releasing people sooner and more safely.</li>
+    </ol>
+  </div>
+
+  <div class="sec card">
+    <h3>Where the case data doesn't add up</h3>
+    <div class="conf-list">
+      <div class="item"><b>First-time pass rate: 70% or 88%?</b>350 passes ÷ 500 enrolled = 70%. 350 ÷ 400 who sat the exam = 88%. 100 people never sat it.<div class="so">One definition, based on everyone enrolled.</div></div>
+      <div class="item"><b>Trainer time: 60 or 200 hours a week?</b>Finance was told 60. Five trainers at 40 hours is 200.<div class="so">Measure real trainer time before promising any saving.</div></div>
+      <div class="item"><b>Training is 4 weeks, but live work starts in week 6</b>Cutting training to 2 weeks moves the problem, it doesn't remove it.<div class="so">Target the 10 days after training.</div></div>
+      <div class="item"><b>90% "completed" the modules, yet videos play in the background</b>Completion shows activity, not ability.<div class="so">Track performance on practice claims.</div></div>
+      <div class="item"><b>"Fewer trainers" and "don't remove trainers"</b>Both said by the Head of Learning.<div class="so">Fewer trainer hours per learner, so batches can grow.</div></div>
+      <div class="item"><b>Systems don't match</b>Learning and operations IDs differ; several versions of each process document.<div class="so">Link the IDs and keep one approved rulebook first.</div></div>
+    </div>
+  </div>
+
+  <div class="sec card">
+    <h3>Goals</h3>
+    <ul class="plain">
+      <li><b>Main measure:</b> working days from hiring to working alone, 30 → 24.</li>
+      <li><b>Quality check:</b> released hires needing repeated help, 24% → 12% or lower, never higher than today.</li>
+      <li><b>Also:</b> 30% less trainer time on routine questions; zero required modules skipped.</li>
+    </ul>
+  </div>
+
+  <div class="sec card">
+    <h3>Who it helps</h3>
+    <div class="jr"><b>Experienced hire</b><span class="b">Bored by basics, still mixes up clients' rules</span><span class="a">Practice aimed at the rules they get wrong</span></div>
+    <div class="jr"><b>First-time hire</b><span class="b">Won't ask in class</span><span class="a">Private tutor that answers from the rulebook</span></div>
+    <div class="jr"><b>Trainer</b><span class="b">Tracks worries in a side spreadsheet</span><span class="a">Sees who is struggling and why, acts in one tap</span></div>
+    <div class="jr"><b>Supervisor</b><span class="b">Sits beside people to judge readiness</span><span class="a">Approves from evidence</span></div>
+  </div>
+
+  <div class="sec card">
+    <h3>How it works</h3>
+    <div class="flow">
+      <div><b>One rulebook</b>Each client's rules, versioned</div>
+      <div class="k"><b>Practice claims</b>Made from the rulebook, scored by it</div>
+      <div><b>Readiness</b>Measured skill by skill</div>
+      <div class="k"><b>Release rule</b>Set by each process</div>
+      <div><b>Working alone</b>Results feed back into practice</div>
+    </div>
+    <p class="xs mute" style="margin-top:10px">The learning system (LMS) stays. Cleared reads completion from it and adds practice and readiness on top.</p>
+  </div>
+
+  <div class="sec">
+    <h3>Three features, ranked</h3>
+    <div class="stack">
+      <div class="card feat"><div class="rk">1</div><div><h4>Practice claims</h4><dl>
+        <dt>For</dt><dd>New hires</dd>
+        <dt>How</dt><dd>Claims made from the rulebook, including the same claim for two clients with different rules. Every mistake is labelled.</dd>
+        <dt>Why first</dt><dd>It goes after the 12 in 50 who pass but struggle, and its results feed features 2 and 3.</dd>
+        <dt>Outcome</dt><dd>Repeated help 24% → 12%</dd></dl></div></div>
+      <div class="card feat"><div class="rk">2</div><div><h4>Release on evidence</h4><dl>
+        <dt>For</dt><dd>Supervisors and trainers</dd>
+        <dt>How</dt><dd>Each process sets its own release rule. Simple work releases automatically; complex work needs a supervisor's sign-off. Trainers see who is slipping and why.</dd>
+        <dt>Why second</dt><dd>It shortens the 10 days after training, but it's only as good as the practice data behind it.</dd>
+        <dt>Outcome</dt><dd>30 → 24 days to working alone</dd></dl></div></div>
+      <div class="card feat"><div class="rk">3</div><div><h4>Private tutor</h4><dl>
+        <dt>For</dt><dd>New hires</dd>
+        <dt>How</dt><dd>Answers questions from the approved rulebook and shows the source. Anything it can't answer goes to the trainer, whose answer is then reused.</dd>
+        <dt>Why third</dt><dd>It saves trainer time, but doesn't by itself prove anyone is ready.</dd>
+        <dt>Outcome</dt><dd>30% less trainer time on routine questions</dd></dl></div></div>
+    </div>
+    <details class="more"><summary>What I chose not to build</summary>
+      <ul class="plain sm">
+        <li><b>Cutting training to 2 weeks:</b> required content stays.</li>
+        <li><b>Replacing the LMS:</b> it must stay; Cleared sits beside it.</li>
+        <li><b>AI deciding who is released:</b> people decide, Cleared shows evidence.</li>
+        <li><b>Practice on live patient cases:</b> not allowed; practice uses made-up claims.</li>
+      </ul>
+    </details>
+    <details class="more"><summary>Pilot plan and when to stop</summary>
+      <ul class="plain sm">
+        <li><b>Weeks 0 to 4:</b> link learner IDs, agree one rulebook, approve 150 practice claim templates.</li>
+        <li><b>Months 3 to 5:</b> one simple process, then one complex process, each against a comparison group.</li>
+        <li><b>Stop if</b> the pilot group isn't at least 3 days faster, or needs more help on the floor.</li>
+      </ul>
+    </details>
+    <details class="more"><summary>Research and sources</summary>
+      <ul class="plain sm soft">
+        <li>Sagility FY25: revenue Rs 55,699 Mn, up 17.2%; 39,409 employees. Growth means faster ramp-up can replace new hiring. <a href="https://sagility.com/press-releases/sagility-reports-strong-fy25-results-with-17-2-revenue-growth/">Sagility</a></li>
+        <li>Practising recall beats re-watching for retention after a week. <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">Roediger &amp; Karpicke, 2006</a></li>
+        <li>Simple-to-complex onboarding lifted a benefits client's quality above 90%. <a href="https://www.ttec.com/client-stories/phased-custom-training-helps-benefits-company-scale-performance-hit-quality-targets">TTEC</a></li>
+        <li>Pay ranges for the business case: <a href="https://ambitionbox.com/salaries/sagility-salaries/process-associate">Process Associate</a>, <a href="https://ambitionbox.com/salaries/sagility-salaries/team-lead">Team Lead</a> (AmbitionBox).</li>
+        <li>All other figures are from the case documents.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ============ PROTOTYPE ============ -->
+<section class="page" id="p-proto">
+  <div id="tourBox"></div>
+  <div class="roles" role="group" aria-label="View as">
+    <button data-role="learner" aria-pressed="true">Learner<small>Meera</small></button>
+    <button data-role="trainer" aria-pressed="false">Trainer<small>Ritu</small></button>
+    <button data-role="super" aria-pressed="false">Supervisor<small>Anand</small></button>
+  </div>
+
+  <!-- learner -->
+  <div class="view on" id="v-learner">
+    <div class="pgrid">
+      <div class="stack">
+        <div class="card" id="caseCard"></div>
+        <div class="card">
+          <div class="lbl">Ask a question · only Meera sees this</div>
+          <div class="chips" id="chips"></div>
+          <div class="qin"><input type="text" id="qIn" placeholder="Type a question" aria-label="Question"><button class="btn" id="qGo" style="min-height:48px">Ask</button></div>
+          <div id="qOut" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card" id="readyCard"></div>
+        <div class="card" id="skillCard"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- trainer -->
+  <div class="view" id="v-trainer">
+    <div class="pgrid">
+      <div class="card"><div class="lbl" id="tHead"></div><div id="tList" style="margin-top:10px"></div></div>
+      <div class="stack">
+        <div class="card"><div class="lbl">Questions the tutor couldn't answer</div><div id="tEsc"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- supervisor -->
+  <div class="view" id="v-super">
+    <div class="pgrid">
+      <div class="card"><div id="sList"></div></div>
+      <div class="stack">
+        <div class="card">
+          <div class="lbl">Release rule for complex claims</div>
+          <div class="rng"><label for="rThr"><span>Right on at least</span><span id="rThrV"></span></label><input type="range" id="rThr" min="70" max="95" step="1"><div class="why">of the last 25 practice claims</div></div>
+          <div class="rng"><label for="rExc"><span>Late-claim proof cases right</span><span id="rExcV"></span></label><input type="range" id="rExc" min="0" max="8" step="1"></div>
+          <p class="xs mute">Plus all 14 required modules, and at most 1 "wrong but sure" answer in the last 10. Simple claims use the same rule but release automatically.</p>
+        </div>
+        <div class="card">
+          <div class="lbl">Rulebook update</div>
+          <p class="sm" id="rbInfo" style="margin-top:6px"></p>
+          <button class="btn ghost wide" id="pubBtn" style="margin-top:10px">Publish: Lakeside deadline 180 → 120 days</button>
+          <div id="pubOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="xs mute" style="margin-top:16px;text-align:center">Clients, people and claims are made up. Progress is saved in this browser. <button class="link" id="resetBtn">Start over</button></p>
+</section>
+
+<!-- ============ ROI ============ -->
+<section class="page" id="p-roi">
+  <h2 class="t">Business case, 12 months</h2>
+  <p class="lead">No job cuts are counted. The value is people working alone sooner, fewer people needing help, and trainer time returned.</p>
+  <div class="kp" style="margin-top:16px">
+    <div><span>Cost</span><b id="kInv">Rs 95.3 L</b></div>
+    <div><span>Benefit</span><b id="kBen">Rs 1.72 Cr</b></div>
+    <div><span>Return</span><b id="kRoi">80%</b></div>
+    <div><span>Paid back</span><b id="kPay">Month 9</b></div>
+  </div>
+  <div class="scen" role="group" aria-label="Scenario"><button data-s="cons" aria-pressed="false">Cautious</button><button data-s="base" aria-pressed="true">Base</button><button data-s="amb" aria-pressed="false">Ambitious</button></div>
+  <div class="bcg">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><div><b style="font-size:17px">Batch B-12</b> <span class="xs mute">Ritu T. · trainer</span></div><span class="xs mute" id="tSum"></span></div>
-      <div class="scroll"><table class="lt" id="tTable"></table></div>
-    </div>
-    <div>
-      <div class="card" id="tDetail"></div>
-      <div class="card"><div class="lbl">Questions the tutor couldn't answer</div><div id="tEsc"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- SUPERVISOR -->
-<section class="page" id="p-super">
-  <div class="grid2">
-    <div>
-      <div class="card">
-        <div class="lbl">Release rule</div>
-        <div class="seg" id="procSeg" style="margin:8px 0 12px"></div>
-        <div class="inp"><label for="rThr"><span>Accuracy, last 25 cases</span><span class="v" id="rThrV"></span></label><input type="range" id="rThr" min="70" max="95" step="1"></div>
-        <div class="inp"><label for="rExc"><span>Exceptions correct, at least</span><span class="v" id="rExcV"></span></label><input type="range" id="rExc" min="0" max="8" step="1"></div>
-        <div class="lbl" style="margin-bottom:6px">When the rule is met</div>
-        <div class="seg" id="modeSeg"><button data-m="auto">Release automatically</button><button data-m="sign">Supervisor signs off</button></div>
-        <p class="xs mute" style="margin-top:10px">Also required: 14 of 14 mandatory modules, and no more than 1 confident miss in the last 10 cases.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">Rulebook</div>
-        <div id="rbInfo" class="sm" style="margin-top:6px"></div>
-        <button class="btn ghost" id="pubBtn" style="margin-top:12px">Publish: Lakeside filing limit 180 → 120 days</button>
-        <div id="pubOut"></div>
-      </div>
-    </div>
-    <div class="card"><div id="sList"></div></div>
-  </div>
-</section>
-
-<!-- BUSINESS CASE -->
-<section class="page sec" id="p-case">
-  <h2>Business case, 12 months</h2>
-  <div class="kp">
-    <div><span>Cost</span><b id="kInv">–</b></div>
-    <div><span>Benefit</span><b id="kBen">–</b></div>
-    <div><span>ROI</span><b id="kRoi">–</b></div>
-    <div><span>Payback</span><b id="kPay">–</b></div>
-  </div>
-  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-    <div class="seg" id="scen"><button data-s="cons">Cautious</button><button data-s="base" class="on">Base</button><button data-s="amb">Ambitious</button></div>
-    <span class="xs mute">No headcount cuts counted.</span>
-  </div>
-  <div class="bc">
-    <div class="card">
-      <div class="lbl">Cumulative net value by month</div>
+      <div class="lbl">Running total by month (Rs)</div>
       <div id="chart"></div>
-      <div class="scroll" style="margin-top:10px"><table id="views"></table></div>
+      <div class="lbl" style="margin-top:14px">How finance can book it</div>
+      <table class="vt" id="views"></table>
     </div>
     <div class="card" id="keyIn"></div>
   </div>
-  <details><summary>All assumptions and calculations</summary>
-    <div class="card" style="margin-top:10px">
-      <div class="lbl" style="margin-bottom:6px">Value of a productive day</div>
-      <div class="seg" id="basis"><button data-b="cost" class="on">Hire's pay</button><button data-b="ebitda">EBITDA per day</button><button data-b="rev">Revenue per day</button></div>
-      <p class="xs mute" id="basisWhy" style="margin:6px 0 14px"></p>
-      <div class="lbl" style="margin-bottom:6px">Trainer hours this program uses</div>
-      <div class="seg" id="thb"><button data-t="60" class="on">60 charged</button><button data-t="200">200 roster</button></div>
-      <div id="moreIn" style="margin-top:16px"></div>
-      <div class="scroll"><table id="calc"></table></div>
-    </div>
-  </details>
-  <details><summary>Pilot and when to stop</summary>
-    <ul class="sm" style="padding-left:18px">
-      <li><b>Pilot:</b> one routine process, then the exceptions process from month 2, each against a matched control cohort.</li>
-      <li><b>First 4 weeks:</b> learner ID map, one approved rulebook, 150 SME-approved case templates.</li>
-      <li><b>Stop if</b> the pilot cohort is less than 3 days faster, or its repeated-help rate rises.</li>
-    </ul>
-  </details>
-</section>
-
-<!-- WHY -->
-<section class="page sec" id="p-why">
-  <h2>Why Cleared</h2>
-  <ul class="lines">
-    <li><b>1</b><span>Training ends at day 20. People work on their own at about day 30. Nobody owns the gap.</span></li>
-    <li><b>2</b><span>12 of 50 cleared hires needed repeated help, some of them top scorers. The exam tests recall; the floor tests client rules and exceptions.</span></li>
-    <li><b>3</b><span>Mandatory content stays and trainers stay. The value has to come from releasing people sooner and more safely.</span></li>
-  </ul>
-  <div class="card">
-    <div class="lbl" style="margin-bottom:4px">Where the case data disagrees</div>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>Topic</th><th>Conflict</th><th>What Cleared does</th></tr></thead>
-      <tbody>
-      <tr><td><b>Pass rate</b></td><td>70% (350 of 500 enrolled) vs 88% (350 of 400 who sat it)</td><td>One definition, on enrolled</td></tr>
-      <tr><td><b>Trainer hours</b></td><td>60 charged vs 200 on the roster (5 × 40)</td><td>Logs real trainer time before any saving is quoted</td></tr>
-      <tr><td><b>Duration</b></td><td>20 days of training vs ~30 to independent work</td><td>Targets the 10 days after training</td></tr>
-      <tr><td><b>Completion</b></td><td>90% complete, yet videos play in the background</td><td>Tracks case performance, not completion</td></tr>
-      <tr><td><b>Trainers</b></td><td>“Fewer trainers” vs “don't remove trainers”</td><td>Fewer trainer hours per learner, bigger batches</td></tr>
-      <tr><td><b>Data</b></td><td>LMS IDs don't match operations; several document versions</td><td>ID map and one approved rulebook first</td></tr>
-      </tbody></table></div>
-  </div>
-  <h2 style="margin-top:30px">Three features, ranked</h2>
-  <div class="card fc"><div class="rk">1</div><div><h3>Practice cases</h3><dl>
-    <dt>User</dt><dd>Learners</dd><dt>How</dt><dd>Claims generated from the rulebook, with twins that change only the client; scored by rule logic; every miss labelled</dd>
-    <dt>Why first</dt><dd>Aims at the 12 of 50 who pass and still struggle; its data powers 2 and 3</dd><dt>Outcome</dt><dd>Repeated help 24% → 12%</dd></dl></div></div>
-  <div class="card fc"><div class="rk">2</div><div><h3>Release on evidence</h3><dl>
-    <dt>User</dt><dd>Supervisors, trainers</dd><dt>How</dt><dd>Each process sets its rule; routine work releases automatically, exceptions work is signed off from evidence; trainers see who is slipping and why</dd>
-    <dt>Why second</dt><dd>Cuts the 10 days after training without touching mandatory content; only as good as feature 1's data</dd><dt>Outcome</dt><dd>30 → 24 days to independent work</dd></dl></div></div>
-  <div class="card fc"><div class="rk">3</div><div><h3>Private tutor</h3><dl>
-    <dt>User</dt><dd>First-time and experienced hires</dd><dt>How</dt><dd>Searches the current rulebook, answers with the source, sends gaps to the trainer, and reuses the trainer's answer</dd>
-    <dt>Why third</dt><dd>Value is trainer time, not cash, and it works inside the 20 classroom days</dd><dt>Outcome</dt><dd>30% less trainer time on routine questions</dd></dl></div></div>
-  <details><summary>How this proof of concept works</summary>
-    <ul class="sm soft" style="padding-left:18px">
-      <li>A versioned rulebook for two sample clients drives everything: case generation, scoring, tutor answers and release checks.</li>
-      <li>Cases are generated with random dates, services, coverage and proof, aimed at each learner's weakest rule.</li>
-      <li>Scores, mastery, confident misses and questions are stored in this browser. Trainer flags and release verdicts are computed from them.</li>
-      <li>The tutor ranks rulebook entries with BM25 keyword search. It says so when nothing matches.</li>
-      <li>In production, cases would be SME-approved templates and data would sit in Sagility's systems, linked to the LMS by learner ID.</li>
-    </ul>
-  </details>
-  <details><summary>Research and sources</summary>
-    <ul class="sm soft" style="padding-left:18px">
-      <li>Sagility FY25: revenue Rs 55,699 Mn, up 17.2%; 39,409 employees; 80+ clients. Growth means released seat time can replace new hires. <a href="https://sagility.com/press-releases/sagility-reports-strong-fy25-results-with-17-2-revenue-growth/">Sagility</a></li>
-      <li>Practice testing beats re-watching for retention after a week, and re-watching inflates confidence. <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">Roediger &amp; Karpicke, 2006</a></li>
-      <li>Simple-to-complex onboarding lifted a benefits client's quality above 90%. <a href="https://www.ttec.com/client-stories/phased-custom-training-helps-benefits-company-scale-performance-hit-quality-targets">TTEC</a></li>
-      <li>Pay ranges used in the business case. <a href="https://ambitionbox.com/salaries/sagility-salaries/process-associate">Process Associate</a>, <a href="https://ambitionbox.com/salaries/sagility-salaries/team-lead">Team Lead</a> (AmbitionBox)</li>
-      <li>All other figures come from the Sagility case documents 01 to 03.</li>
+  <details class="more"><summary>All assumptions</summary><div class="card" style="margin-top:8px" id="moreIn"></div></details>
+  <details class="more"><summary>Figures from the case</summary>
+    <ul class="plain sm">
+      <li>500 hires a month; 390 certified by month-end; 110 not.</li>
+      <li>20 days of training; about 30 days to working alone.</li>
+      <li>12 of 50 released hires needed repeated help.</li>
+      <li>5 trainers at Rs 80,000 a month; 60 hours a week charged to this program.</li>
     </ul>
   </details>
 </section>
 </main>
-<footer><div class="foot"><span>Cleared · a proof of concept for Sagility's SAM programme · sample clients, people and claims</span><button class="linkbtn" id="resetBtn">Reset demo</button></div></footer>
+<footer>Cleared · case submission by Jahnavi Bonu for Sagility's SAM programme</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-{
+(function(){
 'use strict';
-const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600);};
-const inr=x=>{const a=Math.abs(x),s=x<0?'−':'';if(a>=1e7)return s+'Rs '+(a/1e7).toFixed(2)+' Cr';if(a>=1e5)return s+'Rs '+(a/1e5).toFixed(1)+' L';return s+'Rs '+Math.round(a).toLocaleString('en-IN');};
-const pc=v=>Math.round(v*100)+'%';
-function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-let R=Math.random;
-const pick=(arr,r=R)=>arr[Math.floor(r()*arr.length)];
-const ri=(a,b,r=R)=>a+Math.floor(r()*(b-a+1));
+var $=function(s){return document.querySelector(s);},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var tt;function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on');},2600);}
+function inr(x){var a=Math.abs(x),s=x<0?'−':'';if(a>=1e7)return s+'Rs '+(a/1e7).toFixed(2)+' Cr';if(a>=1e5)return s+'Rs '+(a/1e5).toFixed(1)+' L';return s+'Rs '+Math.round(a).toLocaleString('en-IN');}
+function pc(v){return Math.round(v*100)+'%';}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var R=Math.random;
+function pick(arr,r){r=r||R;return arr[Math.floor(r()*arr.length)];}
+function ri(a,b,r){r=r||R;return a+Math.floor(r()*(b-a+1));}
+function flash(el){if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
 
-/* =============== RULEBOOK =============== */
-const BASE_BOOK={
-  NW:{short:'Northwind',name:'Northwind Health Plan',plan:'Commercial PPO',ver:'3.1',tf:90,proof:['clearinghouse','payer_ack'],auth:['mri'],
-      note:'Changed last month: filing limit cut from 120 to 90 days (v3.1, effective 1 Nov 2026).'},
-  LK:{short:'Lakeside',name:'Lakeside Care Advantage',plan:'Medicare Advantage',ver:'2.4',tf:180,proof:['payer_ack'],auth:[],note:''}
+/* ---------------- rulebook ---------------- */
+var BASE_BOOK={
+  NW:{short:'Northwind',name:'Northwind Health Plan',ver:'3.1',tf:90,proof:['clearinghouse','payer'],mri:true,note:'Changed last month: deadline cut from 120 to 90 days.'},
+  LK:{short:'Lakeside',name:'Lakeside Care',ver:'2.4',tf:180,proof:['payer'],mri:false,note:''}
 };
-const SERV={pt:['Physical therapy, 4 visits',480],office:['Specialist office visit',220],mri:['MRI, lumbar spine',1350]};
-const PROOF={clearinghouse:'Clearinghouse acceptance report',payer_ack:'Payer acknowledgment letter'};
-const ACT={PAY:'Pay the claim',DENY_TF:'Deny: past filing limit',DENY_PA:'Deny: no prior authorization',PEND_COB:'Pend: request primary plan EOB',SUPER:'Send to supervisor'};
-const RULES={'TF-NW':'Filing limit · Northwind','TF-LK':'Filing limit · Lakeside','EX-NW':'Late-claim proof · Northwind','EX-LK':'Late-claim proof · Lakeside','PA-NW':'Prior auth · Northwind','PA-LK':'Prior auth · Lakeside','COB':'Coordination of benefits'};
-const SKILL={limits:['Client filing limits',['TF-NW','TF-LK']],exc:['Exceptions and proof',['EX-NW','EX-LK']],auth:['Prior authorization',['PA-NW','PA-LK']],cob:['Coordination of benefits',['COB']]};
-const isExc=r=>r.startsWith('EX');
-
+var SERV={pt:'4 physical therapy visits',office:'a specialist visit',mri:'an MRI scan'};
+var PROOF={clearinghouse:'clearinghouse receipt',payer:'letter from the insurer'};
+var ACT={PAY:'Pay it',DENY_TF:'Deny: sent too late',PEND:'Hold: get the other insurer\u2019s statement',SUPER:'Send to supervisor',DENY_PA:'Deny: no pre-approval'};
+var RULES={'TF-NW':'Northwind deadline','TF-LK':'Lakeside deadline','EX-NW':'Northwind late-claim proof','EX-LK':'Lakeside late-claim proof','PA-NW':'Northwind MRI pre-approval','PA-LK':'Lakeside MRI pre-approval','COB':'Another insurer pays first'};
+var SKILL=[['Client deadlines',['TF-NW','TF-LK']],['Late-claim proof',['EX-NW','EX-LK']],['MRI pre-approval',['PA-NW','PA-LK']],['Another insurer pays first',['COB']]];
+function isExc(r){return r.indexOf('EX')===0;}
+function proofList(C){return C.proof.map(function(p){return PROOF[p];}).join(' or ');}
 function docs(B,faq){
-  const N=B.NW,L=B.LK,list=a=>a.map(x=>PROOF[x].toLowerCase()).join(' or ');
-  const d=[
-   {id:'TF-NW',t:'Northwind filing limit',src:`Rulebook › Northwind › TF-NW · v${N.ver}`,x:`Northwind claims must be received within ${N.tf} days of the date of service. Later than that, deny for timely filing unless accepted proof is attached. ${N.note}`,k:'timely filing limit deadline late days northwind deny'},
-   {id:'TF-LK',t:'Lakeside filing limit',src:`Rulebook › Lakeside › TF-LK · v${L.ver}`,x:`Lakeside claims must be received within ${L.tf} days of the date of service. Later than that, deny for timely filing unless accepted proof is attached. ${L.note}`,k:'timely filing limit deadline late days lakeside deny'},
-   {id:'EX-NW',t:'Northwind late-claim proof',src:`Rulebook › Northwind › EX-NW · v${N.ver}`,x:`Northwind pays a late claim if the provider attaches a ${list(N.proof)} dated within ${N.tf} days of the date of service. If the proof date can't be read, send the claim to a supervisor.`,k:'exception proof late claim clearinghouse acknowledgment report pay override northwind unreadable'},
-   {id:'EX-LK',t:'Lakeside late-claim proof',src:`Rulebook › Lakeside › EX-LK · v${L.ver}`,x:`Lakeside only accepts a ${list(L.proof)} as proof, dated within ${L.tf} days of the date of service. A clearinghouse report is not accepted. If the proof date can't be read, send the claim to a supervisor.`,k:'exception proof late claim clearinghouse acknowledgment report accept lakeside unreadable'},
-   {id:'PA-NW',t:'Northwind prior authorization',src:`Rulebook › Northwind › PA-NW · v${N.ver}`,x:'Northwind requires a prior authorization number on file for MRI scans. Without one, deny for no prior authorization.',k:'prior authorization auth mri scan imaging northwind deny'},
-   {id:'PA-LK',t:'Lakeside prior authorization',src:`Rulebook › Lakeside › PA-LK · v${L.ver}`,x:'Lakeside does not require prior authorization for MRI scans. Process them under the normal filing rules.',k:'prior authorization auth mri scan imaging lakeside'},
-   {id:'COB',t:'Coordination of benefits',src:'Rulebook › Both clients › COB · v1.2',x:'If the member has other coverage marked primary and no primary plan EOB is attached, pend the claim and request the EOB. If the primary EOB is attached, pay as the secondary plan.',k:'cob coordination benefits other coverage primary secondary eob explanation pend'},
-   {id:'GL-SUB',t:'COB vs subrogation',src:'Rulebook › Glossary › SUB-01 · v1.0',x:'Subrogation recovers costs from a third party responsible for an injury, such as another driver\u2019s insurer. COB decides which of the member\u2019s own plans pays first.',k:'subrogation cob difference third party injury liability'},
-   {id:'GL-DAYS',t:'Counting days',src:'Rulebook › Glossary › DAY-01 · v1.0',x:'Count calendar days from the date of service to the date the claim was received. The date of service is day 0.',k:'count days calendar date service received how'}
+  var N=B.NW,L=B.LK;
+  var d=[
+   {id:'TF-NW',t:'Northwind deadline',src:'Rulebook · Northwind · v'+N.ver,x:'Northwind claims must arrive within '+N.tf+' days of the service. Later than that, deny as sent too late, unless accepted proof of an earlier submission is attached. '+N.note,k:'deadline late days limit timely filing northwind too late'},
+   {id:'TF-LK',t:'Lakeside deadline',src:'Rulebook · Lakeside · v'+L.ver,x:'Lakeside claims must arrive within '+L.tf+' days of the service. Later than that, deny as sent too late, unless accepted proof of an earlier submission is attached. '+L.note,k:'deadline late days limit timely filing lakeside too late'},
+   {id:'EX-NW',t:'Northwind late-claim proof',src:'Rulebook · Northwind · v'+N.ver,x:'Northwind pays a late claim if the provider attaches a '+proofList(N)+' showing they first sent it within '+N.tf+' days. If the date can\u2019t be read, send it to a supervisor.',k:'proof late exception clearinghouse receipt letter accept pay northwind unreadable'},
+   {id:'EX-LK',t:'Lakeside late-claim proof',src:'Rulebook · Lakeside · v'+L.ver,x:'Lakeside only accepts a '+proofList(L)+' as proof, showing the claim was first sent within '+L.tf+' days. A clearinghouse receipt does not count. If the date can\u2019t be read, send it to a supervisor.',k:'proof late exception clearinghouse receipt letter accept lakeside unreadable'},
+   {id:'PA-NW',t:'Northwind MRI pre-approval',src:'Rulebook · Northwind · v'+N.ver,x:'Northwind needs pre-approval on file for an MRI scan. Without it, deny.',k:'mri scan pre approval preapproval authorization auth northwind'},
+   {id:'PA-LK',t:'Lakeside MRI pre-approval',src:'Rulebook · Lakeside · v'+L.ver,x:'Lakeside does not need pre-approval for an MRI scan. Check the deadline as usual.',k:'mri scan pre approval preapproval authorization auth lakeside'},
+   {id:'COB',t:'Another insurer pays first',src:'Rulebook · both clients · v1.2',x:'If the member has another insurer that pays first and its statement isn\u2019t attached, hold the claim and ask for the statement. If the statement is attached, pay the rest.',k:'other insurer insurance pays first statement eob cob coordination benefits hold spouse'},
+   {id:'GL-DAYS',t:'Counting days',src:'Rulebook · glossary',x:'Count calendar days from the date of service to the date the claim arrived.',k:'count days calendar how weekends'}
   ];
-  return d.concat(faq.map((f,i)=>({id:'FAQ'+i,t:'Trainer answer',src:`Trainer answer · ${f.by} · ${f.when}`,x:f.a,k:f.q})));
+  return d.concat(faq.map(function(f,i){return {id:'FAQ'+i,t:'Trainer\u2019s answer',src:'Answered by '+f.by,x:f.a,k:f.q};}));
 }
-/* BM25 */
-const STOP=new Set('a an the of to and or is are be do does can i if in on for with what when how which who it its this that my me we you from as at by not no yes should would will there their'.split(' '));
-const stem=w=>w.replace(/(ing|ed|es|s)$/,'');
-const tok=s=>s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)).map(stem);
+var STOP={};'a an the of to and or is are be do does can i if in on for with what when how which who it its this that my me we you from as at by not no should would will there their about'.split(' ').forEach(function(w){STOP[w]=1;});
+function stem(w){return w.replace(/(ing|ed|es|s)$/,'');}
+function tok(s){return s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(w){return w&&!STOP[w];}).map(stem);}
 function search(q,D){
-  const qt=tok(q);if(!qt.length)return null;
-  const T=D.map(d=>tok(d.t+' '+d.x+' '+d.k)),N=T.length,avg=T.reduce((a,t)=>a+t.length,0)/N,k1=1.2,b=.75;
-  const df={};T.forEach(t=>new Set(t).forEach(w=>df[w]=(df[w]||0)+1));
-  const ql=q.toLowerCase(),wantNW=/northwind/.test(ql),wantLK=/lakeside/.test(ql);
-  const sc=T.map((t,i)=>{let s=0;qt.forEach(w=>{const f=t.filter(x=>x===w).length;if(!f)return;const idf=Math.log(1+(N-df[w]+.5)/(df[w]+.5));s+=idf*f*(k1+1)/(f+k1*(1-b+b*t.length/avg));});
-    const id=D[i].id;if(wantNW&&id.endsWith('LK'))s*=.4;if(wantLK&&id.endsWith('NW'))s*=.4;return {d:D[i],s};}).sort((a,c)=>c.s-a.s);
-  return sc[0].s>=2.2?sc[0]:null;
+  var qt=tok(q);if(!qt.length)return null;
+  var T=D.map(function(d){return tok(d.t+' '+d.x+' '+d.k);}),N=T.length,avg=T.reduce(function(a,t){return a+t.length;},0)/N,df={};
+  T.forEach(function(t){var seen={};t.forEach(function(w){if(!seen[w]){seen[w]=1;df[w]=(df[w]||0)+1;}});});
+  var ql=q.toLowerCase(),nw=/northwind/.test(ql),lk=/lakeside/.test(ql),best=null;
+  T.forEach(function(t,i){var s=0;qt.forEach(function(w){var f=0;t.forEach(function(x){if(x===w)f++;});if(!f)return;var idf=Math.log(1+(N-df[w]+.5)/(df[w]+.5));s+=idf*f*2.2/(f+1.2*(.25+.75*t.length/avg));});
+    var id=D[i].id;if(nw&&/LK$/.test(id))s*=.4;if(lk&&/NW$/.test(id))s*=.4;if(!best||s>best.s)best={d:D[i],s:s};});
+  return best&&best.s>=2.2?best:null;
 }
 
-/* =============== CASES =============== */
-const DAY0=new Date(2026,0,1);
-const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-const addD=(d,n)=>new Date(d.getTime()+n*864e5);
-let cseq=1000;
-function genCase(B,rule,r=R){
-  const fam=rule.split('-')[0],client=rule.includes('-')?rule.split('-')[1]:pick(['NW','LK'],r),C=B[client];
-  const c={id:client+'-26-'+(++cseq)+ri(10,99,r),client,service:pick(['pt','office'],r),dos:addD(DAY0,ri(150,250,r)),days:ri(15,Math.max(20,C.tf-10),r),proof:null,other:'none',eob:false,auth:null,rule};
-  if(fam==='TF'){c.days=r()<.6?C.tf+ri(3,45,r):ri(Math.max(10,C.tf-40),C.tf-1,r);}
-  if(fam==='EX'){c.days=C.tf+ri(5,60,r);c.proof={type:pick(['clearinghouse','payer_ack'],r),day:ri(5,C.tf+20,r),read:r()>.15};}
+/* ---------------- claims ---------------- */
+var DAY0=new Date(2026,0,1);
+function fmt(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function addD(d,n){return new Date(d.getTime()+n*864e5);}
+var cseq=100;
+function genCase(B,rule,r){
+  r=r||R;var fam=rule.split('-')[0],client=rule.indexOf('-')>0?rule.split('-')[1]:pick(['NW','LK'],r),C=B[client];
+  var c={id:client+'-'+(++cseq)+ri(10,99,r),client:client,service:pick(['pt','office'],r),dos:addD(DAY0,ri(150,250,r)),days:ri(15,Math.max(20,C.tf-10),r),proof:null,other:false,stmt:false,auth:null,rule:rule};
+  if(fam==='TF')c.days=r()<.6?C.tf+ri(3,45,r):ri(Math.max(10,C.tf-40),C.tf-1,r);
+  if(fam==='EX'){c.days=C.tf+ri(5,60,r);c.proof={type:pick(['clearinghouse','payer'],r),day:ri(5,C.tf+20,r),read:r()>.15};}
   if(fam==='PA'){c.service='mri';c.auth=r()<.45;}
-  if(fam==='COB'){c.other='primary';c.eob=r()<.5;}
+  if(fam==='COB'){c.other=true;c.stmt=r()<.5;}
   c.recv=addD(c.dos,c.days);return c;
 }
-function twinOf(c){const t=JSON.parse(JSON.stringify(c));t.dos=new Date(c.dos);t.recv=new Date(c.recv);t.client=c.client==='NW'?'LK':'NW';t.id=t.client+c.id.slice(2);t.rule=c.rule.includes('-')?c.rule.split('-')[0]+'-'+t.client:c.rule;t.twin=true;return t;}
+function twinOf(c){var t=JSON.parse(JSON.stringify(c));t.dos=new Date(c.dos);t.recv=new Date(c.recv);t.client=c.client==='NW'?'LK':'NW';t.id=t.client+c.id.slice(2);t.rule=c.rule.indexOf('-')>0?c.rule.split('-')[0]+'-'+t.client:c.rule;t.twin=true;return t;}
 function decide(B,c){
-  const C=B[c.client],S=C.short;
-  if(c.other==='primary'&&!c.eob)return {a:'PEND_COB',rule:'COB',why:'The member has other coverage marked primary and no primary EOB is attached.'};
-  if(c.service==='mri'&&C.auth.includes('mri')&&!c.auth)return {a:'DENY_PA',rule:'PA-'+c.client,why:`${S} requires prior authorization for MRI, and none is on file.`};
+  var C=B[c.client],S=C.short;
+  if(c.other&&!c.stmt)return {a:'PEND',rule:'COB',why:'Another insurer pays first and its statement isn\u2019t attached, so hold and ask for it.'};
+  if(c.service==='mri'&&C.mri&&!c.auth)return {a:'DENY_PA',rule:'PA-'+c.client,why:S+' needs pre-approval for an MRI, and there isn\u2019t one.'};
   if(c.days>C.tf){
     if(c.proof){
       if(!c.proof.read)return {a:'SUPER',rule:'EX-'+c.client,why:'Proof is attached but its date can\u2019t be read, so a supervisor decides.'};
-      if(!C.proof.includes(c.proof.type))return {a:'DENY_TF',rule:'EX-'+c.client,why:`Day ${c.days} is past ${S}\u2019s ${C.tf}-day limit, and ${S} doesn\u2019t accept a ${PROOF[c.proof.type].toLowerCase()} as proof.`};
-      if(c.proof.day<=C.tf)return {a:'PAY',rule:'EX-'+c.client,why:`Late (day ${c.days}), but the ${PROOF[c.proof.type].toLowerCase()} shows the first submission on day ${c.proof.day}, inside ${S}\u2019s ${C.tf} days.`};
-      return {a:'DENY_TF',rule:'EX-'+c.client,why:`The proof shows the first submission on day ${c.proof.day}, which is already past ${S}\u2019s ${C.tf}-day limit.`};
+      if(C.proof.indexOf(c.proof.type)<0)return {a:'DENY_TF',rule:'EX-'+c.client,why:'It\u2019s past '+S+'\u2019s '+C.tf+'-day deadline, and '+S+' doesn\u2019t accept a '+PROOF[c.proof.type]+' as proof.'};
+      if(c.proof.day<=C.tf)return {a:'PAY',rule:'EX-'+c.client,why:'It arrived late, but the '+PROOF[c.proof.type]+' shows it was first sent on day '+c.proof.day+', inside '+S+'\u2019s '+C.tf+' days.'};
+      return {a:'DENY_TF',rule:'EX-'+c.client,why:'The proof shows it was first sent on day '+c.proof.day+', already past '+S+'\u2019s '+C.tf+'-day deadline.'};
     }
-    return {a:'DENY_TF',rule:'TF-'+c.client,why:`Received on day ${c.days}. ${S} allows ${C.tf} days.`};
+    return {a:'DENY_TF',rule:'TF-'+c.client,why:'It arrived on day '+c.days+'. '+S+' allows '+C.tf+' days.'};
   }
-  if(c.other==='primary')return {a:'PAY',rule:'COB',why:'The primary plan\u2019s EOB is attached, so pay as the secondary plan.'};
-  if(c.service==='mri')return {a:'PAY',rule:'PA-'+c.client,why:C.auth.includes('mri')?`Prior authorization is on file and day ${c.days} is inside ${S}\u2019s ${C.tf} days.`:`${S} doesn\u2019t require prior authorization for MRI, and day ${c.days} is inside its ${C.tf}-day limit.`};
-  return {a:'PAY',rule:'TF-'+c.client,why:`Received on day ${c.days}, inside ${S}\u2019s ${C.tf}-day limit.`};
+  if(c.other)return {a:'PAY',rule:'COB',why:'The other insurer\u2019s statement is attached, so pay the rest.'};
+  if(c.service==='mri')return {a:'PAY',rule:'PA-'+c.client,why:C.mri?'Pre-approval is on file and it\u2019s inside the '+C.tf+'-day deadline.':S+' doesn\u2019t need MRI pre-approval, and it\u2019s inside the '+C.tf+'-day deadline.'};
+  return {a:'PAY',rule:'TF-'+c.client,why:'It arrived on day '+c.days+', inside '+S+'\u2019s '+C.tf+'-day deadline.'};
 }
 function diagnose(B,c,ans,k){
   if(ans===k.a)return null;
-  if(c.client){const o=decide(B,Object.assign({},c,{client:c.client==='NW'?'LK':'NW'}));if(o.a===ans)return 'Client mix-up';}
-  if(isExc(k.rule)&&k.a==='PAY'&&ans==='DENY_TF')return 'Missed the exception';
-  if(isExc(k.rule)&&k.a==='DENY_TF'&&ans==='PAY')return 'Accepted invalid proof';
-  if(k.a==='SUPER')return 'Should have escalated';
-  if(ans==='SUPER')return 'Escalated a routine case';
-  if(ans==='PEND_COB'||k.a==='PEND_COB')return 'COB confusion';
-  if(ans==='DENY_PA'||k.a==='DENY_PA')return 'Prior auth rule';
-  return 'Rule application';
+  var o=decide(B,Object.assign({},c,{client:c.client==='NW'?'LK':'NW'}));if(o.a===ans)return 'Used the other client\u2019s rule';
+  if(isExc(k.rule)&&k.a==='PAY'&&ans==='DENY_TF')return 'Missed valid proof';
+  if(isExc(k.rule)&&k.a==='DENY_TF'&&ans==='PAY')return 'Accepted proof that doesn\u2019t count';
+  if(k.a==='SUPER')return 'Should have asked a supervisor';
+  if(ans==='SUPER')return 'Sent a routine claim to the supervisor';
+  if(ans==='PEND'||k.a==='PEND')return 'Other-insurer rule';
+  if(ans==='DENY_PA'||k.a==='DENY_PA')return 'Pre-approval rule';
+  return 'Applied the wrong rule';
 }
 
-/* =============== STORE =============== */
-const KEY='cleared-poc-v1';
-let ST,mem=null;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){mem=JSON.stringify(ST);}};
-const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s);}catch(e){if(mem)return JSON.parse(mem);}return null;};
-function newMastery(){const m={};Object.keys(RULES).forEach(k=>m[k]=.5);return m;}
-function learn(L,rule,ok,conf){
-  const m=L.mastery[rule]??.5,target=ok?1:0,rate=ok?.25:(conf==='sure'?.4:.3);
-  L.mastery[rule]=Math.max(0,Math.min(1,m+rate*(target-m)));
-}
+/* ---------------- store ---------------- */
+var KEY='cleared-v2',ST=null,memStore=null;
+function save(){var s=JSON.stringify(ST);try{localStorage.setItem(KEY,s);}catch(e){memStore=s;}}
+function load(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s);}catch(e){if(memStore)return JSON.parse(memStore);}return null;}
+function newM(){var m={};Object.keys(RULES).forEach(function(k){m[k]=.5;});return m;}
+function learn(L,rule,ok,conf){var m=L.mastery[rule];if(m==null)m=.5;var rate=ok?.25:(conf==='sure'?.4:.3);L.mastery[rule]=Math.max(0,Math.min(1,m+rate*((ok?1:0)-m)));}
+function mk(id,name,proc,day){return {id:id,name:name,proc:proc,day:day,modules:14,mastery:newM(),att:[],tutor:0,met:false,assigned:null,status:'training',rel:null,held:false};}
 function seed(){
-  const r=mulberry(20261220);cseq=1000;
-  const B=JSON.parse(JSON.stringify(BASE_BOOK));
-  const people=[
-   ['Kavya N.','rt',{COB:.35},2,0],['Arjun K.','cx',{'TF-LK':.3,'EX-LK':.5},3,0],['Fatima R.','cx',{'EX-NW':.35,'EX-LK':.3,'TF-LK':.6},0,9],
-   ['Rohan M.','cx',{'EX-NW':.55,'EX-LK':.5},4,1],['Tenzin D.','rt',{'TF-LK':.55},1,2],['Imran Q.','rt',{'PA-NW':.45},0,1],
-   ['Priya J.','cx',{'EX-LK':.6},1,2],['Lakshmi V.','rt',{},0,3],['Sneha P.','rt',{},0,1],['Ankit B.','cx',{},0,2],['Dev P.','cx',{},0,0]
-  ];
-  const rules=Object.keys(RULES),L={};
-  const mk=(id,name,proc,day)=>({id,name,proc,day,modules:14,mastery:newMastery(),att:[],tutor:0,trainer:0,assigned:null,status:'training',rel:null,notes:[]});
-  people.forEach(([name,proc,weak,cw,tutor],i)=>{
-    const x=mk('L'+i,name,proc,ri(14,18,r));x.tutor=tutor;
-    if(name==='Ankit B.')x.modules=12;
-    let cwLeft=cw;
-    for(let j=0;j<28;j++){
-      const rule=pick(proc==='cx'&&j%3===0?['EX-NW','EX-LK']:rules,r),p=weak[rule]??(name==='Dev P.'||name==='Lakshmi V.'||name==='Sneha P.'||name==='Ankit B.'?.95:.84),ok=r()<p;
-      const conf=ok?'sure':(cwLeft>0&&j>18?(cwLeft--,'sure'):'unsure');
-      x.att.push({rule,ok,conf,label:ok?null:(rule.startsWith('TF')?'Client mix-up':rule.startsWith('EX')?'Missed the exception':rule==='COB'?'COB confusion':'Prior auth rule'),ver:'old'});learn(x,rule,ok,conf);
+  var r=mulberry(20261220);cseq=100;
+  var people=[['Kavya N.','cx',{COB:.35},2,0],['Arjun K.','cx',{'TF-LK':.3,'EX-LK':.5},3,0],['Fatima R.','cx',{'EX-NW':.35,'EX-LK':.3,'TF-LK':.6},0,9],
+   ['Rohan M.','cx',{'EX-NW':.55,'EX-LK':.5},3,1],['Tenzin D.','rt',{'TF-LK':.55},1,2],['Imran Q.','rt',{'PA-NW':.45},0,1],
+   ['Priya J.','cx',{'EX-LK':.6},1,2],['Lakshmi V.','rt',{},0,3],['Sneha P.','rt',{},0,1],['Ankit B.','cx',{},0,2],['Dev P.','cx',{},0,0]];
+  var rules=Object.keys(RULES),L={};
+  people.forEach(function(p,i){
+    var x=mk('L'+i,p[0],p[1],ri(14,18,r)),weak=p[2],cw=p[3];x.tutor=p[4];if(p[0]==='Ankit B.')x.modules=12;
+    for(var j=0;j<28;j++){
+      var rule=pick(p[1]==='cx'&&j%3===0?['EX-NW','EX-LK']:rules,r),strong=/Dev|Lakshmi|Sneha|Ankit/.test(p[0]),pr=weak[rule]!=null?weak[rule]:(strong?.95:.84),ok=r()<pr;
+      var conf=ok?'sure':(cw>0&&j>18?(cw--,'sure'):'unsure');
+      x.att.push({rule:rule,ok:ok,conf:conf,label:ok?null:(rule.indexOf('TF')===0?'Used the other client\u2019s rule':isExc(rule)?'Missed valid proof':rule==='COB'?'Other-insurer rule':'Pre-approval rule')});learn(x,rule,ok,conf);
     }
     L[x.id]=x;
   });
-  // Meera: designed history (oldest first)
-  const M=mk('M','Meera S.','cx',17);M.tutor=3;
-  const H=[['TF-LK',0,'sure','Client mix-up'],['EX-LK',0,'unsure','Missed the exception'],['TF-LK',0,'sure','Client mix-up'],['EX-NW',0,'unsure','Missed the exception'],
-   ['TF-NW',1],['EX-LK',0,'unsure','Missed the exception'],['TF-LK',0,'unsure','Client mix-up'],['PA-NW',1],['TF-NW',1],['EX-NW',1],['COB',1],['PA-LK',1],['TF-NW',1],['TF-LK',1],['EX-LK',0,'unsure','Missed the exception'],
+  var M=mk('M','Meera S.','cx',17);M.tutor=3;
+  var H=[['TF-LK',0,'sure','Used the other client\u2019s rule'],['EX-LK',0,'unsure','Missed valid proof'],['TF-LK',0,'sure','Used the other client\u2019s rule'],['EX-NW',0,'unsure','Missed valid proof'],
+   ['TF-NW',1],['EX-LK',0,'unsure','Accepted proof that doesn\u2019t count'],['TF-LK',0,'unsure','Used the other client\u2019s rule'],['PA-NW',1],['TF-NW',1],['EX-NW',1],['COB',1],['PA-LK',1],['TF-NW',1],['TF-LK',1],['EX-LK',0,'unsure','Missed valid proof'],
    ['PA-NW',1],['TF-NW',1],['COB',1],['EX-NW',1],['TF-LK',1],['PA-LK',1],['TF-NW',1],['COB',1],['TF-LK',1],['PA-NW',1]];
-  H.forEach(h=>{const ok=!!h[1],conf=h[2]||'sure';M.att.push({rule:h[0],ok,conf,label:h[3]||null,ver:'old'});learn(M,h[0],ok,conf);});
+  H.forEach(function(h){var ok=!!h[1],conf=h[2]||'sure';M.att.push({rule:h[0],ok:ok,conf:conf,label:h[3]||null});learn(M,h[0],ok,conf);});
   L.M=M;
-  ST={book:B,learners:L,rules:{rt:{thr:85,exc:2,mode:'auto'},cx:{thr:85,exc:5,mode:'sign'}},faq:[],esc:[{q:'Can a corrected claim restart the filing clock?',who:'a learner',when:'yesterday'},{q:'Does Lakeside count weekends in the 180 days?',who:'a learner',when:'2 days ago'}],published:false,log:[]};
+  ST={book:JSON.parse(JSON.stringify(BASE_BOOK)),learners:L,rules:{rt:{thr:85,exc:2,mode:'auto'},cx:{thr:85,exc:5,mode:'sign'}},faq:[],esc:[{q:'Can a corrected claim restart the deadline?',when:'yesterday'},{q:'Do weekends count toward Lakeside\u2019s 180 days?',when:'2 days ago'}],published:false,tour:null};
   save();
 }
 
-/* =============== DERIVED =============== */
-const PROC={rt:'Routine claims',cx:'Claims with exceptions'};
-function stats(L){
-  const w=L.att.slice(-25),last10=L.att.slice(-10);
-  return {n:w.length,acc:w.length?w.filter(a=>a.ok).length/w.length:0,exc:w.filter(a=>a.ok&&isExc(a.rule)).length,cw:last10.filter(a=>!a.ok&&a.conf==='sure').length,
-    last:[...L.att].reverse().find(a=>!a.ok)};
-}
-function skillVal(L,k){const rs=SKILL[k][1];return Math.round(rs.reduce((a,r)=>a+L.mastery[r],0)/rs.length*100);}
-function weakestRule(L){const n=r=>L.att.filter(a=>a.rule===r).length;let c=Object.keys(RULES).filter(r=>n(r)>=2);if(!c.length)c=Object.keys(RULES);return c.sort((a,b)=>L.mastery[a]-L.mastery[b])[0];}
+/* ---------------- derived ---------------- */
+var PROC={rt:'Simple claims',cx:'Complex claims'};
+function stats(L){var w=L.att.slice(-25),l10=L.att.slice(-10),lastMiss=null;for(var i=L.att.length-1;i>=0;i--){if(!L.att[i].ok){lastMiss=L.att[i];break;}}
+  return {n:w.length,acc:w.length?w.filter(function(a){return a.ok;}).length/w.length:0,exc:w.filter(function(a){return a.ok&&isExc(a.rule);}).length,cw:l10.filter(function(a){return !a.ok&&a.conf==='sure';}).length,last:lastMiss};}
+function skillVal(L,rs){return Math.round(rs.reduce(function(a,r){return a+L.mastery[r];},0)/rs.length*100);}
+function weakest(L){var n=function(r){return L.att.filter(function(a){return a.rule===r;}).length;};var c=Object.keys(RULES).filter(function(r){return n(r)>=2;});if(!c.length)c=Object.keys(RULES);return c.sort(function(a,b){return L.mastery[a]-L.mastery[b];})[0];}
 function verdict(L){
-  const rule=ST.rules[L.proc],s=stats(L);
-  const checks=[['Accuracy, last 25 cases',Math.round(s.acc*100)+'%','≥ '+rule.thr+'%',s.n>=25&&s.acc*100>=rule.thr],['Exceptions correct',String(s.exc),'≥ '+rule.exc,s.exc>=rule.exc],['Mandatory modules',L.modules+'/14','14/14',L.modules>=14],['Confident misses, last 10',String(s.cw),'≤ 1',s.cw<=1]];
-  if(L.held&&L.assigned)checks.push(['Supervisor hold','drill open','finish drill',false]);
+  var rule=ST.rules[L.proc],s=stats(L);
+  var checks=[
+   {t:'Right on '+rule.thr+'% of the last 25 claims',v:'Now '+Math.round(s.acc*100)+'%',ok:s.n>=25&&s.acc*100>=rule.thr},
+   {t:rule.exc+' late-claim proof cases right',v:'Now '+s.exc,ok:s.exc>=rule.exc},
+   {t:'All 14 required modules done',v:'Now '+L.modules,ok:L.modules>=14},
+   {t:'At most 1 \u201cwrong but sure\u201d in the last 10',v:'Now '+s.cw,ok:s.cw<=1}];
+  if(L.held&&L.assigned)checks.push({t:'Finish the practice the supervisor set',v:L.assigned.left+' left',ok:false});
   if(L.held&&!L.assigned)L.held=false;
-  const ready=checks.every(c=>c[3]);
-  let status=L.status==='released'?'released':ready?(rule.mode==='auto'?'auto':'awaiting'):'training';
-  return {checks,ready,status,s};
+  var met=checks.filter(function(c){return c.ok;}).length,ready=met===checks.length;
+  var status=L.status==='released'?'released':ready?(rule.mode==='auto'?'auto':'awaiting'):'training';
+  return {checks:checks,met:met,ready:ready,status:status,s:s};
 }
-function syncAuto(){Object.values(ST.learners).forEach(L=>{const v=verdict(L);if(v.status==='auto'&&L.status!=='released'){L.status='released';L.rel={by:'Rule (automatic)',day:L.day};}});}
-function flags(L){
-  const s=stats(L),out=[];if(L.status==='released')return out;
-  const wk=weakestRule(L),wv=Math.round(L.mastery[wk]*100);
-  if(s.cw>=2)out.push({t:'Confident misses',d:`${s.cw} wrong answers marked \u201csure\u201d in the last 10 cases`,act:'drill',rule:wk});
-  if(L.tutor>=6&&L.trainer===0&&s.acc<.8)out.push({t:'Quiet struggle',d:`${L.tutor} questions to the tutor, none to you; accuracy ${pc(s.acc)}`,act:'meet'});
-  if(wv<60&&L.att.filter(a=>a.rule===wk).length>=3){const lbl=L.att.slice(-15).filter(a=>!a.ok).map(a=>a.label);const top=lbl.sort((a,b)=>lbl.filter(x=>x===b).length-lbl.filter(x=>x===a).length)[0];
-    out.push({t:RULES[wk],d:`Mastery ${wv}%${top?'; most recent misses: '+top.toLowerCase():''}`,act:'drill',rule:wk});}
-  return out;
+function syncAuto(){Object.keys(ST.learners).forEach(function(id){var L=ST.learners[id],v=verdict(L);if(v.status==='auto'){L.status='released';L.rel={by:'Released automatically',day:L.day};}});}
+function flag(L){
+  if(L.status==='released')return null;var s=stats(L);
+  if(s.cw>=2)return {t:'Wrong but sure',d:s.cw+' wrong answers in the last 10 were marked \u201csure\u201d. These are the mistakes that reach live work.'};
+  if(L.tutor>=6&&s.acc<.8)return {t:'Struggling quietly',d:'Asked the tutor '+L.tutor+' questions but never the trainer; right on '+pc(s.acc)+' of recent claims.'};
+  var wk=weakest(L),wv=Math.round(L.mastery[wk]*100);
+  if(wv<60&&L.att.filter(function(a){return a.rule===wk;}).length>=3){var miss=L.att.slice(-15).filter(function(a){return !a.ok&&a.rule===wk;}).length;return {t:RULES[wk],d:'Weakest rule ('+wv+'% mastery)'+(miss?'; '+miss+' recent mistake'+(miss>1?'s':'')+' on it':'')+'.'};}
+  return null;
 }
 
-/* =============== LEARNER UI =============== */
-let cur=null,ans=null,conf=null,answered=false;
-const ME=()=>ST.learners.M;
-function nextRule(L){
-  if(L.assigned&&L.assigned.left>0)return L.assigned.rule;
-  if(R()<.6)return weakestRule(L);
-  return pick(Object.keys(RULES));
-}
+/* ---------------- learner ---------------- */
+var cur=null,ans=null,conf=null,answered=false;
+function ME(){return ST.learners.M;}
+function nextRule(L){if(L.assigned&&L.assigned.left>0)return L.assigned.rule;if(R()<.6)return weakest(L);return pick(Object.keys(RULES));}
 function newCase(twin){cur=twin&&cur?twinOf(cur):genCase(ST.book,nextRule(ME()));ans=null;conf=null;answered=false;drawCase();}
-function drawLearner(){
-  const L=ME(),v=verdict(L);
-  $('#lMeta').textContent=`Day ${L.day} · ${PROC[L.proc]} · prior claims experience`;
-  $('#lChk').innerHTML=v.checks.map(c=>`<li><span>${c[0]}</span><span><b>${c[1]}</b> <span class="mini">${c[2]}</span> <span class="${c[3]?'ok':'no'}">${c[3]?'✓':'·'}</span></span></li>`).join('');
-  $('#lStatus').innerHTML=v.status==='released'?`<span class="pill go">Released on day ${L.rel.day} · ${esc(L.rel.by)}</span>`:v.status==='awaiting'?'<span class="pill go">Meets the rule · waiting for supervisor sign-off</span>':'<span class="pill">Not yet ready</span>';
-  $('#lSkills').innerHTML=Object.keys(SKILL).map(k=>{const v2=skillVal(L,k);return `<div class="sk"><div class="r"><span>${SKILL[k][0]}</span><span>${v2}%</span></div><div class="bar"><i class="${v2<50?'b':v2<75?'w':''}" style="width:${v2}%"></i></div></div>`;}).join('');
+function drawReady(fl){
+  var L=ME(),v=verdict(L);
+  var head=v.status==='released'?'<span class="pill go">Released on day '+L.rel.day+'</span>':v.status==='awaiting'?'<span class="pill go">Ready · waiting for supervisor</span>':'<span class="pill">'+v.met+' of '+v.checks.length+' checks met</span>';
+  $('#readyCard').innerHTML='<div class="person"><div class="av">MS</div><div><b>Meera S.</b><div class="xs mute">Day '+L.day+' · complex claims</div></div></div>'+
+   '<div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="lbl">Ready to work alone?</span>'+head+'</div>'+
+   '<ul class="checks">'+v.checks.map(function(c){return '<li><span class="mk '+(c.ok?'ok':'')+'">'+(c.ok?'✓':'')+'</span><span>'+c.t+'<small>'+c.v+'</small></span></li>';}).join('')+'</ul>';
+  $('#skillCard').innerHTML='<div class="lbl">Mastery by rule area</div>'+SKILL.map(function(s,i){var x=skillVal(L,s[1]);return '<div class="skill" id="sk'+i+'"><div class="r"><span>'+s[0]+'</span><b>'+x+'%</b></div><div class="meter"><i class="'+(x<50?'b':x<75?'w':'')+'" style="width:'+x+'%"></i></div></div>';}).join('');
+  if(fl!=null)flash($('#sk'+fl));
 }
-function fact(l,v,hl){return `<div class="${hl?'hl':''}"><span>${l}</span>${v}</div>`;}
+function situation(c){
+  var C=ST.book[c.client],h=[];
+  h.push('<p>A <b>'+C.name+'</b> member had <b>'+SERV[c.service]+'</b> on '+fmt(c.dos)+'.</p>');
+  h.push('<p>The claim arrived on '+fmt(c.recv)+', <b>'+c.days+' days</b> after the service.</p>');
+  if(c.proof)h.push('<p>The provider attached a <b>'+PROOF[c.proof.type]+'</b> '+(c.proof.read?'saying they first sent it on <b>day '+c.proof.day+'</b>.':'but <b>its date can\u2019t be read</b>.')+'</p>');
+  if(c.other)h.push('<p>The member has <b>another insurer that pays first</b>. Its statement is <b>'+(c.stmt?'attached':'not attached')+'</b>.</p>');
+  if(c.service==='mri')h.push('<p>MRI pre-approval: <b>'+(c.auth?'on file':'none on file')+'</b>.</p>');
+  return h.join('');
+}
+function rulesTable(c){
+  var B=ST.book,hn=c.client==='NW'?' class="hl"':'',hl=c.client==='LK'?' class="hl"':'';
+  return '<table class="rules"><tr><th></th><th'+hn+'>Northwind</th><th'+hl+'>Lakeside</th></tr>'+
+   '<tr><td>Deadline</td><td'+hn+'>'+B.NW.tf+' days</td><td'+hl+'>'+B.LK.tf+' days</td></tr>'+
+   '<tr><td>Proof that counts if late</td><td'+hn+'>Clearinghouse receipt or insurer letter</td><td'+hl+'>Insurer letter only</td></tr>'+
+   '<tr><td>MRI pre-approval</td><td'+hn+'>Needed</td><td'+hl+'>Not needed</td></tr>'+
+   '<tr><td>Other insurer pays first</td><td colspan="2">Hold until its statement arrives</td></tr>'+
+   '<tr><td>Date unreadable</td><td colspan="2">Send to supervisor</td></tr></table>';
+}
 function drawCase(){
-  const c=cur,B=ST.book,C=B[c.client],L=ME();
-  const drill=L.assigned&&L.assigned.left>0?`<div class="banner">Drill from your trainer: <b>${RULES[L.assigned.rule]}</b> · ${L.assigned.left} case${L.assigned.left>1?'s':''} left</div>`:'';
-  const proof=c.proof?`${PROOF[c.proof.type]}, ${c.proof.read?'first submitted on day '+c.proof.day:'date unreadable'}`:'None';
-  let h=drill+`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div class="lbl">Case ${c.id}${c.twin?' · twin: same claim, other client':''}</div><span class="pill">${RULES[c.rule]}</span></div>
-   <h3 style="font-size:19px;margin-top:4px">${C.name} <span class="xs mute">${C.plan}</span></h3>
-   <div class="claim">${fact('Service',SERV[c.service][0])}${fact('Billed','$'+SERV[c.service][1].toFixed(2))}${fact('Date of service',fmt(c.dos))}${fact('Received',fmt(c.recv)+' · day '+c.days,1)}
-   ${fact('Other coverage',c.other==='primary'?'Spouse\u2019s employer plan, primary':'None on file',c.other==='primary')}${fact('Primary EOB',c.other==='primary'?(c.eob?'Attached':'Not attached'):'n/a')}
-   ${fact('Prior auth',c.service==='mri'?(c.auth?'On file':'Not on file'):'n/a',c.service==='mri')}${fact('Proof of timely filing',proof,!!c.proof)}</div>
-   <div class="lbl" style="margin-bottom:8px">Your decision</div>
-   <div class="acts">${Object.keys(ACT).map(a=>`<button class="opt" data-a="${a}" ${answered?'disabled':''}>${ACT[a]}</button>`).join('')}</div>
-   <div class="conf"><span class="sm">How sure are you?</span><div class="seg" id="confSeg"><button data-c="sure">Sure</button><button data-c="unsure">Not sure</button></div><button class="btn go" id="subBtn" disabled>Submit</button></div>
-   <div id="fbBox"></div>`;
-  $('#caseCard').innerHTML=h;
-  $$('#caseCard .opt').forEach(b=>b.onclick=()=>{if(answered)return;ans=b.dataset.a;$$('#caseCard .opt').forEach(x=>x.style.borderColor=x===b?'var(--ink)':'');ready();});
-  $$('#confSeg button').forEach(b=>b.onclick=()=>{if(answered)return;conf=b.dataset.c;$$('#confSeg button').forEach(x=>x.classList.toggle('on',x===b));ready();});
+  var c=cur,L=ME(),acts=['PAY','DENY_TF','PEND','SUPER'];if(c.service==='mri')acts.splice(2,0,'DENY_PA');
+  var drill=L.assigned&&L.assigned.left>0?'<div class="pill warn" style="margin-bottom:10px">Practice from trainer: '+RULES[L.assigned.rule]+' · '+L.assigned.left+' left</div>':'';
+  $('#caseCard').innerHTML=drill+
+   '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="lbl">Practice claim '+esc(c.id)+(c.twin?' · same claim, other client':'')+'</span><span class="xs mute">Made up for practice</span></div>'+
+   '<div class="situ" style="margin-top:8px">'+situation(c)+'</div>'+
+   '<details class="more" open><summary>Client rules (rulebook v'+ST.book.NW.ver+' / v'+ST.book.LK.ver+')</summary>'+rulesTable(c)+'</details>'+
+   '<div class="lbl" style="margin-top:14px">1. What should happen to this claim?</div>'+
+   '<div class="opts">'+acts.map(function(a){return '<button class="opt" data-a="'+a+'" aria-pressed="false">'+ACT[a]+'</button>';}).join('')+'</div>'+
+   '<div class="lbl" style="margin-top:14px">2. How sure are you?</div>'+
+   '<div class="seg2"><button data-c="sure" aria-pressed="false">Sure</button><button data-c="unsure" aria-pressed="false">Not sure</button></div>'+
+   '<button class="btn go wide" id="subBtn" style="margin-top:14px" disabled>Check my answer</button>'+
+   '<div id="fbBox"></div>';
+  $$('#caseCard .opt').forEach(function(b){b.onclick=function(){if(answered)return;ans=b.getAttribute('data-a');$$('#caseCard .opt').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});readyBtn();};});
+  $$('#caseCard .seg2 button').forEach(function(b){b.onclick=function(){if(answered)return;conf=b.getAttribute('data-c');$$('#caseCard .seg2 button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});readyBtn();};});
   $('#subBtn').onclick=submit;
 }
-const ready=()=>{$('#subBtn').disabled=!(ans&&conf)||answered;};
+function readyBtn(){var b=$('#subBtn');b.disabled=!(ans&&conf);b.textContent=!ans?'Pick what should happen':!conf?'Say how sure you are':'Check my answer';}
 function submit(){
   if(answered||!ans||!conf)return;answered=true;
-  const L=ME(),k=decide(ST.book,cur),ok=ans===k.a,lab=diagnose(ST.book,cur,ans,k),C=ST.book[cur.client];
-  L.att.push({rule:k.rule,ok,conf,label:lab,ver:C.ver,twin:!!cur.twin});learn(L,k.rule,ok,conf);
+  var L=ME(),k=decide(ST.book,cur),ok=ans===k.a,lab=diagnose(ST.book,cur,ans,k),C=ST.book[cur.client];
+  var before=verdict(L).met;
+  L.att.push({rule:k.rule,ok:ok,conf:conf,label:lab,twin:!!cur.twin});learn(L,k.rule,ok,conf);
   if(L.assigned&&L.assigned.left>0&&k.rule===L.assigned.rule){L.assigned.left--;if(!L.assigned.left)L.assigned=null;}
   syncAuto();save();
-  $$('#caseCard .opt').forEach(b=>{b.disabled=true;b.style.borderColor='';if(b.dataset.a===k.a)b.classList.add('ok');else if(b.dataset.a===ans)b.classList.add('no');});
-  $$('#confSeg button').forEach(b=>b.disabled=true);$('#subBtn').disabled=true;
-  const doc=docs(ST.book,ST.faq).find(d=>d.id===k.rule);
-  $('#fbBox').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct.':'Not quite. The answer is: '+ACT[k.a]+'.'}</b> ${k.why}${!ok?`<div style="margin-top:8px"><span class="pill bad">Labelled: ${lab}</span>${conf==='sure'?' <span class="pill warn">Confident miss · your trainer sees this</span>':''}</div>`:''}<br><span class="src">${doc?doc.src:''}</span></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="nextC">Next case</button>${cur.client&&!cur.twin?'<button class="btn ghost" id="twinC">Try its twin</button>':''}</div>`;
-  $('#nextC').onclick=()=>newCase(false);const t=$('#twinC');if(t)t.onclick=()=>newCase(true);
-  drawLearner();tourCheck();
+  $$('#caseCard .opt').forEach(function(b){b.disabled=true;var a=b.getAttribute('data-a');if(a===k.a)b.classList.add('ok');else if(a===ans)b.classList.add('no');});
+  $$('#caseCard .seg2 button').forEach(function(b){b.disabled=true;});$('#subBtn').style.display='none';
+  var after=verdict(L),si=0;SKILL.forEach(function(s,i){if(s[1].indexOf(k.rule)>=0)si=i;});
+  var change='<div style="margin-top:8px"><b>Readiness: '+after.met+' of '+after.checks.length+' checks met</b>'+(after.met>before?' (up from '+before+')':'')+(after.ready?' · ready for the supervisor':'')+'</div>';
+  $('#fbBox').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Right.':'Not quite. The answer is \u201c'+ACT[k.a]+'\u201d.')+'</b> '+k.why+
+   (ok?'':'<div style="margin-top:8px"><span class="pill bad">Mistake type: '+lab+'</span>'+(conf==='sure'?' <span class="pill warn">Wrong but sure · trainer is told</span>':'')+'</div>')+change+
+   '<span class="src">Source: '+RULES[k.rule]+', rulebook v'+C.ver+'</span></div>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="nextC">Next claim</button>'+(!cur.twin?'<button class="btn ghost" id="twinC">Same claim, other client</button>':'')+'</div>';
+  $('#nextC').onclick=function(){newCase(false);$('#caseCard').scrollIntoView&&$('#caseCard').scrollIntoView({block:'start'});};
+  var t=$('#twinC');if(t)t.onclick=function(){newCase(true);};
+  drawReady(si);tourCheck();
+  toast(ok?'Right. Mastery went up.':'Logged. Cleared will give Meera more of these.');
 }
 function ask(q){
-  q=q.trim();if(!q)return;const L=ME();L.tutor++;
-  const hit=search(q,docs(ST.book,ST.faq));
-  if(hit){$('#qOut').innerHTML=`<div class="bub me">${esc(q)}</div><div class="bub ai"><b>${esc(hit.d.t)}.</b> ${esc(hit.d.x)}<br><span class="src">${esc(hit.d.src)}</span></div>`;}
-  else{ST.esc.unshift({q,who:'a learner',when:'just now'});$('#qOut').innerHTML=`<div class="bub me">${esc(q)}</div><div class="bub ai">I couldn\u2019t find this in the current rulebook, so I won\u2019t guess. I\u2019ve sent it to your trainer; the batch won\u2019t see your name.</div>`;}
-  ST.asked=true;save();tourCheck();
+  q=q.trim();if(!q)return;var L=ME();L.tutor++;
+  var hit=search(q,docs(ST.book,ST.faq));
+  if(hit)$('#qOut').innerHTML='<div class="bub me">'+esc(q)+'</div><div class="bub ai"><b>'+esc(hit.d.t)+'.</b> '+esc(hit.d.x)+'<span class="src">Source: '+esc(hit.d.src)+'</span></div>';
+  else{ST.esc.unshift({q:q,when:'just now'});$('#qOut').innerHTML='<div class="bub me">'+esc(q)+'</div><div class="bub ai">That isn\u2019t in the rulebook, so I won\u2019t guess. I\u2019ve sent it to your trainer without your name.</div>';toast('Sent to the trainer');}
+  save();tourCheck();
 }
-$('#sugg').innerHTML=['What proof does Lakeside accept?','When can I pay a late Northwind claim?','COB vs subrogation?'].map(s=>`<button>${s}</button>`).join('');
-$$('#sugg button').forEach(b=>b.onclick=()=>ask(b.textContent));
-$('#qGo').onclick=()=>{ask($('#qIn').value);$('#qIn').value='';};
-$('#qIn').addEventListener('keydown',e=>{if(e.key==='Enter'){ask(e.target.value);e.target.value='';}});
+$('#chips').innerHTML=['What proof does Lakeside accept?','Does Northwind need MRI pre-approval?','What if another insurer pays first?'].map(function(s){return '<button class="chip">'+s+'</button>';}).join('');
+$$('#chips .chip').forEach(function(b){b.onclick=function(){ask(b.textContent);};});
+$('#qGo').onclick=function(){ask($('#qIn').value);$('#qIn').value='';};
+$('#qIn').addEventListener('keydown',function(e){if(e.key==='Enter'){ask(e.target.value);e.target.value='';}});
 
-/* =============== TRAINER UI =============== */
-let selId='M';
+/* ---------------- trainer ---------------- */
 function drawTrainer(){
-  const Ls=Object.values(ST.learners).map(L=>({L,v:verdict(L),f:flags(L),s:stats(L)})).sort((a,b)=>(b.f.length-a.f.length)||(a.s.acc-b.s.acc));
-  const need=Ls.filter(x=>x.f.length).length;
-  $('#tSum').textContent=`${Ls.length} learners shown · ${need} need you`;
-  $('#tTable').innerHTML='<thead><tr><th>Learner</th><th class="num">Last 25</th><th>Flag</th><th>Status</th></tr></thead><tbody>'+Ls.map(({L,v,f,s})=>`<tr data-id="${L.id}" class="${L.id===selId?'sel':''}" tabindex="0"><td><b>${esc(L.name)}</b><div class="mini">${PROC[L.proc]} · day ${L.day}</div></td><td class="num">${pc(s.acc)}</td><td>${f.length?`<span class="pill warn">${esc(f[0].t)}</span>`:'<span class="mini">None</span>'}</td><td>${v.status==='released'?'<span class="pill go">Released</span>':v.status==='awaiting'?'<span class="pill go">Ready</span>':L.assigned?'<span class="pill">Drill set</span>':'<span class="mini">Training</span>'}</td></tr>`).join('')+'</tbody>';
-  $$('#tTable tbody tr').forEach(tr=>{const g=()=>{selId=tr.dataset.id;drawTrainer();};tr.onclick=g;tr.onkeydown=e=>{if(e.key==='Enter')g();};});
-  const L=ST.learners[selId],f=flags(L),s=stats(L);
-  const recent=L.att.slice(-15).filter(a=>!a.ok).slice(-4).reverse();
-  $('#tDetail').innerHTML=`<div class="who"><div class="av l">${esc(L.name.split(' ').map(x=>x[0]).join(''))}</div><div><b>${esc(L.name)}</b><div class="mini">${PROC[L.proc]} · day ${L.day} · ${L.att.length} cases · ${L.tutor} tutor questions</div></div></div>
-   ${f.length?f.map(x=>`<div class="banner" style="margin:12px 0 0"><b>${esc(x.t)}</b><br>${esc(x.d)}</div>`).join(''):'<p class="sm soft" style="margin-top:12px">No flags. Accuracy '+pc(s.acc)+' over the last 25 cases.</p>'}
-   ${Object.keys(SKILL).map(k=>{const v2=skillVal(L,k);return `<div class="sk"><div class="r"><span>${SKILL[k][0]}</span><span>${v2}%</span></div><div class="bar"><i class="${v2<50?'b':v2<75?'w':''}" style="width:${v2}%"></i></div></div>`;}).join('')}
-   ${recent.length?'<div class="lbl" style="margin-top:12px">Recent misses</div><ul class="sm" style="padding-left:18px;margin:4px 0">'+recent.map(a=>`<li>${RULES[a.rule]}: ${esc(a.label||'')}${a.conf==='sure'?' (marked sure)':''}</li>`).join('')+'</ul>':''}
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${L.status==='released'?'':L.assigned?`<span class="pill">Drill set: ${RULES[L.assigned.rule]}, ${L.assigned.left} left</span>`:`<button class="btn go" id="drillBtn">Assign 5 cases: ${RULES[weakestRule(L)]}</button>`}${f.some(x=>x.act==='meet')&&!L.trainer?'<button class="btn ghost" id="meetBtn">Book a 15-min 1:1</button>':''}</div>`;
-  const d=$('#drillBtn');if(d)d.onclick=()=>{L.assigned={rule:weakestRule(L),left:5};save();toast('Drill sent to '+L.name);drawTrainer();if(L.id==='M'&&cur&&!answered)newCase(false);tourCheck();};
-  const m=$('#meetBtn');if(m)m.onclick=()=>{L.trainer=1;save();toast('1:1 booked with '+L.name);drawTrainer();};
-  $('#tEsc').innerHTML=ST.esc.length?ST.esc.map((e,i)=>`<div style="padding:10px 0;border-bottom:1px solid var(--rule)"><div class="sm"><b>${esc(e.q)}</b></div><div class="mini">${esc(e.who)} · ${esc(e.when)}</div><textarea id="ea${i}" placeholder="Your answer becomes a tutor answer, credited to you" aria-label="Answer"></textarea><button class="btn ghost" data-e="${i}" style="margin-top:6px;min-height:38px">Save answer</button></div>`).join(''):'<p class="sm soft" style="margin-top:8px">Nothing waiting.</p>';
-  $$('#tEsc [data-e]').forEach(b=>b.onclick=()=>{const i=+b.dataset.e,a=$('#ea'+i).value.trim();if(!a){toast('Type an answer first');return;}ST.faq.push({q:ST.esc[i].q,a,by:'Ritu T.',when:'today'});ST.esc.splice(i,1);save();toast('Saved. The tutor will use it from now on.');drawTrainer();});
+  var Ls=Object.keys(ST.learners).map(function(id){var L=ST.learners[id];return {L:L,f:flag(L),v:verdict(L)};});
+  var need=Ls.filter(function(x){return x.f&&!x.L.assigned;});
+  need.sort(function(a,b){return (b.L.id==='M')-(a.L.id==='M')||a.v.s.acc-b.v.s.acc;});
+  var rest=Ls.filter(function(x){return !(x.f&&!x.L.assigned);});
+  $('#tHead').textContent='Batch B-12 · '+need.length+' need you · '+Ls.length+' learners';
+  var card=function(x,hi){var L=x.L,ini=L.name.split(' ').map(function(p){return p[0];}).join('');
+    var act=L.status==='released'?'<span class="pill go">Released</span>':L.assigned?'<span class="pill">Practising: '+RULES[L.assigned.rule]+' · '+L.assigned.left+' left</span>':x.f?'<button class="btn go wide" data-dr="'+L.id+'">Give 5 practice claims: '+RULES[weakest(L)]+'</button>':x.v.status==='awaiting'?'<span class="pill go">Ready for sign-off</span>':'<span class="pill">On track</span>';
+    return '<div class="lc'+(hi?' hi':'')+'"><div class="person"><div class="av">'+esc(ini)+'</div><div style="flex:1"><b>'+esc(L.name)+'</b><div class="xs mute">'+PROC[L.proc]+' · day '+L.day+' · right on '+pc(x.v.s.acc)+' of recent claims</div></div></div>'+
+      (x.f?'<div class="why"><b>'+esc(x.f.t)+'.</b> '+esc(x.f.d)+'</div>':'<div style="height:10px"></div>')+act+'</div>';};
+  $('#tList').innerHTML=(need.length?need.map(function(x){return card(x,true);}).join(''):'<p class="sm soft">Nobody needs you right now.</p>')+
+    '<details class="more"><summary>Everyone else ('+rest.length+')</summary>'+rest.map(function(x){return card(x,false);}).join('')+'</details>';
+  $$('[data-dr]').forEach(function(b){b.onclick=function(){var L=ST.learners[b.getAttribute('data-dr')];L.assigned={rule:weakest(L),left:5};save();toast('Sent 5 practice claims to '+L.name);drawTrainer();if(L.id==='M'&&cur&&!answered)newCase(false);tourCheck();};});
+  $('#tEsc').innerHTML=ST.esc.length?ST.esc.map(function(e,i){return '<div style="padding:12px 0;border-bottom:1px solid var(--rule)"><b class="sm">'+esc(e.q)+'</b><div class="xs mute">From a learner · '+esc(e.when)+'</div><textarea id="ea'+i+'" rows="2" placeholder="Your answer. The tutor will reuse it." aria-label="Answer" style="margin-top:8px"></textarea><button class="btn ghost" data-e="'+i+'" style="margin-top:8px;min-height:44px">Save answer</button></div>';}).join(''):'<p class="sm soft" style="margin-top:8px">Nothing waiting.</p>';
+  $$('#tEsc [data-e]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-e'),a=$('#ea'+i).value.trim();if(!a){toast('Type an answer first');return;}ST.faq.push({q:ST.esc[i].q,a:a,by:'Ritu (trainer)'});ST.esc.splice(i,1);save();toast('Saved. The tutor will use it from now on.');drawTrainer();};});
 }
 
-/* =============== SUPERVISOR UI =============== */
-let sp='cx';
+/* ---------------- supervisor ---------------- */
 function drawSuper(){
   syncAuto();
-  const rule=ST.rules[sp];
-  $('#procSeg').innerHTML=Object.keys(PROC).map(p=>`<button data-p="${p}" class="${p===sp?'on':''}">${PROC[p]}</button>`).join('');
-  $$('#procSeg button').forEach(b=>b.onclick=()=>{sp=b.dataset.p;drawSuper();});
-  $('#rThr').value=rule.thr;$('#rThrV').textContent=rule.thr+'%';$('#rExc').value=rule.exc;$('#rExcV').textContent=rule.exc;
-  $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===rule.mode));
-  const B=ST.book;
-  $('#rbInfo').innerHTML=`Northwind v${B.NW.ver}: filing limit ${B.NW.tf} days<br>Lakeside v${B.LK.ver}: filing limit ${B.LK.tf} days<div class="mini" style="margin-top:4px">${B.NW.note}</div>`;
-  const Ls=Object.values(ST.learners).filter(L=>L.proc===sp).map(L=>({L,v:verdict(L)}));
-  const wait=Ls.filter(x=>x.v.status==='awaiting'),rel=Ls.filter(x=>x.v.status==='released'),tr=Ls.filter(x=>x.v.status==='training').sort((a,b)=>b.v.s.acc-a.v.s.acc);
-  const ev=({L,v})=>`<div class="card" style="margin-top:12px;padding:16px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(L.name)}</b><span class="mini">day ${L.day}</span></div>
-     <div class="ev">${v.checks.map(c=>`<div><b>${c[1]}</b><span>${c[0]}</span></div>`).join('')}</div>
-     <div class="mini">Last miss: ${v.s.last?RULES[v.s.last.rule]+' · '+esc(v.s.last.label||''):'none'}</div>
-     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn go" data-ap="${L.id}">Approve release</button><button class="btn ghost" data-ho="${L.id}">Hold: assign 5 exception cases</button></div></div>`;
-  $('#sList').innerHTML=`<div class="lbl">${PROC[sp]} · ${rule.mode==='auto'?'releases automatically':'needs your sign-off'}</div>
-    <h3 style="font-size:18px;margin:12px 0 0">Waiting for sign-off <span class="mini">${wait.length}</span></h3>${wait.length?wait.map(ev).join(''):'<p class="sm soft" style="margin-top:6px">No one is waiting.</p>'}
-    <h3 style="font-size:18px;margin:22px 0 6px">Released <span class="mini">${rel.length}</span></h3>${rel.length?rel.map(({L})=>`<div class="row"><div class="g"><b>${esc(L.name)}</b><div class="mini">Day ${L.rel.day} · ${esc(L.rel.by)}</div></div><span class="pill go">Released</span></div>`).join(''):'<p class="sm soft">None yet.</p>'}
-    <h3 style="font-size:18px;margin:22px 0 6px">Still training <span class="mini">${tr.length}</span></h3>${tr.map(({L,v})=>`<div class="row"><div class="g"><b>${esc(L.name)}</b><div class="mini">Missing: ${v.checks.filter(c=>!c[3]).map(c=>c[0].toLowerCase()).join(', ')}</div></div><span class="mini">${pc(v.s.acc)}</span></div>`).join('')}`;
-  $$('[data-ap]').forEach(b=>b.onclick=()=>{const L=ST.learners[b.dataset.ap];L.status='released';L.rel={by:'Signed off by Anand K.',day:L.day};save();toast(L.name+' released. Logged with the evidence.');drawSuper();tourCheck();});
-  $$('[data-ho]').forEach(b=>b.onclick=()=>{const L=ST.learners[b.dataset.ho];L.assigned={rule:L.mastery['EX-NW']<L.mastery['EX-LK']?'EX-NW':'EX-LK',left:5};L.held=true;save();toast('Held. 5 exception cases assigned.');drawSuper();});
+  var rule=ST.rules.cx;$('#rThr').value=rule.thr;$('#rThrV').textContent=rule.thr+'%';$('#rExc').value=rule.exc;$('#rExcV').textContent=rule.exc;
+  var B=ST.book;$('#rbInfo').innerHTML='Northwind deadline: <b>'+B.NW.tf+' days</b> (v'+B.NW.ver+')<br>Lakeside deadline: <b>'+B.LK.tf+' days</b> (v'+B.LK.ver+')';
+  var Ls=Object.keys(ST.learners).map(function(id){var L=ST.learners[id];return {L:L,v:verdict(L)};});
+  var wait=Ls.filter(function(x){return x.v.status==='awaiting';}).sort(function(a,b){return (b.L.id==='M')-(a.L.id==='M');});
+  var rel=Ls.filter(function(x){return x.v.status==='released';}),tr=Ls.filter(function(x){return x.v.status==='training';});
+  var ev=function(x){var L=x.L,v=x.v;return '<div class="lc hi"><div class="person"><div class="av">'+esc(L.name.split(' ').map(function(p){return p[0];}).join(''))+'</div><div><b>'+esc(L.name)+'</b><div class="xs mute">Complex claims · day '+L.day+'</div></div></div>'+
+    '<div class="ev"><div class="ok"><b>'+pc(v.s.acc)+'</b><span>right, last 25 claims</span></div><div class="ok"><b>'+v.s.exc+'</b><span>proof cases right</span></div><div class="ok"><b>'+L.modules+'/14</b><span>required modules</span></div><div class="ok"><b>'+v.s.cw+'</b><span>wrong but sure, last 10</span></div></div>'+
+    '<div class="xs mute">Last mistake: '+(v.s.last?esc(RULES[v.s.last.rule])+' ('+esc(v.s.last.label||'')+')':'none')+'</div>'+
+    '<button class="btn go wide" data-ap="'+L.id+'" style="margin-top:12px">Approve to work alone</button><button class="link" data-ho="'+L.id+'" style="width:100%;margin-top:4px">Not yet: give 5 more practice claims</button></div>';};
+  $('#sList').innerHTML='<div class="lbl">Waiting for your sign-off ('+wait.length+')</div><div style="margin-top:10px">'+(wait.length?wait.map(ev).join(''):'<p class="sm soft">No one is waiting. People appear here when they meet the release rule.</p>')+'</div>'+
+    '<details class="more"><summary>Released ('+rel.length+')</summary>'+rel.map(function(x){return '<p class="sm" style="padding:6px 0"><b>'+esc(x.L.name)+'</b> · '+PROC[x.L.proc].toLowerCase()+' · '+esc(x.L.rel.by.toLowerCase())+' on day '+x.L.rel.day+'</p>';}).join('')+'</details>'+
+    '<details class="more"><summary>Still practising ('+tr.length+')</summary>'+tr.map(function(x){return '<p class="sm" style="padding:6px 0"><b>'+esc(x.L.name)+'</b> · '+x.v.met+' of '+x.v.checks.length+' checks met</p>';}).join('')+'</details>';
+  $$('[data-ap]').forEach(function(b){b.onclick=function(){var L=ST.learners[b.getAttribute('data-ap')];L.status='released';L.rel={by:'Approved by Anand',day:L.day};save();toast(L.name+' can now work alone');drawSuper();tourCheck();};});
+  $$('[data-ho]').forEach(function(b){b.onclick=function(){var L=ST.learners[b.getAttribute('data-ho')];L.assigned={rule:L.mastery['EX-NW']<L.mastery['EX-LK']?'EX-NW':'EX-LK',left:5};L.held=true;save();toast(L.name+' gets 5 more proof cases');drawSuper();};});
 }
-$('#rThr').oninput=e=>{ST.rules[sp].thr=+e.target.value;save();drawSuper();};
-$('#rExc').oninput=e=>{ST.rules[sp].exc=+e.target.value;save();drawSuper();};
-$$('#modeSeg button').forEach(b=>b.onclick=()=>{ST.rules[sp].mode=b.dataset.m;save();drawSuper();});
-$('#pubBtn').onclick=()=>{
-  if(ST.published){toast('Already published as v2.5');return;}
-  const B=ST.book;B.LK.tf=120;B.LK.ver='2.5';B.LK.note='Changed today: filing limit cut from 180 to 120 days (v2.5).';ST.published=true;
-  let n=0;Object.values(ST.learners).forEach(L=>{if(L.status!=='released'&&L.att.some(a=>a.rule==='TF-LK')){n++;L.mastery['TF-LK']=Math.min(L.mastery['TF-LK'],.45);if(!L.assigned)L.assigned={rule:'TF-LK',left:3};}});
-  save();
-  $('#pubOut').innerHTML=`<div class="fb ok" style="margin-top:12px"><b>Lakeside v2.5 is live.</b> ${n} learners who practised the old 180-day rule got a 3-case refresher. New cases, scoring and tutor answers use 120 days from now on.</div>`;
-  drawSuper();if(cur&&!answered)newCase(false);
+$('#rThr').oninput=function(e){ST.rules.cx.thr=+e.target.value;ST.rules.rt.thr=+e.target.value;save();drawSuper();};
+$('#rExc').oninput=function(e){ST.rules.cx.exc=+e.target.value;save();drawSuper();};
+$('#pubBtn').onclick=function(){
+  if(ST.published){toast('Already published');return;}
+  var B=ST.book;B.LK.tf=120;B.LK.ver='2.5';B.LK.note='Changed today: deadline cut from 180 to 120 days.';ST.published=true;
+  var n=0;Object.keys(ST.learners).forEach(function(id){var L=ST.learners[id];if(L.status!=='released'&&L.att.some(function(a){return a.rule==='TF-LK';})){n++;L.mastery['TF-LK']=Math.min(L.mastery['TF-LK'],.45);if(!L.assigned)L.assigned={rule:'TF-LK',left:3};}});
+  save();$('#pubOut').innerHTML='<div class="fb ok" style="font-size:15px">Published. '+n+' learners who practised the old rule got 3 refresher claims. New claims, scoring and tutor answers now use 120 days.</div>';
+  $('#pubBtn').disabled=true;drawSuper();if(cur&&!answered)newCase(false);
 };
 
-/* =============== ROUTING & TOUR =============== */
+/* ---------------- navigation ---------------- */
+var page='home',role='learner';
 function go(p){
-  $$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
-  $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.go===p)));
-  if(p==='learner'){drawLearner();if(!cur)newCase(false);}
-  if(p==='trainer')drawTrainer();
-  if(p==='super')drawSuper();
-  if(p==='case'){update();}
+  page=p;$$('.page').forEach(function(x){x.classList.toggle('on',x.id==='p-'+p);});
+  $$('nav.main button').forEach(function(b){if(b.getAttribute('data-go')===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  if(p==='proto')setRole(role);
+  if(p==='roi')update();
   window.scrollTo(0,0);
 }
-$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-const TOUR=[
- {p:'learner',t:'Answer a claim as Meera',h:'Cases are generated from the rulebook, so each one is new. Pick an action, say how sure you are, submit.',done:()=>ME().att.length>ST.tour.base},
- {p:'learner',t:'Try its twin',h:'Same claim, other client. Client mix-ups are why cleared hires end up needing help.',done:()=>ME().att.some(a=>a.twin)},
- {p:'learner',t:'Ask the tutor a rules question',h:'It searches the current rulebook and shows the source, or passes the question to the trainer.',done:()=>!!ST.asked},
- {p:'trainer',t:'Assign Meera the drill Cleared suggests',h:'Flags come from her answers: which rule she misses and whether she was sure.',done:()=>!!ME().assigned||verdict(ME()).ready},
- {p:'learner',t:'Work the drill until Meera meets the release rule',h:'Watch the checklist on the left. The rule is set by her process owner.',done:()=>verdict(ME()).ready},
- {p:'super',t:'Review Meera\u2019s evidence and approve her release',h:'Claims with exceptions need a supervisor; routine claims release automatically.',done:()=>ME().status==='released'},
- {p:'case',t:'Meera is cleared on day 17, against about 30 today',h:'Here is what that is worth across 500 hires a month.',done:()=>true}
-];
-let ti=-1;
-function tourShow(){
-  const t=TOUR[ti];$('#tour').hidden=false;$('#tourN').textContent=`Step ${ti+1} of ${TOUR.length}`;
-  $('#tourT').innerHTML=`${t.t}<span>${t.h}</span>`;
-  $('#tourNext').textContent=ti===TOUR.length-1?'Finish':'Next';tourCheck();
+function setRole(r){
+  role=r;$$('.roles button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-role')===r));});
+  $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+r);});
+  if(r==='learner'){drawReady();if(!cur)newCase(false);}
+  if(r==='trainer')drawTrainer();
+  if(r==='super')drawSuper();
+  drawTour();
 }
-function tourCheck(){if(ti<0)return;$('#tourNext').disabled=!TOUR[ti].done();}
-$('#startTour').onclick=()=>{ST.tour={base:ME().att.length};ST.asked=false;save();ti=0;go(TOUR[0].p);tourShow();};
-$('#tourNext').onclick=()=>{if(!TOUR[ti].done())return;if(ti===TOUR.length-1){ti=-1;$('#tour').hidden=true;return;}ti++;go(TOUR[ti].p);tourShow();};
-$('#tourSkip').onclick=()=>{ti=-1;$('#tour').hidden=true;};
-$('#resetBtn').onclick=()=>{seed();cur=null;ti=-1;$('#tour').hidden=true;toast('Demo reset');go('home');};
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'));});});
+$$('.roles button').forEach(function(b){b.addEventListener('click',function(){setRole(b.getAttribute('data-role'));});});
 
-/* =============== BUSINESS CASE =============== */
-const S={cert:390,notCert:110,hires:500,trainerCost:80000};
-const REV_DAY=55699e6/39409/264,EBITDA=0.264,THR=S.trainerCost/(40*52/12);
-const DEF=[
- {k:'dSimple',key:1,l:'Days saved, routine processes',min:0,max:10,step:.5,v:7,f:v=>v+' days',why:'Of the ~10 days after training; automatic release removes most of the approval wait.'},
- {k:'dComplex',key:1,l:'Days saved, exception processes',min:0,max:6,step:.5,v:2,f:v=>v+' days',why:'Supervisor sign-off stays; the queue gets shorter.'},
- {k:'share',key:1,l:'Hires in routine processes',min:0,max:1,step:.05,v:.5,f:pc,why:'Not in the case; a placeholder until the process mix is known.'},
- {k:'pay',key:1,l:'New hire cost per month',min:18000,max:45000,step:1000,v:28000,f:v=>inr(v),why:'AmbitionBox midpoint for Sagility Process Associates (Rs 2.65 L a year) plus ~25% employer costs.'},
- {k:'buildCost',key:1,l:'Build and integration',min:2e6,max:9e6,step:5e5,v:4.5e6,f:v=>inr(v),why:'~3.5 people for 4 months (Rs 35 L) plus LMS and ID integration (Rs 10 L).'},
- {k:'assistCut',l:'Drop in repeated-help rate',min:0,max:.2,step:.01,v:.1,f:v=>Math.round(v*100)+' pts',why:'From 24% (12 of 50, case). Target is 12 points; I assume 10.'},
- {k:'assistHrs',l:'Supervisor hours per learner needing help',min:0,max:30,step:1,v:12,f:v=>v+' h',why:'About an hour a day for two weeks.'},
- {k:'sup',l:'Supervisor cost per month',min:30000,max:100000,step:5000,v:55000,f:v=>inr(v),why:'AmbitionBox midpoint for Sagility Team Leads plus ~25%.'},
- {k:'certCut',l:'Late certifications avoided',min:0,max:.6,step:.05,v:.25,f:pc,why:'Of the 110 not certified by month-end (case).'},
- {k:'certDelay',l:'Extra days per late certification',min:0,max:15,step:1,v:5,f:v=>v+' days',why:'Retake and re-queue.'},
- {k:'trainerFree',l:'Trainer time returned',min:0,max:.6,step:.05,v:.3,f:pc,why:'Routine questions and tracking; checked with two weeks of logs.'},
- {k:'build',l:'Build months, no benefit',min:1,max:4,step:1,v:2,f:v=>v+' mo',why:'Groundwork and first release.'},
- {k:'pilot',l:'Pilot months',min:1,max:6,step:1,v:3,f:v=>v+' mo',why:'Routine process, then exceptions.'},
- {k:'pilotCov',l:'Hires covered in pilot',min:.1,max:.5,step:.05,v:.2,f:pc,why:'About one cohort in five.'},
- {k:'fullCov',l:'Hires covered after scale-up',min:.5,max:1,step:.05,v:1,f:pc,why:'All processes in this program.'},
- {k:'lag',l:'Benefit delay per cohort',min:0,max:2,step:1,v:1,f:v=>v+' mo',why:'Days saved show when the cohort reaches the floor.'},
- {k:'sme',l:'SME time, one-time',min:0,max:2e6,step:5e4,v:3e5,f:v=>inr(v),why:'~500 hours of rule and case review at ~Rs 600/h.'},
- {k:'change',l:'Trainer enablement, one-time',min:0,max:1e6,step:5e4,v:3e5,f:v=>inr(v),why:'Workshops and guides.'},
- {k:'team',l:'Product team and upkeep, monthly',min:1e5,max:6e5,step:25000,v:2.5e5,f:v=>inr(v),why:'Product manager, part-time designer and analyst.'},
- {k:'run',l:'AI and hosting per learner, monthly',min:50,max:800,step:25,v:250,f:v=>inr(v),why:'~40 cases and 30 questions a month; ~750 active learners at full scale.'}
+/* ---------------- tour ---------------- */
+var TOUR=[
+ {r:'learner',t:'Answer a practice claim as Meera',h:'Read the claim, check the client rules, pick what should happen and how sure you are.',done:function(){return ME().att.length>ST.tour.base;}},
+ {r:'learner',t:'Try the same claim for the other client',h:'Tap \u201cSame claim, other client\u201d. Mixing up clients is why released hires need help.',done:function(){return ME().att.some(function(a){return a.twin;});}},
+ {r:'trainer',t:'As the trainer, give Meera practice',h:'Cleared shows who is struggling and why. Tap the green button on Meera\u2019s card.',done:function(){return !!ME().assigned||verdict(ME()).ready;}},
+ {r:'learner',t:'Practise until Meera is ready',h:'Answer claims until every check in Meera\u2019s readiness card is ticked (to the right on a laptop, below on a phone). The client rules table has the answers.',done:function(){return verdict(ME()).ready;}},
+ {r:'super',t:'As the supervisor, approve Meera',h:'Check her evidence, then tap \u201cApprove to work alone\u201d.',done:function(){return ME().status==='released';}},
+ {r:null,t:'Meera works alone from day 17',h:'Today that takes about 30 days. See what this is worth across 500 hires a month.',done:function(){return true;}}
 ];
-const SC={cons:{dSimple:4,dComplex:1,assistCut:.05,certCut:.15,trainerFree:.15,buildCost:6e6,run:400,pilotCov:.15,build:3},base:{},amb:{dSimple:8,dComplex:3,assistCut:.14,certCut:.4,trainerFree:.4,buildCost:4e6,run:200,pilotCov:.3}};
-let A={},basis='cost',thb=60,last=null;
-const reset=s=>{A={};DEF.forEach(d=>A[d.k]=d.v);Object.assign(A,SC[s]);};
-const vpd=a=>basis==='cost'?a.pay/22:basis==='ebitda'?REV_DAY*EBITDA:REV_DAY;
-const days=a=>a.share*a.dSimple+(1-a.share)*a.dComplex;
-const cov=(a,m)=>m<=a.build?0:m<=a.build+a.pilot?a.pilotCov:a.fullCov;
+var ti=-1;
+function drawTour(){
+  var box=$('#tourBox');
+  if(ti<0){box.innerHTML='<div class="tourstart"><div><b>New here?</b> <span class="soft">Follow Meera from practice to release in 6 short steps.</span></div><button class="btn" id="tStart" style="min-height:44px">Start the guided tour</button></div>';$('#tStart').onclick=startTour;return;}
+  var s=TOUR[ti],d=s.done(),last=ti===TOUR.length-1;
+  box.innerHTML='<div class="tour" role="region" aria-label="Guided tour"><div class="row1"><span class="n">Step '+(ti+1)+' of '+TOUR.length+'</span><button class="x" id="tEnd">Exit tour</button></div>'+
+   '<h4>'+s.t+'</h4><p>'+s.h+'</p><div class="ctl">'+(ti>0?'<button class="btn ghost" id="tBack">Back</button>':'')+
+   (last?'<button class="btn" id="tRoi">See the business case</button>':'<button class="btn" id="tNext" '+(d?'':'disabled')+'>'+(d?'Next step':'Do this step first')+'</button>')+(d&&!last?'<span class="done">Done ✓</span>':'')+'</div></div>';
+  $('#tEnd').onclick=function(){ti=-1;drawTour();};
+  var b=$('#tBack');if(b)b.onclick=function(){ti--;tourGo();};
+  var n=$('#tNext');if(n)n.onclick=function(){if(TOUR[ti].done()){ti++;tourGo();}};
+  var r=$('#tRoi');if(r)r.onclick=function(){ti=-1;go('roi');};
+}
+function tourGo(){var s=TOUR[ti];if(s.r&&s.r!==role)setRole(s.r);else drawTour();window.scrollTo(0,0);}
+function startTour(){ST.tour={base:ME().att.length};save();ti=0;tourGo();}
+function tourCheck(){if(ti>=0)drawTour();}
+$('#resetBtn').onclick=function(){seed();cur=null;ti=-1;$('#qOut').innerHTML='';$('#pubOut').innerHTML='';$('#pubBtn').disabled=false;setRole('learner');toast('Started over');};
+
+/* ---------------- ROI ---------------- */
+var S={cert:390,notCert:110,hires:500,trainerCost:80000},REV_DAY=55699e6/39409/264,THR=80000/(40*52/12);
+var DEF=[
+ {k:'dSimple',key:1,l:'Days saved, simple claims',min:0,max:10,step:.5,v:7,f:function(v){return v+' days';},why:'Of the ~10 days after training. Automatic release removes most of the wait.'},
+ {k:'dComplex',key:1,l:'Days saved, complex claims',min:0,max:6,step:.5,v:2,f:function(v){return v+' days';},why:'Supervisor sign-off stays; the queue gets shorter.'},
+ {k:'share',key:1,l:'Hires doing simple claims',min:0,max:1,step:.05,v:.5,f:pc,why:'Not in the case, so a placeholder.'},
+ {k:'pay',key:1,l:'Cost of a new hire per month',min:18000,max:45000,step:1000,v:28000,f:inr,why:'Midpoint of AmbitionBox pay for Sagility process associates, plus ~25% employer costs.'},
+ {k:'buildCost',key:1,l:'Cost to build',min:2e6,max:9e6,step:5e5,v:4.5e6,f:inr,why:'About 3.5 people for 4 months, plus linking to the LMS and staff systems.'},
+ {k:'assistCut',l:'Fewer people needing help',min:0,max:.2,step:.01,v:.1,f:function(v){return Math.round(v*100)+' points';},why:'From 24% (case). Target is 12 points; this assumes 10.'},
+ {k:'assistHrs',l:'Supervisor hours per person needing help',min:0,max:30,step:1,v:12,f:function(v){return v+' h';},why:'About an hour a day for two weeks.'},
+ {k:'sup',l:'Supervisor cost per month',min:30000,max:100000,step:5000,v:55000,f:inr,why:'Midpoint of AmbitionBox pay for Sagility team leads, plus ~25%.'},
+ {k:'certCut',l:'Late certifications avoided',min:0,max:.6,step:.05,v:.25,f:pc,why:'Share of the 110 not certified by month-end (case).'},
+ {k:'certDelay',l:'Days lost per late certification',min:0,max:15,step:1,v:5,f:function(v){return v+' days';},why:'A retake and waiting again.'},
+ {k:'trainerFree',l:'Trainer time returned',min:0,max:.6,step:.05,v:.3,f:pc,why:'Routine questions and tracking.'},
+ {k:'build',l:'Months to build',min:1,max:4,step:1,v:2,f:function(v){return v+' months';},why:'No benefit while building.'},
+ {k:'pilot',l:'Months of pilot',min:1,max:6,step:1,v:3,f:function(v){return v+' months';},why:'Simple process first, then complex.'},
+ {k:'pilotCov',l:'Hires covered during pilot',min:.1,max:.5,step:.05,v:.2,f:pc,why:'About one batch in five.'},
+ {k:'lag',l:'Delay before savings show',min:0,max:2,step:1,v:1,f:function(v){return v+' months';},why:'Savings appear when a batch reaches live work.'},
+ {k:'sme',l:'Expert time to write rules and claims',min:0,max:2e6,step:5e4,v:3e5,f:inr,why:'About 500 hours.'},
+ {k:'change',l:'Trainer onboarding',min:0,max:1e6,step:5e4,v:3e5,f:inr,why:'One-time.'},
+ {k:'team',l:'Product team per month',min:1e5,max:6e5,step:25000,v:2.5e5,f:inr,why:'Product manager, part-time designer and analyst.'},
+ {k:'run',l:'AI and hosting per learner per month',min:50,max:800,step:25,v:250,f:inr,why:'About 40 claims and 30 questions a month.'}
+];
+var SC={cons:{dSimple:4,dComplex:1,assistCut:.05,certCut:.15,trainerFree:.15,buildCost:6e6,run:400,pilotCov:.15,build:3},base:{},amb:{dSimple:8,dComplex:3,assistCut:.14,certCut:.4,trainerFree:.4,buildCost:4e6,run:200,pilotCov:.3}};
+var A={},last=null;
+function reset(s){A={};DEF.forEach(function(d){A[d.k]=d.v;});A.fullCov=1;Object.keys(SC[s]).forEach(function(k){A[k]=SC[s][k];});}
+function days(a){return a.share*a.dSimple+(1-a.share)*a.dComplex;}
+function cov(a,m){return m<=a.build?0:m<=a.build+a.pilot?a.pilotCov:a.fullCov;}
 function model(a){
-  const v=vpd(a),sh=a.sup/(40*52/12),d=days(a);let cum=0,pay=null;
-  const T={seat:0,ben:0,cost:0,hire:0,rows:[]};
-  for(let m=1;m<=12;m++){
-    const cb=cov(a,m-a.lag),cr=cov(a,m);
-    const bd=S.cert*cb*d*v,bc=S.notCert*cb*a.certCut*a.certDelay*v,ba=S.cert*cb*a.assistCut*a.assistHrs*sh,bt=thb*a.trainerFree*(52/12)*THR*cr;
-    const ben=bd+bc+ba+bt,cost=(m<=a.build?(a.buildCost+a.sme)/a.build:0)+(m===a.build+1?a.change:0)+a.team+a.run*S.hires*1.5*cr;
-    cum+=ben-cost;if(pay===null&&cum>=0)pay=m;
-    T.ben+=ben;T.cost+=cost;T.hire+=bd+bc;T.seat+=S.cert*cb*d+S.notCert*cb*a.certCut*a.certDelay;T.rows.push({m,cum});
+  var v=a.pay/22,sh=a.sup/(40*52/12),d=days(a),cum=0,pay=null,T={seat:0,ben:0,cost:0,hire:0,rows:[]};
+  for(var m=1;m<=12;m++){
+    var cb=cov(a,m-a.lag),cr=cov(a,m);
+    var bd=S.cert*cb*d*v,bc=S.notCert*cb*a.certCut*a.certDelay*v,ba=S.cert*cb*a.assistCut*a.assistHrs*sh,bt=60*a.trainerFree*(52/12)*THR*cr;
+    var ben=bd+bc+ba+bt,cost=(m<=a.build?(a.buildCost+a.sme)/a.build:0)+(m===a.build+1?a.change:0)+a.team+a.run*S.hires*1.5*cr;
+    cum+=ben-cost;if(pay===null&&cum>=0)pay=m;T.ben+=ben;T.cost+=cost;T.hire+=bd+bc;T.seat+=S.cert*cb*d+S.notCert*cb*a.certCut*a.certDelay;T.rows.push({m:m,cum:cum});
   }
   T.net=T.ben-T.cost;T.roi=T.net/T.cost;T.pay=pay;return T;
 }
-const slider=d=>`<div class="inp"><label for="i_${d.k}"><span>${d.l}</span><span class="v" id="o_${d.k}"></span></label><input type="range" id="i_${d.k}" min="${d.min}" max="${d.max}" step="${d.step}"><div class="why">${d.why}</div></div>`;
-$('#keyIn').innerHTML='<div class="lbl" style="margin-bottom:10px">Key assumptions</div>'+DEF.filter(d=>d.key).map(slider).join('');
-$('#moreIn').innerHTML=DEF.filter(d=>!d.key).map(slider).join('');
-DEF.forEach(d=>$('#i_'+d.k).addEventListener('input',e=>{A[d.k]=+e.target.value;$$('#scen button').forEach(b=>b.classList.remove('on'));update();}));
+function slider(d){return '<div class="rng"><label for="i_'+d.k+'"><span>'+d.l+'</span><span id="o_'+d.k+'"></span></label><input type="range" id="i_'+d.k+'" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'"><div class="why">'+d.why+'</div></div>';}
+$('#keyIn').innerHTML='<div class="lbl" style="margin-bottom:4px">Change the key assumptions</div>'+DEF.filter(function(d){return d.key;}).map(slider).join('');
+$('#moreIn').innerHTML=DEF.filter(function(d){return !d.key;}).map(slider).join('');
+DEF.forEach(function(d){$('#i_'+d.k).addEventListener('input',function(e){A[d.k]=+e.target.value;$$('.scen button').forEach(function(b){b.setAttribute('aria-pressed','false');});update();});});
 function chart(T){
-  const box=$('#chart'),W=Math.max(300,box.clientWidth||600),H=W<500?200:230,pl=W<500?44:56,pr=10,pt=18,pb=26,iw=W-pl-pr,ih=H-pt-pb;
-  const vals=T.rows.map(r=>r.cum).concat([0]);let mx=Math.max(...vals),mn=Math.min(...vals);const pad=(mx-mn||1)*.1;mx+=pad;mn-=pad;
-  const y=v=>pt+ih*(mx-v)/(mx-mn),bw=iw/12,fs=11;
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative net value by month">`;
-  [mn,0,mx].forEach(v=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="${fs}" fill="var(--mute)">${inr(v).replace('Rs ','')}</text>`;});
-  T.rows.forEach((r,i)=>{const x=pl+i*bw+bw*.2,top=Math.min(y(r.cum),y(0)),h=Math.abs(y(r.cum)-y(0));
-    s+=`<rect x="${x}" y="${top}" width="${bw*.6}" height="${Math.max(1,h)}" rx="3" fill="${r.cum>=0?'var(--go)':'var(--bad)'}" opacity="${r.cum>=0?1:.75}"><title>Month ${r.m}: ${inr(r.cum)}</title></rect><text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="${fs}" fill="var(--mute)">${r.m}</text>`;});
+  var box=$('#chart'),W=Math.max(300,box.clientWidth||560),H=210,pl=50,pr=6,pt=14,pb=24,iw=W-pl-pr,ih=H-pt-pb;
+  var vals=T.rows.map(function(r){return r.cum;}).concat([0]),mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals),pad=(mx-mn||1)*.1;mx+=pad;mn-=pad;
+  var y=function(v){return pt+ih*(mx-v)/(mx-mn);},bw=iw/12,s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Running total of net value by month">';
+  [mn,0,mx].forEach(function(v){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e2e5e9"/><text x="'+(pl-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#6f7883">'+inr(v).replace('Rs ','')+'</text>';});
+  T.rows.forEach(function(r,i){var top=Math.min(y(r.cum),y(0)),h=Math.max(1,Math.abs(y(r.cum)-y(0)));
+    s+='<rect x="'+(pl+i*bw+bw*.2)+'" y="'+top+'" width="'+(bw*.6)+'" height="'+h+'" rx="3" fill="'+(r.cum>=0?'#0b6e5a':'#d9665b')+'"><title>Month '+r.m+': '+inr(r.cum)+'</title></rect><text x="'+(pl+i*bw+bw/2)+'" y="'+(H-7)+'" text-anchor="middle" font-size="11" fill="#6f7883">'+r.m+'</text>';});
   box.innerHTML=s+'</svg>';
 }
 function update(){
-  DEF.forEach(d=>{$('#i_'+d.k).value=A[d.k];$('#o_'+d.k).textContent=d.f(A[d.k]);});
-  $('#basisWhy').textContent={cost:'Cautious: a day sooner is worth at least the hire\u2019s pay.',ebitda:'FY25 revenue per employee per day × 26.4% EBITDA margin.',rev:'Upper bound only: revenue per employee per day.'}[basis];
-  const T=model(A);last=T;
-  $('#kInv').textContent=inr(T.cost);$('#kBen').textContent=inr(T.ben);$('#kRoi').textContent=pc(T.roi);$('#kRoi').style.color=T.roi>=0?'var(--go)':'var(--bad)';$('#kPay').textContent=T.pay?'Month '+T.pay:'Over 12 mo';
+  DEF.forEach(function(d){$('#i_'+d.k).value=A[d.k];$('#o_'+d.k).textContent=d.f(A[d.k]);});
+  var T=model(A);last=T;
+  $('#kInv').textContent=inr(T.cost);$('#kBen').textContent=inr(T.ben);$('#kRoi').textContent=pc(T.roi);$('#kRoi').style.color=T.roi>=0?'#0b6e5a':'#b42318';$('#kPay').textContent=T.pay?'Month '+T.pay:'After 12 months';
   chart(T);
-  const V=[['Nothing booked','Capacity freed, no plan changes',0],['Hiring plan cut',`Seat time released (${(T.seat/264).toFixed(0)} FTE-years) replaces new hires`,T.hire],['All capacity valued','Plus supervisor and trainer hours',T.ben]];
-  $('#views').innerHTML='<tr><th>If finance…</th><th></th><th class="num">ROI</th></tr>'+V.map(r=>`<tr><td><b>${r[0]}</b></td><td class="sm soft">${r[1]}</td><td class="num" style="color:${r[2]>=T.cost?'var(--go)':'var(--bad)'}"><b>${pc((r[2]-T.cost)/T.cost)}</b></td></tr>`).join('');
-  const v=vpd(A),d=days(A);
-  $('#calc').innerHTML='<tr><th>Line</th><th class="num">Value</th></tr>'+[
-   ['Value of a productive day',inr(v)],['Blended days saved',d.toFixed(1)+' days'],['Seat time released',(T.seat/264).toFixed(0)+' FTE-years'],
-   ['One-time costs',inr(A.buildCost+A.sme+A.change)],['12-month cost',inr(T.cost)],['12-month benefit',inr(T.ben)]
-  ].map(r=>`<tr><td>${r[0]}</td><td class="num"><b>${r[1]}</b></td></tr>`).join('');
-  const sa=A,sb=basis,st2=thb;reset('base');basis='cost';thb=60;const Bc=model(A);A=sa;basis=sb;thb=st2;
-  $('#hRoi').textContent=pc(Bc.roi)+' ROI';$('#hRoiL').textContent='12-month base case, payback in month '+(Bc.pay||'12+');
+  var V=[['Books nothing','Time is freed but no plan changes',0],['Hires fewer new people','Uses the '+(T.seat/264).toFixed(0)+' person-years of capacity freed',T.hire],['Also counts staff time','Plus supervisor and trainer hours',T.ben]];
+  $('#views').innerHTML=V.map(function(r){return '<tr><td><b>If finance '+r[0].charAt(0).toLowerCase()+r[0].slice(1)+'</b><div class="xs mute">'+r[1]+'</div></td><td style="color:'+(r[2]>=T.cost?'#0b6e5a':'#b42318')+'">'+pc((r[2]-T.cost)/T.cost)+'</td></tr>';}).join('');
+  var sa=A;reset('base');var Bc=model(A);A=sa;
+  $('#hRoi').textContent=pc(Bc.roi)+' ROI';$('#hRoiL').textContent='in 12 months, paid back by month '+(Bc.pay||'12+');
 }
-$$('#scen button').forEach(b=>b.addEventListener('click',()=>{$$('#scen button').forEach(x=>x.classList.toggle('on',x===b));reset(b.dataset.s);update();}));
-$$('#basis button').forEach(b=>b.addEventListener('click',()=>{$$('#basis button').forEach(x=>x.classList.toggle('on',x===b));basis=b.dataset.b;update();}));
-$$('#thb button').forEach(b=>b.addEventListener('click',()=>{$$('#thb button').forEach(x=>x.classList.toggle('on',x===b));thb=+b.dataset.t;update();}));
-if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(last&&$('#p-case').classList.contains('on'))chart(last);});ro.observe($('#chart'));}
+$$('.scen button').forEach(function(b){b.addEventListener('click',function(){$$('.scen button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});reset(b.getAttribute('data-s'));update();});});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(page==='roi'&&last)chart(last);},150);});
 
-/* =============== BOOT =============== */
+/* ---------------- boot ---------------- */
 ST=load();if(!ST||!ST.learners||!ST.learners.M)seed();
 if(!ST.tour)ST.tour={base:ME().att.length};
 reset('base');update();
-window.__cleared={get ST(){return ST;},get cur(){return cur;},decide,genCase,search,docs,verdict,flags,twinOf};
-}
+window.__cleared={get ST(){return ST;},get cur(){return cur;},decide:decide,search:search,docs:docs,verdict:verdict,flag:flag,go:go};
+})();
 </script>
 </body>
 </html>
