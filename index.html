@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cleared | SAM case submission, Jahnavi Bonu</title>
-<meta name="claude:search" content="A case submission for Sagility's SAM programme built around Cleared, a working readiness app for new hires in healthcare claims work. It has a short thesis with ranked features, a working prototype where you answer practice claims, assign practice as a trainer and approve release as a supervisor, and an adjustable 12-month ROI model. Also called a PM case study, product prototype or onboarding readiness demo.">
+<title>SAM Readiness | Candidate proof of concept, Jahnavi Bonu</title>
+<meta name="claude:search" content="A case submission for Sagility's SAM programme built around SAM Readiness, a working readiness app for new hires in healthcare claims work. It has a short thesis with ranked features, a working prototype where you answer practice claims, assign practice as a trainer and approve release as a supervisor, and an adjustable 12-month ROI model. Also called a PM case study, product prototype or onboarding readiness demo.">
 <style>
 :root{color-scheme:light;
- --bg:#f5f6f7;--card:#ffffff;--ink:#14181d;--soft:#4a535d;--mute:#6f7883;--rule:#e2e5e9;--fill:#eef0f2;
- --go:#0b6e5a;--gobg:#e5f3ee;--warn:#8a5300;--warnbg:#fdf2df;--bad:#b42318;--badbg:#fdecea;--blue:#1f4fa8;--bluebg:#e9effa}
+ --bg:#f3f5f9;--card:#ffffff;--ink:#14181d;--soft:#4a535d;--mute:#6f7883;--rule:#e2e5e9;--fill:#eef0f2;
+ --brand:#1d3f9e;--brandd:#13285f;--go:#0b6e5a;--gobg:#e5f3ee;--warn:#8a5300;--warnbg:#fdf2df;--bad:#b42318;--badbg:#fdecea;--blue:#1f4fa8;--bluebg:#e9effa}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
 button{font:inherit;color:inherit}
 h1,h2,h3,h4{margin:0;line-height:1.2}
+.serif,h1,h2.t{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:0}
+header.top{border-bottom:3px solid var(--brand)}
 p{margin:0}
 .wrap{max-width:960px;margin:0 auto;padding:0 16px}
 .mute{color:var(--mute)}.soft{color:var(--soft)}
@@ -24,16 +26,16 @@ button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-vi
 header.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--rule)}
 header.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;background:none;border:0;padding:8px 0;cursor:pointer}
-.mark{width:26px;height:26px;border-radius:7px;background:var(--go);display:grid;place-items:center;flex:none}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--brand);display:grid;place-items:center;flex:none}
 .brand small{font-weight:600;font-size:12.5px;color:var(--mute)}
 nav.main{display:flex;margin-left:auto;gap:4px}
 nav.main button{background:none;border:0;border-bottom:3px solid transparent;min-height:58px;padding:0 12px;font-size:15px;font-weight:700;color:var(--soft);cursor:pointer}
-nav.main button[aria-current=page]{color:var(--ink);border-color:var(--go)}
+nav.main button[aria-current=page]{color:var(--ink);border-color:var(--brand)}
 nav.main button .ic{display:none}
 @media (max-width:720px){
   nav.main{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;background:var(--card);border-top:1px solid var(--rule);gap:0;padding-bottom:env(safe-area-inset-bottom)}
   nav.main button{flex:1;min-height:60px;border-bottom:0;border-top:3px solid transparent;font-size:12.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px}
-  nav.main button[aria-current=page]{border-color:var(--go);color:var(--go)}
+  nav.main button[aria-current=page]{border-color:var(--brand);color:var(--brand)}
   nav.main button .ic{display:block;font-size:18px;line-height:1}
   body{padding-bottom:76px}
 }
@@ -44,7 +46,7 @@ nav.main button .ic{display:none}
 .card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px}
 .stack>*+*{margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:11px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;font-size:16px;cursor:pointer;text-align:center}
-.btn.go{background:var(--go);border-color:var(--go)}
+.btn.go{background:var(--brand);border-color:var(--brand)}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--rule)}
 .btn.wide{width:100%}
 .btn:disabled{background:var(--fill);border-color:var(--fill);color:var(--mute);cursor:default}
@@ -83,25 +85,25 @@ ol.plain li,ul.plain li{margin:6px 0}
 .conf-list .item{padding:12px 0;border-bottom:1px solid var(--rule)}
 .conf-list .item:last-child{border-bottom:0}
 .conf-list b{display:block}
-.conf-list .so{color:var(--go);font-weight:600;font-size:15px;margin-top:2px}
+.conf-list .so{color:var(--brand);font-weight:600;font-size:15px;margin-top:2px}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}
 .flow div{background:var(--fill);border-radius:10px;padding:12px;font-size:14px}
 .flow div b{display:block;font-size:15px;margin-bottom:2px}
-.flow div.k{background:var(--go);color:#fff}
+.flow div.k{background:var(--brand);color:#fff}
 @media (max-width:720px){.flow{grid-template-columns:1fr}.flow div{position:relative}}
 .feat{display:grid;grid-template-columns:46px 1fr;gap:12px}
-.feat .rk{width:40px;height:40px;border-radius:50%;background:var(--go);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+.feat .rk{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
 .feat h4{font-size:17px;margin:6px 0 8px}
 .feat dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:15px}
 .feat dt{font-weight:700;color:var(--mute)}.feat dd{margin:0}
 @media (max-width:520px){.feat dl{grid-template-columns:1fr;gap:0}.feat dd{margin-bottom:8px}}
 .jr{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .jr:last-child{border-bottom:0}
-.jr .b{color:var(--soft)}.jr .a{color:var(--go);font-weight:600}
-@media (max-width:720px){.jr{grid-template-columns:1fr;gap:2px}.jr .b::before{content:"Today: ";font-weight:700;color:var(--mute)}.jr .a::before{content:"With Cleared: ";font-weight:700;color:var(--mute)}}
+.jr .b{color:var(--soft)}.jr .a{color:var(--brand);font-weight:600}
+@media (max-width:720px){.jr{grid-template-columns:1fr;gap:2px}.jr .b::before{content:"Today: ";font-weight:700;color:var(--mute)}.jr .a::before{content:"With SAM: ";font-weight:700;color:var(--mute)}}
 
 /* prototype */
-.tour{background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.tour{background:var(--brandd);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px}
 .tour .row1{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tour .n{font-size:13px;font-weight:700;opacity:.75}
 .tour h4{font-size:17px;margin-top:6px}
@@ -126,7 +128,7 @@ ol.plain li,ul.plain li{margin:6px 0}
 .rules{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
 .rules th,.rules td{padding:8px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
 .rules th{font-size:13px;color:var(--mute)}
-.rules .hl{background:var(--gobg)}
+.rules .hl{background:var(--bluebg)}
 .rules td:first-child{font-weight:700;color:var(--soft);width:30%}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 @media (max-width:520px){.opts{grid-template-columns:1fr}}
@@ -155,7 +157,7 @@ ol.plain li,ul.plain li{margin:6px 0}
 @keyframes fl{0%{background:#fff3c4}100%{background:transparent}}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
 .person{display:flex;align-items:center;gap:12px}
-.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--gobg);color:var(--go);flex:none}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--bluebg);color:var(--brand);flex:none}
 .lc{border:1px solid var(--rule);border-radius:12px;padding:14px;background:var(--card)}
 .lc+.lc{margin-top:10px}
 .lc.hi{border-color:#e7b55c;background:#fffaf0}
@@ -173,7 +175,7 @@ ol.plain li,ul.plain li{margin:6px 0}
 .bub.me{background:var(--fill)}.bub.ai{background:#fff;border:1px solid var(--rule)}
 .rng{margin:10px 0 16px}
 .rng label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
-input[type=range]{width:100%;height:36px;accent-color:var(--go)}
+input[type=range]{width:100%;height:36px;accent-color:var(--brand)}
 .rng .why{font-size:13.5px;color:var(--mute);line-height:1.4}
 .ai{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;padding:1px 6px;border-radius:5px;background:var(--bluebg);color:var(--blue);vertical-align:2px;margin-left:4px}
 .who3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -207,7 +209,7 @@ footer{padding:8px 0 28px;text-align:center;font-size:13.5px;color:var(--mute)}
 <body>
 
 <header class="top"><div class="wrap">
-  <button class="brand" data-go="home" aria-label="Cleared, overview"><span class="mark"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Cleared <small>for SAM</small></button>
+  <button class="brand" data-go="home" aria-label="SAM Readiness, overview"><span class="mark"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="serif" style="font-size:20px">SAM</span> <span style="font-weight:600;color:var(--soft)">Readiness</span> <small>candidate concept</small></button>
   <nav class="main" aria-label="Sections">
     <button data-go="home" aria-current="page"><span class="ic" aria-hidden="true">⌂</span>Overview</button>
     <button data-go="thesis"><span class="ic" aria-hidden="true">①</span>Thesis</button>
@@ -222,7 +224,7 @@ footer{padding:8px 0 28px;text-align:center;font-size:13.5px;color:var(--mute)}
 <section class="page on" id="p-home">
   <div class="hero">
     <div class="lbl">Sagility · SAM | Manager, AI Transformation case · Jahnavi Bonu</div>
-    <h1 style="margin-top:8px">Cleared</h1>
+    <h1 style="margin-top:8px;color:var(--brandd)">SAM Readiness</h1>
     <p class="tag">A readiness app that gets new claims staff working on their own sooner, without more mistakes on the floor.</p>
     <p class="who4"><b>For:</b> new hires, their trainers, and the supervisors who release them to live work.</p>
   </div>
@@ -291,7 +293,7 @@ footer{padding:8px 0 28px;text-align:center;font-size:13.5px;color:var(--mute)}
       <div class="k"><b>Release rule</b>Set by each process</div>
       <div><b>Working alone</b>Results feed back into practice</div>
     </div>
-    <p class="xs mute" style="margin-top:10px">The learning system (LMS) stays. Cleared reads completion from it and adds practice and readiness on top.</p>
+    <p class="xs mute" style="margin-top:10px">The learning system (LMS) stays. SAM reads completion from it and adds practice and readiness on top.</p>
   </div>
 
   <div class="sec card">
@@ -332,8 +334,8 @@ footer{padding:8px 0 28px;text-align:center;font-size:13.5px;color:var(--mute)}
     <details class="more"><summary>What I chose not to build</summary>
       <ul class="plain sm">
         <li><b>Cutting training to 2 weeks:</b> required content stays.</li>
-        <li><b>Replacing the LMS:</b> it must stay; Cleared sits beside it.</li>
-        <li><b>AI deciding who is released:</b> people decide, Cleared shows evidence.</li>
+        <li><b>Replacing the LMS:</b> it must stay; SAM sits beside it.</li>
+        <li><b>AI deciding who is released:</b> people decide, SAM shows evidence.</li>
         <li><b>Practice on live patient cases:</b> not allowed; practice uses made-up claims.</li>
       </ul>
     </details>
@@ -448,7 +450,7 @@ footer{padding:8px 0 28px;text-align:center;font-size:13.5px;color:var(--mute)}
   </details>
 </section>
 </main>
-<footer>Cleared · case submission by Jahnavi Bonu for Sagility's SAM programme</footer>
+<footer>SAM Readiness is a candidate's proof of concept by Jahnavi Bonu for the SAM | Manager case. It is not a Sagility product, and the Sagility logo is not used.</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -677,7 +679,7 @@ function submit(){
   $('#nextC').onclick=function(){newCase(false);$('#caseCard').scrollIntoView&&$('#caseCard').scrollIntoView({block:'start'});};
   var t=$('#twinC');if(t)t.onclick=function(){newCase(true);};
   drawReady(si);tourCheck();
-  toast(ok?'Right. Mastery went up.':'Logged. Cleared will give Meera more of these.');
+  toast(ok?'Right. Mastery went up.':'Logged. SAM will give Meera more of these.');
 }
 function ask(q){
   q=q.trim();if(!q)return;var L=ME();L.tutor++;
@@ -761,7 +763,7 @@ $$('.roles button').forEach(function(b){b.addEventListener('click',function(){se
 var TOUR=[
  {r:'learner',t:'Answer a practice claim as Meera',h:'Read the claim, check the client rules, pick what should happen and how sure you are.',done:function(){return ME().att.length>ST.tour.base;}},
  {r:'learner',t:'Try the same claim for the other client',h:'Tap \u201cSame claim, other client\u201d. Mixing up clients is why released hires need help.',done:function(){return ME().att.some(function(a){return a.twin;});}},
- {r:'trainer',t:'As the trainer, give Meera practice',h:'Cleared shows who is struggling and why. Tap the green button on Meera\u2019s card.',done:function(){return !!ME().assigned||verdict(ME()).ready;}},
+ {r:'trainer',t:'As the trainer, give Meera practice',h:'SAM shows who is struggling and why. Tap the green button on Meera\u2019s card.',done:function(){return !!ME().assigned||verdict(ME()).ready;}},
  {r:'learner',t:'Practise until Meera is ready',h:'Answer claims until every check in Meera\u2019s readiness card is ticked (to the right on a laptop, below on a phone). The client rules table has the answers.',done:function(){return verdict(ME()).ready;}},
  {r:'super',t:'As the supervisor, approve Meera',h:'Check her evidence, then tap \u201cApprove to work alone\u201d.',done:function(){return ME().status==='released';}},
  {r:null,t:'Meera works alone from day 17',h:'Today that takes about 30 days. See what this is worth across 500 hires a month.',done:function(){return true;}}
