@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleared by SAM | Product demo</title>
+<meta name="claude:search" content="A working product demo in one page for Cleared, a readiness app for new hires in healthcare operations. It opens on a landing screen, then a guided eight-step demo follows one new hire from day one to supervisor release across learner, trainer and supervisor screens, with tabs for the problem, ranked features and an ROI calculator. Also called a product prototype, onboarding readiness app or PM case submission.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f5f6,#0f1215);--card:light-dark(#ffffff,#171b1f);--ink:light-dark(#111418,#e9ecef);--soft:light-dark(#4d5660,#a8b0b9);--mute:light-dark(#727b85,#8a939c);
+ --rule:light-dark(#e3e6e9,#272d33);--fill:light-dark(#eef0f2,#20262b);
+ --go:light-dark(#0b6e5a,#4fc7a5);--gobg:light-dark(#e7f4f0,#12281f);--warn:light-dark(#9a5b00,#f0b35b);--warnbg:light-dark(#fdf3e3,#2b2112);--bad:light-dark(#b42318,#f1857a);--badbg:light-dark(#fdeeec,#2d1a18);
+ --btn:light-dark(#111418,#e9ecef);--btnink:light-dark(#ffffff,#111418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.01em;background:none;border:0;cursor:pointer;padding:6px 0}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--go);display:grid;place-items:center}
+.mark svg{width:15px;height:15px}
+.brand small{font-weight:600;font-size:12px;color:var(--mute)}
+nav.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:none;background:none;border:0;padding:0 12px;min-height:60px;font-size:14.5px;font-weight:700;color:var(--soft);cursor:pointer;border-bottom:2px solid transparent}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+@media (max-width:640px){.top .wrap{gap:0}nav.tabs{margin-left:0;width:100%;border-top:1px solid var(--rule)}nav.tabs button{min-height:46px;flex:1}}
+.page{display:none;padding:28px 0 60px}
+.page.on{display:block}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+
+/* shared */
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);font-weight:700;font-size:15px;cursor:pointer}
+.btn.go{background:var(--go);border-color:var(--go);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn:disabled{opacity:.4;cursor:default}
+.lbl{font-size:12.5px;font-weight:700;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--fill);color:var(--soft)}
+.pill.go{background:var(--gobg);color:var(--go)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.mute{color:var(--mute)}.soft{color:var(--soft)}
+.sm{font-size:14px}.xs{font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0}
+
+/* landing */
+.hero{padding:34px 0 10px;text-align:center}
+.hero h1{font-size:clamp(38px,7vw,64px);letter-spacing:-.025em}
+.hero .tag{font-size:clamp(17px,2.4vw,21px);color:var(--soft);max-width:34ch;margin:14px auto 0;line-height:1.45}
+.hero .by{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:34px auto 30px;max-width:820px}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px;text-align:left}
+.stat b{display:block;font-size:clamp(24px,3.6vw,32px);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13.5px;color:var(--soft)}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:baseline;gap:12px}.stat b{min-width:120px}}
+.cta{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cta .btn{min-height:54px;padding:0 30px;font-size:16.5px}
+
+/* demo */
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.prog{display:flex;gap:5px;flex:1;min-width:160px;max-width:360px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--rule)}
+.prog i.done{background:var(--go)}.prog i.cur{background:var(--ink)}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--fill)}
+.av.l{background:#dcefe9;color:#0b6e5a}.av.t{background:#fbe9cf;color:#7a4700}.av.s{background:#dfe6f5;color:#1f3e86}
+.hint{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--go);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.hint b{display:block;font-size:16px}
+.hint p{color:var(--soft);font-size:14.5px;margin-top:2px}
+.screen{min-height:340px}
+.dnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.claim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:14px 0}
+.claim div{background:var(--card);padding:10px 12px;font-size:14px}
+.claim span{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.claim .hl{background:var(--warnbg)}
+@media (max-width:700px){.claim{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;border:1.5px solid var(--rule);background:var(--card);border-radius:10px;padding:13px 14px;min-height:54px;cursor:pointer;font-size:15px;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{border-color:var(--go);background:var(--gobg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{border-radius:10px;padding:13px 15px;margin-top:14px;font-size:14.5px}
+.fb.ok{background:var(--gobg)}.fb.no{background:var(--badbg)}
+.src{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--soft);border-bottom:1px dotted var(--mute)}
+.chips{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.chip{text-align:left;border:1.5px solid var(--rule);background:var(--card);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer;font-weight:600;font-size:14.5px}
+.chip:hover:not(:disabled){border-color:var(--ink)}
+.bub{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14.5px;max-width:560px}
+.bub.me{background:var(--fill);margin-left:auto}
+.bub.ai{background:var(--card);border:1px solid var(--rule)}
+.sk{margin:12px 0}
+.sk .r{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.bar{height:9px;border-radius:5px;background:var(--fill);margin-top:5px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--go);transition:width .9s ease}
+.bar i.w{background:var(--warn)}.bar i.b{background:var(--bad)}
+.bar .rule{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);left:85%}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row .g{flex:1}
+.row.flag{background:var(--warnbg);margin:0 -14px;padding:12px 14px;border-radius:10px;border:0}
+.ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.ev div{background:var(--fill);border-radius:10px;padding:12px}
+.ev b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.ev span{font-size:12.5px;color:var(--soft)}
+@media (max-width:640px){.ev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.big{font-size:clamp(44px,8vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.cmp div{border-radius:12px;padding:16px;background:var(--fill)}
+.cmp div.go{background:var(--gobg)}
+.cmp b{display:block;font-size:30px}
+.timeline{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:6px}
+
+/* content tabs */
+.sec h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.01em;margin-bottom:16px}
+.lines{list-style:none;padding:0;margin:0 0 26px}
+.lines li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.lines li b{flex:none;width:26px;color:var(--go)}
+.fc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;margin-bottom:14px}
+.fc .rk{font-size:40px;font-weight:800;line-height:1;color:var(--go)}
+.fc h3{font-size:19px;margin-bottom:10px}
+.fc dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:7px 12px;margin:0;font-size:14.5px}
+.fc dt{font-weight:700;color:var(--mute)}.fc dd{margin:0}
+@media (max-width:560px){.fc{grid-template-columns:1fr}.fc dl{grid-template-columns:1fr;gap:1px}.fc dd{margin-bottom:8px}}
+details{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+summary{cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-size:12px;font-weight:700;color:var(--mute)}}
+
+/* business case */
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kp div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px}
+.kp b{display:block;font-size:clamp(20px,2.8vw,26px);font-variant-numeric:tabular-nums}
+.kp span{font-size:12.5px;color:var(--soft)}
+@media (max-width:640px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg{display:inline-flex;background:var(--fill);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;color:var(--soft)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bc{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;margin-top:18px}
+@media (max-width:860px){.bc{grid-template-columns:1fr}}
+.inp{margin:4px 0 16px}
+.inp label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+.inp .v{font-variant-numeric:tabular-nums}
+.inp .why{font-size:12.5px;color:var(--mute);line-height:1.4}
+input[type=range]{width:100%;height:30px;accent-color:var(--go)}
+#chart svg{display:block;width:100%;height:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--btn);color:var(--btnink);padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60;max-width:92vw}
+.toast.on{opacity:1}
+footer{padding:10px 0 34px;text-align:center;font-size:12.5px;color:var(--mute)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i++;const h=c.closest('table').rows[0];c.dataset.l=h&&h.cells[i]?h.cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <button class="brand" data-go="home" aria-label="Cleared home"><span class="mark"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Cleared <small>by SAM</small></button>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-go="demo" aria-selected="false">Demo</button>
+    <button role="tab" data-go="why" aria-selected="false">Why</button>
+    <button role="tab" data-go="features" aria-selected="false">Features</button>
+    <button role="tab" data-go="case" aria-selected="false">Business case</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="page on" id="p-home">
+  <div class="hero">
+    <h1>Cleared</h1>
+    <p class="tag">Gets new hires from day one to independent work faster, by proving readiness on cases that look like the floor.</p>
+    <p class="by xs mute">A SAM product for Sagility · Case response by Jahnavi Bonu</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>30 → 24</b><span>working days to independent work</span></div>
+    <div class="stat"><b>24% → 12%</b><span>of cleared hires needing repeated help</span></div>
+    <div class="stat"><b id="hRoi">80% ROI</b><span id="hRoiL">12 months, payback in month 9</span></div>
+  </div>
+  <div class="cta">
+    <button class="btn go" data-go="demo">Start the demo</button>
+    <span class="xs mute">8 steps · about 2 minutes · sample data, no patient records</span>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="page" id="p-demo">
+  <div class="dhead">
+    <div class="who" id="who"></div>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+  </div>
+  <div class="hint" id="hint"></div>
+  <div class="card screen" id="screen"></div>
+  <div class="dnav">
+    <button class="btn ghost" id="back">Back</button>
+    <span class="xs mute" id="stepN"></span>
+    <button class="btn" id="next">Next</button>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="page sec" id="p-why">
+  <h2>Why Cleared</h2>
+  <ul class="lines">
+    <li><b>1</b><span>Training ends at day 20. People work on their own at about day 30. Nobody owns the gap.</span></li>
+    <li><b>2</b><span>12 of 50 cleared hires needed repeated help, some of them top scorers. The exam tests recall; the floor tests client rules and exceptions.</span></li>
+    <li><b>3</b><span>Mandatory content stays and trainers stay. The value has to come from releasing people sooner and more safely.</span></li>
+  </ul>
+  <div class="card">
+    <h3 style="font-size:17px;margin-bottom:6px">Where the case data disagrees</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Topic</th><th>Conflict</th><th>What Cleared does</th></tr></thead>
+      <tbody>
+      <tr><td><b>Pass rate</b></td><td>70% (350 of 500 enrolled) vs 88% (350 of 400 who sat it)</td><td>One governed definition, on enrolled</td></tr>
+      <tr><td><b>Trainer hours</b></td><td>60 charged vs 200 on the roster (5 × 40)</td><td>Logs real trainer time before any saving is quoted</td></tr>
+      <tr><td><b>Duration</b></td><td>20 days of training vs ~30 to independent work</td><td>Targets the 10 days after training</td></tr>
+      <tr><td><b>Completion</b></td><td>90% complete, yet videos play in the background</td><td>Tracks case performance, not completion</td></tr>
+      <tr><td><b>Trainers</b></td><td>“Fewer trainers” vs “don't remove trainers”</td><td>Fewer trainer hours per learner, bigger batches</td></tr>
+      <tr><td><b>Data</b></td><td>LMS IDs don't match operations; several document versions</td><td>ID map and one approved rulebook first</td></tr>
+      </tbody></table></div>
+  </div>
+  <details><summary>Research and sources</summary>
+    <ul class="sm soft" style="padding-left:18px">
+      <li>Sagility FY25: revenue Rs 55,699 Mn, up 17.2%; 39,409 employees; 80+ clients. Growth means released seat time can replace new hires. <a href="https://sagility.com/press-releases/sagility-reports-strong-fy25-results-with-17-2-revenue-growth/">Sagility</a></li>
+      <li>Practice testing beats re-watching for retention after a week, and re-watching inflates confidence. <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">Roediger &amp; Karpicke, 2006</a></li>
+      <li>Simple-to-complex onboarding lifted a benefits client's quality above 90%. <a href="https://www.ttec.com/client-stories/phased-custom-training-helps-benefits-company-scale-performance-hit-quality-targets">TTEC</a></li>
+      <li>Pay ranges used in the business case. <a href="https://ambitionbox.com/salaries/sagility-salaries/process-associate">Process Associate</a>, <a href="https://ambitionbox.com/salaries/sagility-salaries/team-lead">Team Lead</a> (AmbitionBox)</li>
+      <li>All other figures come from the Sagility case documents 01 to 03.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- FEATURES -->
+<section class="page sec" id="p-features">
+  <h2>Three features, ranked</h2>
+  <div class="card fc"><div class="rk">1</div><div><h3>Practice cases</h3><dl>
+    <dt>User</dt><dd>Learners</dd>
+    <dt>How</dt><dd>Synthetic claims in twin pairs (same facts, different client or one exception), scored against the rulebook, every miss labelled</dd>
+    <dt>Why first</dt><dd>Aims at the 12 of 50 who pass and still struggle; its evidence powers 2 and 3</dd>
+    <dt>Outcome</dt><dd>Repeated help 24% → 12%</dd></dl></div></div>
+  <div class="card fc"><div class="rk">2</div><div><h3>Release on evidence</h3><dl>
+    <dt>User</dt><dd>Supervisors, process owners, trainers</dd>
+    <dt>How</dt><dd>Each process sets its rule. Simple work releases automatically; complex work is signed off from an evidence pack. Trainers see who is slipping and why.</dd>
+    <dt>Why second</dt><dd>Cuts the 10 days after training without touching mandatory content; only as good as feature 1's evidence</dd>
+    <dt>Outcome</dt><dd>30 → 24 days to independent work</dd></dl></div></div>
+  <div class="card fc"><div class="rk">3</div><div><h3>Placement and private tutor</h3><dl>
+    <dt>User</dt><dd>Experienced and first-time hires</dd>
+    <dt>How</dt><dd>A 12-case check skips mastered optional practice. A tutor answers from the approved rulebook, with the source.</dd>
+    <dt>Why third</dt><dd>Works inside the 20 classroom days, where there's least room; value is trainer time, not cash</dd>
+    <dt>Outcome</dt><dd>30% less trainer time on routine questions</dd></dl></div></div>
+  <details><summary>Not building, and why</summary>
+    <div class="scroll"><table class="sm">
+      <tr><td><b>Cutting training to 2 weeks</b></td><td>Mandatory content stays</td></tr>
+      <tr><td><b>Replacing the LMS</b></td><td>It must stay; Cleared reads completion from it</td></tr>
+      <tr><td><b>Release decided by AI</b></td><td>People sign off; Cleared supplies evidence</td></tr>
+      <tr><td><b>Practice on live cases</b></td><td>Data-sharing limits; synthetic cases instead</td></tr>
+    </table></div>
+  </details>
+</section>
+
+<!-- BUSINESS CASE -->
+<section class="page sec" id="p-case">
+  <h2>Business case, 12 months</h2>
+  <div class="kp">
+    <div><span>Cost</span><b id="kInv">–</b></div>
+    <div><span>Benefit</span><b id="kBen">–</b></div>
+    <div><span>ROI</span><b id="kRoi">–</b></div>
+    <div><span>Payback</span><b id="kPay">–</b></div>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <div class="seg" id="scen"><button data-s="cons">Cautious</button><button data-s="base" class="on">Base</button><button data-s="amb">Ambitious</button></div>
+    <span class="xs mute">No headcount cuts counted.</span>
+  </div>
+  <div class="bc">
+    <div class="card">
+      <div class="lbl">Cumulative net value by month</div>
+      <div id="chart"></div>
+      <div class="scroll" style="margin-top:10px"><table id="views"></table></div>
+    </div>
+    <div class="card" id="keyIn"></div>
+  </div>
+  <details><summary>All assumptions and calculations</summary>
+    <div class="card" style="margin-top:10px">
+      <div class="lbl" style="margin-bottom:6px">Value of a productive day</div>
+      <div class="seg" id="basis"><button data-b="cost" class="on">Hire's pay</button><button data-b="ebitda">EBITDA per day</button><button data-b="rev">Revenue per day</button></div>
+      <p class="xs mute" id="basisWhy" style="margin:6px 0 14px"></p>
+      <div class="lbl" style="margin-bottom:6px">Trainer hours this program uses</div>
+      <div class="seg" id="thb"><button data-t="60" class="on">60 charged</button><button data-t="200">200 roster</button></div>
+      <div id="moreIn" style="margin-top:16px"></div>
+      <div class="scroll"><table id="calc"></table></div>
+    </div>
+  </details>
+  <details><summary>Pilot and when to stop</summary>
+    <ul class="sm" style="padding-left:18px">
+      <li><b>Pilot:</b> one simple process, then one complex process from month 2, each against a matched control cohort.</li>
+      <li><b>First 4 weeks:</b> learner ID map, one approved rulebook, 150 approved cases.</li>
+      <li><b>Stop if</b> the pilot cohort is less than 3 days faster, or its repeated-help rate rises.</li>
+    </ul>
+  </details>
+</section>
+</main>
+<footer>Cleared is a concept for Sagility's SAM programme · Clients, people and claims shown are sample data</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400);};
+const inr=x=>{const a=Math.abs(x),s=x<0?'−':'';if(a>=1e7)return s+'Rs '+(a/1e7).toFixed(2)+' Cr';if(a>=1e5)return s+'Rs '+(a/1e5).toFixed(1)+' L';return s+'Rs '+Math.round(a).toLocaleString('en-IN');};
+const pc=v=>Math.round(v*100)+'%';
+
+/* ---------- routing ---------- */
+function go(p){
+  $$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+  $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.go===p)));
+  if(p==='case'&&last)chart(last);
+  window.scrollTo(0,0);
+}
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+
+/* ---------- demo ---------- */
+const ROLE={l:['MS','Meera S. · Learner','l'],t:['RT','Ritu T. · Trainer','t'],s:['AK','Anand K. · Supervisor','s']};
+const st={placed:false,a1:null,a2:null,asked:false,assigned:false,drilled:false,approved:false};
+let k=0;
+const ACTS=['Pay per contract','Deny: past filing limit','Ask for other-coverage details','Send to supervisor'];
+const claim=(id,client,cells)=>`<div class="lbl">${id} · sample claim</div><h3 style="font-size:19px;margin-top:4px">${client}</h3><div class="claim">${cells.map(c=>`<div class="${c[2]?'hl':''}"><span>${c[0]}</span>${c[1]}</div>`).join('')}</div>`;
+const CELLS=[['Service','Physical therapy ×4'],['Billed','$480.00'],['Date of service','12 Jun 2026'],['Received','25 Sep · day 105',1],['Provider','In network'],['Other coverage','None on file'],['Prior claims','None'],['Filing limit','Check the client rule']];
+function q(key,ans,okTxt,bad,src){
+  const a=st[key];
+  return `<div class="lbl" style="margin-bottom:8px">What do you do?</div><div class="opts">${ACTS.map((t,i)=>`<button class="opt ${a===null?'':i===ans?'ok':i===a?'no':''}" data-a="${i}" ${a===null?'':'disabled'}>${t}</button>`).join('')}</div>`+
+   (a===null?'':a===ans?`<div class="fb ok"><b>Correct.</b> ${okTxt}<br><span class="src">${src}</span></div>`:`<div class="fb no"><b>Not quite.</b> ${bad[a]}<br><span class="pill bad" style="margin-top:8px">Labelled: ${bad.lab[a]}</span> <span class="src">${src}</span></div>`);
+}
+const steps=[
+ {r:'l',day:'Day 1',t:'Placement check',h:'Meera has done claims work before. 12 cases set her pace. Mandatory modules are never skipped.',
+  ready:()=>st.placed,
+  view:()=>st.placed?`<div class="pill go">Placement done</div><div class="ev" style="margin-top:16px"><div><b>11/12</b><span>routine claims</span></div><div><b>2/6</b><span>client rules and exceptions</span></div><div><b>11 h</b><span>optional practice skipped</span></div><div><b>14/14</b><span>mandatory modules still required</span></div></div><p class="sm soft">Her practice now starts where she's weak: client differences and exceptions.</p>`
+   :`<div class="who" style="margin-bottom:16px"><div class="av l">MS</div><div><b>Meera S.</b><div class="xs mute">Joined today · Claims adjudication · 2 years of prior claims work</div></div></div><p class="sm soft" style="margin-bottom:18px">12 quick sample claims. No score shown to anyone but her trainer.</p><button class="btn go" id="act">Run the placement check</button>`,
+  bind:()=>{const b=$('#act');if(b)b.onclick=()=>{st.placed=true;render();};}},
+ {r:'l',day:'Day 9',t:'A case that looks like the floor',h:'Practice uses real-looking claims, not quiz questions. Every miss gets a label, so the trainer knows why.',
+  ready:()=>st.a1!==null,
+  view:()=>claim('NW-26-04417','Northwind Health Plan',CELLS)+q('a1',1,'Northwind allows 90 days. Day 105 is past it.',{0:'Northwind allows 90 days, not 180. That\u2019s Lakeside\u2019s rule.',2:'Other coverage only matters when some is on file.',3:'A routine denial doesn\u2019t need a supervisor.',lab:{0:'client difference',2:'terminology',3:'procedure'}},'Rulebook › Northwind › TF-02 · v3.1'),
+  bind:()=>$$('.opt').forEach(b=>b.onclick=()=>{st.a1=+b.dataset.a;render();})},
+ {r:'l',day:'Day 9',t:'The twin case',h:'Same claim, different client. This mix-up is why cleared hires end up needing help on the floor.',
+  ready:()=>st.a2!==null,
+  view:()=>claim('LK-26-11802','Lakeside Care Advantage',CELLS)+q('a2',0,'Lakeside allows 180 days, so day 105 is fine. Same facts, different answer.',{1:'This is Lakeside, which allows 180 days. Day 105 is inside it.',2:'No other coverage is on file.',3:'Nothing here needs a supervisor.',lab:{1:'client difference',2:'terminology',3:'procedure'}},'Rulebook › Lakeside › TF-01 · v2.4'),
+  bind:()=>$$('.opt').forEach(b=>b.onclick=()=>{st.a2=+b.dataset.a;render();})},
+ {r:'l',day:'Day 10',t:'Ask without asking in class',h:'First-time hires often don\u2019t raise a hand. The tutor answers privately, only from the approved rulebook.',
+  ready:()=>st.asked,
+  view:()=>`<div class="lbl">Ask Cleared · only you see this</div>`+(st.asked?`<div class="bub me">When can I still pay a Northwind claim after 90 days?</div><div class="bub ai">If the provider attaches proof the first claim went in on time, such as a clearinghouse acceptance report, pay it with code TF-EX1. If the proof is missing or unreadable, deny under TF-02.<br><span class="src">Rulebook › Northwind › TF-EX1 · v3.1</span></div><p class="xs mute" style="margin-top:12px">Questions the rulebook can't answer go to the trainer, without her name shown to the batch.</p>`
+   :`<div class="chips"><button class="chip" id="act">When can I still pay a Northwind claim after 90 days?</button></div>`),
+  bind:()=>{const b=$('#act');if(b)b.onclick=()=>{st.asked=true;render();};}},
+ {r:'t',day:'Day 10',t:'A flag with a reason',h:'No side spreadsheet. The trainer sees who is slipping and why, and acts in one click.',
+  ready:()=>st.assigned,
+  view:()=>`<div class="lbl">Batch B-12 · needs attention</div>
+   <div class="row flag"><div class="av l">MS</div><div class="g"><b>Meera S.</b> <span class="pill warn">Client differences</span><div class="xs soft">5 of her last 6 misses apply one client's filing limit to another. 2 marked "sure".</div></div><b>62%</b></div>
+   <div class="row"><div class="av">KN</div><div class="g"><b>Kavya N.</b> <span class="pill">Terminology</span><div class="xs mute">Mixes up COB and subrogation</div></div><b>55%</b></div>
+   <div class="row"><div class="av">FR</div><div class="g"><b>Fatima R.</b> <span class="pill">Going quiet</span><div class="xs mute">9 questions to the tutor, none to you</div></div><b>49%</b></div>
+   <div style="margin-top:16px">${st.assigned?'<span class="pill go">8 twin cases assigned to Meera</span>':'<button class="btn go" id="act">Assign Meera 8 twin cases</button>'}</div>`,
+  bind:()=>{const b=$('#act');if(b)b.onclick=()=>{st.assigned=true;toast('Drill sent to Meera');render();};}},
+ {r:'l',day:'Day 15',t:'Readiness, skill by skill',h:'Readiness is measured against the release rule her process owner set: 85%, with exceptions handled.',
+  ready:()=>st.drilled,
+  view:()=>{const v=st.drilled?[92,88,86,84]:[84,71,46,38];const o=st.drilled?87:62;const n=['Terminology','Rule application','Client differences','Exceptions'];
+   return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div class="lbl">Meera's readiness</div>${st.drilled?'<span class="pill go">Meets release rule</span>':'<span class="pill">Release rule 85%</span>'}</div><div class="big" style="margin:10px 0 4px">${o}%</div>`+
+   n.map((x,i)=>`<div class="sk"><div class="r"><span>${x}</span><span>${v[i]}%</span></div><div class="bar"><i class="${v[i]<50?'b':v[i]<75?'w':''}" style="width:${v[i]}%"></i><span class="rule"></span></div></div>`).join('')+
+   (st.drilled?'':'<button class="btn go" id="act" style="margin-top:8px">Finish the twin-case drill</button>');},
+  bind:()=>{const b=$('#act');if(b)b.onclick=()=>{st.drilled=true;render();};}},
+ {r:'s',day:'Day 16',t:'Release on evidence',h:'Claims exceptions is a complex process, so a supervisor signs off from evidence instead of shadowing her.',
+  ready:()=>st.approved,
+  view:()=>`<div class="who" style="margin-bottom:4px"><div class="av l">MS</div><div><b>Meera S.</b><div class="xs mute">Claims adjudication, exceptions · rule: supervisor sign-off</div></div></div>
+   <div class="ev"><div><b>88%</b><span>last 25 cases</span></div><div><b>6</b><span>exceptions correct</span></div><div><b>14/14</b><span>mandatory modules</span></div><div><b>0</b><span>confident misses this week</span></div></div>
+   <p class="sm soft">Last miss: Lakeside filing limit on day 12, correct 9 times since.</p>
+   <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">${st.approved?'<span class="pill go">Approved · logged with evidence</span>':'<button class="btn go" id="act">Approve release</button><button class="btn ghost" id="hold">Hold for more practice</button>'}</div>`,
+  bind:()=>{const b=$('#act');if(b)b.onclick=()=>{st.approved=true;toast('Release approved and logged');render();};const h=$('#hold');if(h)h.onclick=()=>toast('In the pilot, hold assigns 5 exception cases. Approve to continue.');}},
+ {r:'l',day:'Day 24',t:'Independent, and it holds',h:'Three days of light nesting, then her own queue. The floor check feeds new cases back into practice.',
+  ready:()=>true,
+  view:()=>`<div class="cmp"><div><span class="lbl">Today's norm</span><b>~30 days</b><span class="xs soft">to independent work</span></div><div class="go"><span class="lbl">Meera with Cleared</span><b>24 days</b><span class="xs soft">to independent work</span></div></div>
+   <div class="lbl">First 10 days on her own queue</div><p style="margin-top:4px"><span class="pill go">No repeated help needed</span></p>
+   <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-go2="case">See the business case</button><button class="btn ghost" id="replay">Replay the demo</button></div>`,
+  bind:()=>{$$('[data-go2]').forEach(b=>b.onclick=()=>go(b.dataset.go2));$('#replay').onclick=()=>{Object.assign(st,{placed:false,a1:null,a2:null,asked:false,assigned:false,drilled:false,approved:false});k=0;render();};}}
+];
+function render(){
+  const s=steps[k],r=ROLE[s.r];
+  $('#who').innerHTML=`<div class="av ${r[2]}">${r[0]}</div><div><b>${r[1]}</b><div class="xs mute">${s.day}</div></div>`;
+  $('#prog').innerHTML=steps.map((_,i)=>`<i class="${i<k?'done':i===k?'cur':''}"></i>`).join('');
+  $('#hint').innerHTML=`<div><b>${s.t}</b><p>${s.h}</p></div>`;
+  $('#screen').innerHTML=s.view();s.bind();
+  $('#stepN').textContent=`Step ${k+1} of ${steps.length}`;
+  $('#back').disabled=k===0;
+  const n=$('#next');n.style.visibility=k===steps.length-1?'hidden':'visible';n.disabled=!s.ready();n.textContent=s.ready()?'Next':'Do the step above';
+}
+$('#back').onclick=()=>{if(k>0){k--;render();}};
+$('#next').onclick=()=>{if(k<steps.length-1&&steps[k].ready()){k++;render();window.scrollTo(0,0);}};
+render();
+
+/* ---------- business case ---------- */
+const S={cert:390,notCert:110,hires:500,trainerCost:80000};
+const REV_DAY=55699e6/39409/264,EBITDA=0.264,THR=S.trainerCost/(40*52/12);
+const DEF=[
+ {k:'dSimple',key:1,l:'Days saved, simple processes',min:0,max:10,step:.5,v:7,f:v=>v+' days',why:'Of the ~10 days after training; release on evidence removes most of the approval wait.'},
+ {k:'dComplex',key:1,l:'Days saved, complex processes',min:0,max:6,step:.5,v:2,f:v=>v+' days',why:'Supervisor sign-off stays; the queue gets shorter.'},
+ {k:'share',key:1,l:'Hires in simple processes',min:0,max:1,step:.05,v:.5,f:pc,why:'Not in the case; a placeholder.'},
+ {k:'pay',key:1,l:'New hire cost per month',min:18000,max:45000,step:1000,v:28000,f:v=>inr(v),why:'AmbitionBox midpoint for Sagility Process Associates (Rs 2.65 L a year) plus ~25% employer costs.'},
+ {k:'buildCost',key:1,l:'Build and integration',min:2e6,max:9e6,step:5e5,v:4.5e6,f:v=>inr(v),why:'~3.5 people for 4 months (Rs 35 L) plus LMS and ID integration (Rs 10 L).'},
+ {k:'assistCut',l:'Drop in repeated-help rate',min:0,max:.2,step:.01,v:.1,f:v=>Math.round(v*100)+' pts',why:'From 24% (12 of 50, case). Target is 12 points; I assume 10.'},
+ {k:'assistHrs',l:'Supervisor hours per learner needing help',min:0,max:30,step:1,v:12,f:v=>v+' h',why:'About an hour a day for two weeks.'},
+ {k:'sup',l:'Supervisor cost per month',min:30000,max:100000,step:5000,v:55000,f:v=>inr(v),why:'AmbitionBox midpoint for Sagility Team Leads plus ~25%.'},
+ {k:'certCut',l:'Late certifications avoided',min:0,max:.6,step:.05,v:.25,f:pc,why:'Of the 110 not certified by month-end (case).'},
+ {k:'certDelay',l:'Extra days per late certification',min:0,max:15,step:1,v:5,f:v=>v+' days',why:'Retake and re-queue.'},
+ {k:'trainerFree',l:'Trainer time returned',min:0,max:.6,step:.05,v:.3,f:pc,why:'Routine questions and tracking; checked with two weeks of logs.'},
+ {k:'build',l:'Build months, no benefit',min:1,max:4,step:1,v:2,f:v=>v+' mo',why:'Groundwork and first release.'},
+ {k:'pilot',l:'Pilot months',min:1,max:6,step:1,v:3,f:v=>v+' mo',why:'Simple process, then complex.'},
+ {k:'pilotCov',l:'Hires covered in pilot',min:.1,max:.5,step:.05,v:.2,f:pc,why:'About one cohort in five.'},
+ {k:'fullCov',l:'Hires covered after scale-up',min:.5,max:1,step:.05,v:1,f:pc,why:'All processes in this program.'},
+ {k:'lag',l:'Benefit delay per cohort',min:0,max:2,step:1,v:1,f:v=>v+' mo',why:'Days saved show when the cohort reaches the floor.'},
+ {k:'sme',l:'SME time, one-time',min:0,max:2e6,step:5e4,v:3e5,f:v=>inr(v),why:'~500 hours of rule and case review at ~Rs 600/h.'},
+ {k:'change',l:'Trainer enablement, one-time',min:0,max:1e6,step:5e4,v:3e5,f:v=>inr(v),why:'Workshops and guides.'},
+ {k:'team',l:'Product team and upkeep, monthly',min:1e5,max:6e5,step:25000,v:2.5e5,f:v=>inr(v),why:'Product manager, part-time designer and analyst.'},
+ {k:'run',l:'AI and hosting per learner, monthly',min:50,max:800,step:25,v:250,f:v=>inr(v),why:'~40 cases and 30 questions a month; ~750 active learners at full scale.'}
+];
+const SC={cons:{dSimple:4,dComplex:1,assistCut:.05,certCut:.15,trainerFree:.15,buildCost:6e6,run:400,pilotCov:.15,build:3},base:{},amb:{dSimple:8,dComplex:3,assistCut:.14,certCut:.4,trainerFree:.4,buildCost:4e6,run:200,pilotCov:.3}};
+let A={},basis='cost',thb=60,last=null;
+const reset=s=>{A={};DEF.forEach(d=>A[d.k]=d.v);Object.assign(A,SC[s]);};
+const vpd=a=>basis==='cost'?a.pay/22:basis==='ebitda'?REV_DAY*EBITDA:REV_DAY;
+const days=a=>a.share*a.dSimple+(1-a.share)*a.dComplex;
+const cov=(a,m)=>m<=a.build?0:m<=a.build+a.pilot?a.pilotCov:a.fullCov;
+function model(a){
+  const v=vpd(a),sh=a.sup/(40*52/12),d=days(a);let cum=0,pay=null;
+  const T={seat:0,ben:0,cost:0,hire:0,rows:[]};
+  for(let m=1;m<=12;m++){
+    const cb=cov(a,m-a.lag),cr=cov(a,m);
+    const bd=S.cert*cb*d*v,bc=S.notCert*cb*a.certCut*a.certDelay*v,ba=S.cert*cb*a.assistCut*a.assistHrs*sh,bt=thb*a.trainerFree*(52/12)*THR*cr;
+    const ben=bd+bc+ba+bt,cost=(m<=a.build?(a.buildCost+a.sme)/a.build:0)+(m===a.build+1?a.change:0)+a.team+a.run*S.hires*1.5*cr;
+    cum+=ben-cost;if(pay===null&&cum>=0)pay=m;
+    T.ben+=ben;T.cost+=cost;T.hire+=bd+bc;T.seat+=S.cert*cb*d+S.notCert*cb*a.certCut*a.certDelay;T.rows.push({m,cum});
+  }
+  T.net=T.ben-T.cost;T.roi=T.net/T.cost;T.pay=pay;return T;
+}
+const slider=d=>`<div class="inp"><label for="i_${d.k}"><span>${d.l}</span><span class="v" id="o_${d.k}"></span></label><input type="range" id="i_${d.k}" min="${d.min}" max="${d.max}" step="${d.step}"><div class="why">${d.why}</div></div>`;
+$('#keyIn').innerHTML='<div class="lbl" style="margin-bottom:10px">Key assumptions</div>'+DEF.filter(d=>d.key).map(slider).join('');
+$('#moreIn').innerHTML=DEF.filter(d=>!d.key).map(slider).join('');
+DEF.forEach(d=>$('#i_'+d.k).addEventListener('input',e=>{A[d.k]=+e.target.value;$$('#scen button').forEach(b=>b.classList.remove('on'));update();}));
+function chart(T){
+  const box=$('#chart'),W=Math.max(300,box.clientWidth||600),H=W<500?200:230,pl=W<500?44:56,pr=10,pt=18,pb=26,iw=W-pl-pr,ih=H-pt-pb;
+  const vals=T.rows.map(r=>r.cum).concat([0]);let mx=Math.max(...vals),mn=Math.min(...vals);const pad=(mx-mn||1)*.1;mx+=pad;mn-=pad;
+  const y=v=>pt+ih*(mx-v)/(mx-mn),bw=iw/12,fs=11;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative net value by month">`;
+  [mn,0,mx].forEach(v=>{s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="${fs}" fill="var(--mute)">${inr(v).replace('Rs ','')}</text>`;});
+  T.rows.forEach((r,i)=>{const x=pl+i*bw+bw*.2,top=Math.min(y(r.cum),y(0)),h=Math.abs(y(r.cum)-y(0));
+    s+=`<rect x="${x}" y="${top}" width="${bw*.6}" height="${Math.max(1,h)}" rx="3" fill="${r.cum>=0?'var(--go)':'var(--bad)'}" opacity="${r.cum>=0?1:.75}"><title>Month ${r.m}: ${inr(r.cum)}</title></rect><text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="${fs}" fill="var(--mute)">${r.m}</text>`;});
+  box.innerHTML=s+'</svg>';
+}
+function update(){
+  DEF.forEach(d=>{$('#i_'+d.k).value=A[d.k];$('#o_'+d.k).textContent=d.f(A[d.k]);});
+  $('#basisWhy').textContent={cost:'Cautious: a day sooner is worth at least the hire\u2019s pay.',ebitda:'FY25 revenue per employee per day × 26.4% EBITDA margin.',rev:'Upper bound only: revenue per employee per day.'}[basis];
+  const T=model(A);last=T;
+  $('#kInv').textContent=inr(T.cost);$('#kBen').textContent=inr(T.ben);$('#kRoi').textContent=pc(T.roi);$('#kRoi').style.color=T.roi>=0?'var(--go)':'var(--bad)';$('#kPay').textContent=T.pay?'Month '+T.pay:'Over 12 mo';
+  chart(T);
+  const V=[['Nothing booked','Capacity freed, no plan changes',0],['Hiring plan cut',`Seat time released (${(T.seat/264).toFixed(0)} FTE-years) replaces new hires`,T.hire],['All capacity valued','Plus supervisor and trainer hours',T.ben]];
+  $('#views').innerHTML='<tr><th>If finance…</th><th></th><th class="num">ROI</th></tr>'+V.map(r=>`<tr><td><b>${r[0]}</b></td><td class="sm soft">${r[1]}</td><td class="num" style="color:${r[2]>=T.cost?'var(--go)':'var(--bad)'}"><b>${pc((r[2]-T.cost)/T.cost)}</b></td></tr>`).join('');
+  const v=vpd(A),d=days(A);
+  $('#calc').innerHTML='<tr><th>Line</th><th class="num">Value</th></tr>'+[
+   ['Value of a productive day',inr(v)],['Blended days saved',d.toFixed(1)+' days'],['Seat time released',(T.seat/264).toFixed(0)+' FTE-years'],
+   ['Benefit at full scale, per month',inr(S.cert*A.fullCov*d*v+S.notCert*A.fullCov*A.certCut*A.certDelay*v+S.cert*A.fullCov*A.assistCut*A.assistHrs*A.sup/173.33+thb*A.trainerFree*4.333*THR*A.fullCov)],
+   ['One-time costs',inr(A.buildCost+A.sme+A.change)],['12-month cost',inr(T.cost)],['12-month benefit',inr(T.ben)]
+  ].map(r=>`<tr><td>${r[0]}</td><td class="num"><b>${r[1]}</b></td></tr>`).join('');
+  // home stat always base
+  const sa=A,sb=basis,st2=thb;reset('base');basis='cost';thb=60;const B=model(A);A=sa;basis=sb;thb=st2;
+  $('#hRoi').textContent=pc(B.roi)+' ROI';$('#hRoiL').textContent='12-month base case, payback in month '+(B.pay||'12+');
+}
+$$('#scen button').forEach(b=>b.addEventListener('click',()=>{$$('#scen button').forEach(x=>x.classList.toggle('on',x===b));reset(b.dataset.s);update();}));
+$$('#basis button').forEach(b=>b.addEventListener('click',()=>{$$('#basis button').forEach(x=>x.classList.toggle('on',x===b));basis=b.dataset.b;update();}));
+$$('#thb button').forEach(b=>b.addEventListener('click',()=>{$$('#thb button').forEach(x=>x.classList.toggle('on',x===b));thb=+b.dataset.t;update();}));
+reset('base');update();
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(last&&$('#p-case').classList.contains('on'))chart(last);});ro.observe($('#chart'));}
+}
+</script>
+</body>
+</html>
