@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cleared by SAM | Product demo</title>
-<meta name="claude:search" content="A working product demo in one page for Cleared, a readiness app for new hires in healthcare operations. It opens on a landing screen, then a guided eight-step demo follows one new hire from day one to supervisor release across learner, trainer and supervisor screens, with tabs for the problem, ranked features and an ROI calculator. Also called a product prototype, onboarding readiness app or PM case submission.">
+<title>Cleared | Readiness proof of concept</title>
+<meta name="claude:search" content="A working proof of concept called Cleared, a readiness app for new hires in healthcare claims work. A versioned rulebook drives generated practice claims, rule-based scoring, a search-based tutor, trainer flags and supervisor release decisions, with a guided tour and an ROI calculator. Also called a product prototype, onboarding readiness demo or PM case submission.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -160,18 +160,60 @@ input[type=range]{width:100%;height:30px;accent-color:var(--go)}
 footer{padding:10px 0 34px;text-align:center;font-size:12.5px;color:var(--mute)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i++;const h=c.closest('table').rows[0];c.dataset.l=h&&h.cells[i]?h.cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.tour{background:var(--ink);color:var(--bg)}
+.tour .wrap{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.tour .n{font-size:12.5px;font-weight:800;opacity:.7;white-space:nowrap}
+.tour .t{flex:1;min-width:200px;font-size:15px;font-weight:600}
+.tour .t span{display:block;font-weight:500;font-size:13px;opacity:.75}
+.tour button{min-height:40px;padding:0 14px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit}
+.tour button.p{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.tour button:disabled{opacity:.35;cursor:default}
+.grid2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.grid2.r{grid-template-columns:minmax(0,1fr) 320px}
+@media (max-width:880px){.grid2,.grid2.r{grid-template-columns:1fr}}
+.card+.card{margin-top:16px}
+.chk{list-style:none;padding:0;margin:10px 0 0}
+.chk li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.chk li:last-child{border-bottom:0}
+.chk .ok{color:var(--go);font-weight:800}.chk .no{color:var(--mute);font-weight:700}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.conf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.banner{border-radius:10px;padding:10px 13px;background:var(--warnbg);font-size:14px;margin-bottom:14px}
+.qin{display:flex;gap:8px;margin-top:10px}
+.qin input{flex:1;font:inherit;font-size:16px;border:1.5px solid var(--rule);border-radius:10px;padding:0 12px;min-height:46px;background:var(--card);color:var(--ink)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sugg button{border:1px solid var(--rule);background:var(--card);border-radius:99px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;text-align:left}
+.log{max-height:300px;overflow-y:auto}
+table.lt td,table.lt th{padding:10px 8px 10px 0}
+table.lt tr.sel td{background:var(--fill)}
+table.lt tbody tr{cursor:pointer}
+.mini{font-size:12.5px;color:var(--mute)}
+textarea{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--rule);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);min-height:70px}
+.foot{display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap}
+.tour .t{font-size:14px}
+@media (max-width:640px){nav.tabs button{font-size:12.5px;padding:0 4px;line-height:1.2}}
+.linkbtn{background:none;border:0;text-decoration:underline;cursor:pointer;font-size:12.5px;color:var(--mute);min-height:32px}
+</style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
   <button class="brand" data-go="home" aria-label="Cleared home"><span class="mark"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Cleared <small>by SAM</small></button>
-  <nav class="tabs" role="tablist" aria-label="Sections">
-    <button role="tab" data-go="demo" aria-selected="false">Demo</button>
-    <button role="tab" data-go="why" aria-selected="false">Why</button>
-    <button role="tab" data-go="features" aria-selected="false">Features</button>
+  <nav class="tabs" role="tablist" aria-label="Screens">
+    <button role="tab" data-go="learner" aria-selected="false">Learner</button>
+    <button role="tab" data-go="trainer" aria-selected="false">Trainer</button>
+    <button role="tab" data-go="super" aria-selected="false">Supervisor</button>
     <button role="tab" data-go="case" aria-selected="false">Business case</button>
+    <button role="tab" data-go="why" aria-selected="false">Why</button>
   </nav>
 </div></header>
+<div class="tour" id="tour" hidden><div class="wrap">
+  <span class="n" id="tourN"></span>
+  <div class="t" id="tourT"></div>
+  <button id="tourSkip">End tour</button>
+  <button class="p" id="tourNext">Next</button>
+</div></div>
 
 <main class="wrap">
 
@@ -180,92 +222,81 @@ footer{padding:10px 0 34px;text-align:center;font-size:12.5px;color:var(--mute)}
   <div class="hero">
     <h1>Cleared</h1>
     <p class="tag">Gets new hires from day one to independent work faster, by proving readiness on cases that look like the floor.</p>
-    <p class="by xs mute">A SAM product for Sagility · Case response by Jahnavi Bonu</p>
+    <p class="by xs mute">A working proof of concept for Sagility's SAM programme · Jahnavi Bonu</p>
   </div>
   <div class="stats">
     <div class="stat"><b>30 → 24</b><span>working days to independent work</span></div>
     <div class="stat"><b>24% → 12%</b><span>of cleared hires needing repeated help</span></div>
-    <div class="stat"><b id="hRoi">80% ROI</b><span id="hRoiL">12 months, payback in month 9</span></div>
+    <div class="stat"><b id="hRoi">–</b><span id="hRoiL">12-month base case</span></div>
   </div>
   <div class="cta">
-    <button class="btn go" data-go="demo">Start the demo</button>
-    <span class="xs mute">8 steps · about 2 minutes · sample data, no patient records</span>
+    <button class="btn go" id="startTour">Start the guided demo</button>
+    <button class="linkbtn" data-go="learner">or explore on your own</button>
+    <span class="xs mute">Everything runs in this page: a versioned rulebook, generated cases, real scoring. Sample data only.</span>
   </div>
 </section>
 
-<!-- DEMO -->
-<section class="page" id="p-demo">
-  <div class="dhead">
-    <div class="who" id="who"></div>
-    <div class="prog" id="prog" aria-hidden="true"></div>
-  </div>
-  <div class="hint" id="hint"></div>
-  <div class="card screen" id="screen"></div>
-  <div class="dnav">
-    <button class="btn ghost" id="back">Back</button>
-    <span class="xs mute" id="stepN"></span>
-    <button class="btn" id="next">Next</button>
+<!-- LEARNER -->
+<section class="page" id="p-learner">
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="who"><div class="av l">MS</div><div><b>Meera S.</b><div class="xs mute" id="lMeta"></div></div></div>
+        <div class="lbl" style="margin-top:16px">Release rule for her process</div>
+        <ul class="chk" id="lChk"></ul>
+        <div id="lStatus" style="margin-top:12px"></div>
+      </div>
+      <div class="card"><div class="lbl">Mastery by skill</div><div id="lSkills"></div></div>
+    </div>
+    <div>
+      <div class="card" id="caseCard"></div>
+      <div class="card">
+        <div class="lbl">Ask Cleared · private to you</div>
+        <div class="xs mute" style="margin-top:2px">Answers only from the current rulebook, with the source. If nothing matches, your trainer gets the question without your name shown to the batch.</div>
+        <div class="sugg" id="sugg"></div>
+        <div class="qin"><input type="text" id="qIn" placeholder="e.g. what proof does Lakeside accept?" aria-label="Question for Cleared"><button class="btn" id="qGo">Ask</button></div>
+        <div id="qOut" aria-live="polite"></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- WHY -->
-<section class="page sec" id="p-why">
-  <h2>Why Cleared</h2>
-  <ul class="lines">
-    <li><b>1</b><span>Training ends at day 20. People work on their own at about day 30. Nobody owns the gap.</span></li>
-    <li><b>2</b><span>12 of 50 cleared hires needed repeated help, some of them top scorers. The exam tests recall; the floor tests client rules and exceptions.</span></li>
-    <li><b>3</b><span>Mandatory content stays and trainers stay. The value has to come from releasing people sooner and more safely.</span></li>
-  </ul>
-  <div class="card">
-    <h3 style="font-size:17px;margin-bottom:6px">Where the case data disagrees</h3>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>Topic</th><th>Conflict</th><th>What Cleared does</th></tr></thead>
-      <tbody>
-      <tr><td><b>Pass rate</b></td><td>70% (350 of 500 enrolled) vs 88% (350 of 400 who sat it)</td><td>One governed definition, on enrolled</td></tr>
-      <tr><td><b>Trainer hours</b></td><td>60 charged vs 200 on the roster (5 × 40)</td><td>Logs real trainer time before any saving is quoted</td></tr>
-      <tr><td><b>Duration</b></td><td>20 days of training vs ~30 to independent work</td><td>Targets the 10 days after training</td></tr>
-      <tr><td><b>Completion</b></td><td>90% complete, yet videos play in the background</td><td>Tracks case performance, not completion</td></tr>
-      <tr><td><b>Trainers</b></td><td>“Fewer trainers” vs “don't remove trainers”</td><td>Fewer trainer hours per learner, bigger batches</td></tr>
-      <tr><td><b>Data</b></td><td>LMS IDs don't match operations; several document versions</td><td>ID map and one approved rulebook first</td></tr>
-      </tbody></table></div>
+<!-- TRAINER -->
+<section class="page" id="p-trainer">
+  <div class="grid2 r">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><div><b style="font-size:17px">Batch B-12</b> <span class="xs mute">Ritu T. · trainer</span></div><span class="xs mute" id="tSum"></span></div>
+      <div class="scroll"><table class="lt" id="tTable"></table></div>
+    </div>
+    <div>
+      <div class="card" id="tDetail"></div>
+      <div class="card"><div class="lbl">Questions the tutor couldn't answer</div><div id="tEsc"></div></div>
+    </div>
   </div>
-  <details><summary>Research and sources</summary>
-    <ul class="sm soft" style="padding-left:18px">
-      <li>Sagility FY25: revenue Rs 55,699 Mn, up 17.2%; 39,409 employees; 80+ clients. Growth means released seat time can replace new hires. <a href="https://sagility.com/press-releases/sagility-reports-strong-fy25-results-with-17-2-revenue-growth/">Sagility</a></li>
-      <li>Practice testing beats re-watching for retention after a week, and re-watching inflates confidence. <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">Roediger &amp; Karpicke, 2006</a></li>
-      <li>Simple-to-complex onboarding lifted a benefits client's quality above 90%. <a href="https://www.ttec.com/client-stories/phased-custom-training-helps-benefits-company-scale-performance-hit-quality-targets">TTEC</a></li>
-      <li>Pay ranges used in the business case. <a href="https://ambitionbox.com/salaries/sagility-salaries/process-associate">Process Associate</a>, <a href="https://ambitionbox.com/salaries/sagility-salaries/team-lead">Team Lead</a> (AmbitionBox)</li>
-      <li>All other figures come from the Sagility case documents 01 to 03.</li>
-    </ul>
-  </details>
 </section>
 
-<!-- FEATURES -->
-<section class="page sec" id="p-features">
-  <h2>Three features, ranked</h2>
-  <div class="card fc"><div class="rk">1</div><div><h3>Practice cases</h3><dl>
-    <dt>User</dt><dd>Learners</dd>
-    <dt>How</dt><dd>Synthetic claims in twin pairs (same facts, different client or one exception), scored against the rulebook, every miss labelled</dd>
-    <dt>Why first</dt><dd>Aims at the 12 of 50 who pass and still struggle; its evidence powers 2 and 3</dd>
-    <dt>Outcome</dt><dd>Repeated help 24% → 12%</dd></dl></div></div>
-  <div class="card fc"><div class="rk">2</div><div><h3>Release on evidence</h3><dl>
-    <dt>User</dt><dd>Supervisors, process owners, trainers</dd>
-    <dt>How</dt><dd>Each process sets its rule. Simple work releases automatically; complex work is signed off from an evidence pack. Trainers see who is slipping and why.</dd>
-    <dt>Why second</dt><dd>Cuts the 10 days after training without touching mandatory content; only as good as feature 1's evidence</dd>
-    <dt>Outcome</dt><dd>30 → 24 days to independent work</dd></dl></div></div>
-  <div class="card fc"><div class="rk">3</div><div><h3>Placement and private tutor</h3><dl>
-    <dt>User</dt><dd>Experienced and first-time hires</dd>
-    <dt>How</dt><dd>A 12-case check skips mastered optional practice. A tutor answers from the approved rulebook, with the source.</dd>
-    <dt>Why third</dt><dd>Works inside the 20 classroom days, where there's least room; value is trainer time, not cash</dd>
-    <dt>Outcome</dt><dd>30% less trainer time on routine questions</dd></dl></div></div>
-  <details><summary>Not building, and why</summary>
-    <div class="scroll"><table class="sm">
-      <tr><td><b>Cutting training to 2 weeks</b></td><td>Mandatory content stays</td></tr>
-      <tr><td><b>Replacing the LMS</b></td><td>It must stay; Cleared reads completion from it</td></tr>
-      <tr><td><b>Release decided by AI</b></td><td>People sign off; Cleared supplies evidence</td></tr>
-      <tr><td><b>Practice on live cases</b></td><td>Data-sharing limits; synthetic cases instead</td></tr>
-    </table></div>
-  </details>
+<!-- SUPERVISOR -->
+<section class="page" id="p-super">
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="lbl">Release rule</div>
+        <div class="seg" id="procSeg" style="margin:8px 0 12px"></div>
+        <div class="inp"><label for="rThr"><span>Accuracy, last 25 cases</span><span class="v" id="rThrV"></span></label><input type="range" id="rThr" min="70" max="95" step="1"></div>
+        <div class="inp"><label for="rExc"><span>Exceptions correct, at least</span><span class="v" id="rExcV"></span></label><input type="range" id="rExc" min="0" max="8" step="1"></div>
+        <div class="lbl" style="margin-bottom:6px">When the rule is met</div>
+        <div class="seg" id="modeSeg"><button data-m="auto">Release automatically</button><button data-m="sign">Supervisor signs off</button></div>
+        <p class="xs mute" style="margin-top:10px">Also required: 14 of 14 mandatory modules, and no more than 1 confident miss in the last 10 cases.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Rulebook</div>
+        <div id="rbInfo" class="sm" style="margin-top:6px"></div>
+        <button class="btn ghost" id="pubBtn" style="margin-top:12px">Publish: Lakeside filing limit 180 → 120 days</button>
+        <div id="pubOut"></div>
+      </div>
+    </div>
+    <div class="card"><div id="sList"></div></div>
+  </div>
 </section>
 
 <!-- BUSINESS CASE -->
@@ -302,114 +333,395 @@ footer{padding:10px 0 34px;text-align:center;font-size:12.5px;color:var(--mute)}
   </details>
   <details><summary>Pilot and when to stop</summary>
     <ul class="sm" style="padding-left:18px">
-      <li><b>Pilot:</b> one simple process, then one complex process from month 2, each against a matched control cohort.</li>
-      <li><b>First 4 weeks:</b> learner ID map, one approved rulebook, 150 approved cases.</li>
+      <li><b>Pilot:</b> one routine process, then the exceptions process from month 2, each against a matched control cohort.</li>
+      <li><b>First 4 weeks:</b> learner ID map, one approved rulebook, 150 SME-approved case templates.</li>
       <li><b>Stop if</b> the pilot cohort is less than 3 days faster, or its repeated-help rate rises.</li>
     </ul>
   </details>
 </section>
+
+<!-- WHY -->
+<section class="page sec" id="p-why">
+  <h2>Why Cleared</h2>
+  <ul class="lines">
+    <li><b>1</b><span>Training ends at day 20. People work on their own at about day 30. Nobody owns the gap.</span></li>
+    <li><b>2</b><span>12 of 50 cleared hires needed repeated help, some of them top scorers. The exam tests recall; the floor tests client rules and exceptions.</span></li>
+    <li><b>3</b><span>Mandatory content stays and trainers stay. The value has to come from releasing people sooner and more safely.</span></li>
+  </ul>
+  <div class="card">
+    <div class="lbl" style="margin-bottom:4px">Where the case data disagrees</div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Topic</th><th>Conflict</th><th>What Cleared does</th></tr></thead>
+      <tbody>
+      <tr><td><b>Pass rate</b></td><td>70% (350 of 500 enrolled) vs 88% (350 of 400 who sat it)</td><td>One definition, on enrolled</td></tr>
+      <tr><td><b>Trainer hours</b></td><td>60 charged vs 200 on the roster (5 × 40)</td><td>Logs real trainer time before any saving is quoted</td></tr>
+      <tr><td><b>Duration</b></td><td>20 days of training vs ~30 to independent work</td><td>Targets the 10 days after training</td></tr>
+      <tr><td><b>Completion</b></td><td>90% complete, yet videos play in the background</td><td>Tracks case performance, not completion</td></tr>
+      <tr><td><b>Trainers</b></td><td>“Fewer trainers” vs “don't remove trainers”</td><td>Fewer trainer hours per learner, bigger batches</td></tr>
+      <tr><td><b>Data</b></td><td>LMS IDs don't match operations; several document versions</td><td>ID map and one approved rulebook first</td></tr>
+      </tbody></table></div>
+  </div>
+  <h2 style="margin-top:30px">Three features, ranked</h2>
+  <div class="card fc"><div class="rk">1</div><div><h3>Practice cases</h3><dl>
+    <dt>User</dt><dd>Learners</dd><dt>How</dt><dd>Claims generated from the rulebook, with twins that change only the client; scored by rule logic; every miss labelled</dd>
+    <dt>Why first</dt><dd>Aims at the 12 of 50 who pass and still struggle; its data powers 2 and 3</dd><dt>Outcome</dt><dd>Repeated help 24% → 12%</dd></dl></div></div>
+  <div class="card fc"><div class="rk">2</div><div><h3>Release on evidence</h3><dl>
+    <dt>User</dt><dd>Supervisors, trainers</dd><dt>How</dt><dd>Each process sets its rule; routine work releases automatically, exceptions work is signed off from evidence; trainers see who is slipping and why</dd>
+    <dt>Why second</dt><dd>Cuts the 10 days after training without touching mandatory content; only as good as feature 1's data</dd><dt>Outcome</dt><dd>30 → 24 days to independent work</dd></dl></div></div>
+  <div class="card fc"><div class="rk">3</div><div><h3>Private tutor</h3><dl>
+    <dt>User</dt><dd>First-time and experienced hires</dd><dt>How</dt><dd>Searches the current rulebook, answers with the source, sends gaps to the trainer, and reuses the trainer's answer</dd>
+    <dt>Why third</dt><dd>Value is trainer time, not cash, and it works inside the 20 classroom days</dd><dt>Outcome</dt><dd>30% less trainer time on routine questions</dd></dl></div></div>
+  <details><summary>How this proof of concept works</summary>
+    <ul class="sm soft" style="padding-left:18px">
+      <li>A versioned rulebook for two sample clients drives everything: case generation, scoring, tutor answers and release checks.</li>
+      <li>Cases are generated with random dates, services, coverage and proof, aimed at each learner's weakest rule.</li>
+      <li>Scores, mastery, confident misses and questions are stored in this browser. Trainer flags and release verdicts are computed from them.</li>
+      <li>The tutor ranks rulebook entries with BM25 keyword search. It says so when nothing matches.</li>
+      <li>In production, cases would be SME-approved templates and data would sit in Sagility's systems, linked to the LMS by learner ID.</li>
+    </ul>
+  </details>
+  <details><summary>Research and sources</summary>
+    <ul class="sm soft" style="padding-left:18px">
+      <li>Sagility FY25: revenue Rs 55,699 Mn, up 17.2%; 39,409 employees; 80+ clients. Growth means released seat time can replace new hires. <a href="https://sagility.com/press-releases/sagility-reports-strong-fy25-results-with-17-2-revenue-growth/">Sagility</a></li>
+      <li>Practice testing beats re-watching for retention after a week, and re-watching inflates confidence. <a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">Roediger &amp; Karpicke, 2006</a></li>
+      <li>Simple-to-complex onboarding lifted a benefits client's quality above 90%. <a href="https://www.ttec.com/client-stories/phased-custom-training-helps-benefits-company-scale-performance-hit-quality-targets">TTEC</a></li>
+      <li>Pay ranges used in the business case. <a href="https://ambitionbox.com/salaries/sagility-salaries/process-associate">Process Associate</a>, <a href="https://ambitionbox.com/salaries/sagility-salaries/team-lead">Team Lead</a> (AmbitionBox)</li>
+      <li>All other figures come from the Sagility case documents 01 to 03.</li>
+    </ul>
+  </details>
+</section>
 </main>
-<footer>Cleared is a concept for Sagility's SAM programme · Clients, people and claims shown are sample data</footer>
+<footer><div class="foot"><span>Cleared · a proof of concept for Sagility's SAM programme · sample clients, people and claims</span><button class="linkbtn" id="resetBtn">Reset demo</button></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400);};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600);};
 const inr=x=>{const a=Math.abs(x),s=x<0?'−':'';if(a>=1e7)return s+'Rs '+(a/1e7).toFixed(2)+' Cr';if(a>=1e5)return s+'Rs '+(a/1e5).toFixed(1)+' L';return s+'Rs '+Math.round(a).toLocaleString('en-IN');};
 const pc=v=>Math.round(v*100)+'%';
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+let R=Math.random;
+const pick=(arr,r=R)=>arr[Math.floor(r()*arr.length)];
+const ri=(a,b,r=R)=>a+Math.floor(r()*(b-a+1));
 
-/* ---------- routing ---------- */
+/* =============== RULEBOOK =============== */
+const BASE_BOOK={
+  NW:{short:'Northwind',name:'Northwind Health Plan',plan:'Commercial PPO',ver:'3.1',tf:90,proof:['clearinghouse','payer_ack'],auth:['mri'],
+      note:'Changed last month: filing limit cut from 120 to 90 days (v3.1, effective 1 Nov 2026).'},
+  LK:{short:'Lakeside',name:'Lakeside Care Advantage',plan:'Medicare Advantage',ver:'2.4',tf:180,proof:['payer_ack'],auth:[],note:''}
+};
+const SERV={pt:['Physical therapy, 4 visits',480],office:['Specialist office visit',220],mri:['MRI, lumbar spine',1350]};
+const PROOF={clearinghouse:'Clearinghouse acceptance report',payer_ack:'Payer acknowledgment letter'};
+const ACT={PAY:'Pay the claim',DENY_TF:'Deny: past filing limit',DENY_PA:'Deny: no prior authorization',PEND_COB:'Pend: request primary plan EOB',SUPER:'Send to supervisor'};
+const RULES={'TF-NW':'Filing limit · Northwind','TF-LK':'Filing limit · Lakeside','EX-NW':'Late-claim proof · Northwind','EX-LK':'Late-claim proof · Lakeside','PA-NW':'Prior auth · Northwind','PA-LK':'Prior auth · Lakeside','COB':'Coordination of benefits'};
+const SKILL={limits:['Client filing limits',['TF-NW','TF-LK']],exc:['Exceptions and proof',['EX-NW','EX-LK']],auth:['Prior authorization',['PA-NW','PA-LK']],cob:['Coordination of benefits',['COB']]};
+const isExc=r=>r.startsWith('EX');
+
+function docs(B,faq){
+  const N=B.NW,L=B.LK,list=a=>a.map(x=>PROOF[x].toLowerCase()).join(' or ');
+  const d=[
+   {id:'TF-NW',t:'Northwind filing limit',src:`Rulebook › Northwind › TF-NW · v${N.ver}`,x:`Northwind claims must be received within ${N.tf} days of the date of service. Later than that, deny for timely filing unless accepted proof is attached. ${N.note}`,k:'timely filing limit deadline late days northwind deny'},
+   {id:'TF-LK',t:'Lakeside filing limit',src:`Rulebook › Lakeside › TF-LK · v${L.ver}`,x:`Lakeside claims must be received within ${L.tf} days of the date of service. Later than that, deny for timely filing unless accepted proof is attached. ${L.note}`,k:'timely filing limit deadline late days lakeside deny'},
+   {id:'EX-NW',t:'Northwind late-claim proof',src:`Rulebook › Northwind › EX-NW · v${N.ver}`,x:`Northwind pays a late claim if the provider attaches a ${list(N.proof)} dated within ${N.tf} days of the date of service. If the proof date can't be read, send the claim to a supervisor.`,k:'exception proof late claim clearinghouse acknowledgment report pay override northwind unreadable'},
+   {id:'EX-LK',t:'Lakeside late-claim proof',src:`Rulebook › Lakeside › EX-LK · v${L.ver}`,x:`Lakeside only accepts a ${list(L.proof)} as proof, dated within ${L.tf} days of the date of service. A clearinghouse report is not accepted. If the proof date can't be read, send the claim to a supervisor.`,k:'exception proof late claim clearinghouse acknowledgment report accept lakeside unreadable'},
+   {id:'PA-NW',t:'Northwind prior authorization',src:`Rulebook › Northwind › PA-NW · v${N.ver}`,x:'Northwind requires a prior authorization number on file for MRI scans. Without one, deny for no prior authorization.',k:'prior authorization auth mri scan imaging northwind deny'},
+   {id:'PA-LK',t:'Lakeside prior authorization',src:`Rulebook › Lakeside › PA-LK · v${L.ver}`,x:'Lakeside does not require prior authorization for MRI scans. Process them under the normal filing rules.',k:'prior authorization auth mri scan imaging lakeside'},
+   {id:'COB',t:'Coordination of benefits',src:'Rulebook › Both clients › COB · v1.2',x:'If the member has other coverage marked primary and no primary plan EOB is attached, pend the claim and request the EOB. If the primary EOB is attached, pay as the secondary plan.',k:'cob coordination benefits other coverage primary secondary eob explanation pend'},
+   {id:'GL-SUB',t:'COB vs subrogation',src:'Rulebook › Glossary › SUB-01 · v1.0',x:'Subrogation recovers costs from a third party responsible for an injury, such as another driver\u2019s insurer. COB decides which of the member\u2019s own plans pays first.',k:'subrogation cob difference third party injury liability'},
+   {id:'GL-DAYS',t:'Counting days',src:'Rulebook › Glossary › DAY-01 · v1.0',x:'Count calendar days from the date of service to the date the claim was received. The date of service is day 0.',k:'count days calendar date service received how'}
+  ];
+  return d.concat(faq.map((f,i)=>({id:'FAQ'+i,t:'Trainer answer',src:`Trainer answer · ${f.by} · ${f.when}`,x:f.a,k:f.q})));
+}
+/* BM25 */
+const STOP=new Set('a an the of to and or is are be do does can i if in on for with what when how which who it its this that my me we you from as at by not no yes should would will there their'.split(' '));
+const stem=w=>w.replace(/(ing|ed|es|s)$/,'');
+const tok=s=>s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)).map(stem);
+function search(q,D){
+  const qt=tok(q);if(!qt.length)return null;
+  const T=D.map(d=>tok(d.t+' '+d.x+' '+d.k)),N=T.length,avg=T.reduce((a,t)=>a+t.length,0)/N,k1=1.2,b=.75;
+  const df={};T.forEach(t=>new Set(t).forEach(w=>df[w]=(df[w]||0)+1));
+  const ql=q.toLowerCase(),wantNW=/northwind/.test(ql),wantLK=/lakeside/.test(ql);
+  const sc=T.map((t,i)=>{let s=0;qt.forEach(w=>{const f=t.filter(x=>x===w).length;if(!f)return;const idf=Math.log(1+(N-df[w]+.5)/(df[w]+.5));s+=idf*f*(k1+1)/(f+k1*(1-b+b*t.length/avg));});
+    const id=D[i].id;if(wantNW&&id.endsWith('LK'))s*=.4;if(wantLK&&id.endsWith('NW'))s*=.4;return {d:D[i],s};}).sort((a,c)=>c.s-a.s);
+  return sc[0].s>=2.2?sc[0]:null;
+}
+
+/* =============== CASES =============== */
+const DAY0=new Date(2026,0,1);
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const addD=(d,n)=>new Date(d.getTime()+n*864e5);
+let cseq=1000;
+function genCase(B,rule,r=R){
+  const fam=rule.split('-')[0],client=rule.includes('-')?rule.split('-')[1]:pick(['NW','LK'],r),C=B[client];
+  const c={id:client+'-26-'+(++cseq)+ri(10,99,r),client,service:pick(['pt','office'],r),dos:addD(DAY0,ri(150,250,r)),days:ri(15,Math.max(20,C.tf-10),r),proof:null,other:'none',eob:false,auth:null,rule};
+  if(fam==='TF'){c.days=r()<.6?C.tf+ri(3,45,r):ri(Math.max(10,C.tf-40),C.tf-1,r);}
+  if(fam==='EX'){c.days=C.tf+ri(5,60,r);c.proof={type:pick(['clearinghouse','payer_ack'],r),day:ri(5,C.tf+20,r),read:r()>.15};}
+  if(fam==='PA'){c.service='mri';c.auth=r()<.45;}
+  if(fam==='COB'){c.other='primary';c.eob=r()<.5;}
+  c.recv=addD(c.dos,c.days);return c;
+}
+function twinOf(c){const t=JSON.parse(JSON.stringify(c));t.dos=new Date(c.dos);t.recv=new Date(c.recv);t.client=c.client==='NW'?'LK':'NW';t.id=t.client+c.id.slice(2);t.rule=c.rule.includes('-')?c.rule.split('-')[0]+'-'+t.client:c.rule;t.twin=true;return t;}
+function decide(B,c){
+  const C=B[c.client],S=C.short;
+  if(c.other==='primary'&&!c.eob)return {a:'PEND_COB',rule:'COB',why:'The member has other coverage marked primary and no primary EOB is attached.'};
+  if(c.service==='mri'&&C.auth.includes('mri')&&!c.auth)return {a:'DENY_PA',rule:'PA-'+c.client,why:`${S} requires prior authorization for MRI, and none is on file.`};
+  if(c.days>C.tf){
+    if(c.proof){
+      if(!c.proof.read)return {a:'SUPER',rule:'EX-'+c.client,why:'Proof is attached but its date can\u2019t be read, so a supervisor decides.'};
+      if(!C.proof.includes(c.proof.type))return {a:'DENY_TF',rule:'EX-'+c.client,why:`Day ${c.days} is past ${S}\u2019s ${C.tf}-day limit, and ${S} doesn\u2019t accept a ${PROOF[c.proof.type].toLowerCase()} as proof.`};
+      if(c.proof.day<=C.tf)return {a:'PAY',rule:'EX-'+c.client,why:`Late (day ${c.days}), but the ${PROOF[c.proof.type].toLowerCase()} shows the first submission on day ${c.proof.day}, inside ${S}\u2019s ${C.tf} days.`};
+      return {a:'DENY_TF',rule:'EX-'+c.client,why:`The proof shows the first submission on day ${c.proof.day}, which is already past ${S}\u2019s ${C.tf}-day limit.`};
+    }
+    return {a:'DENY_TF',rule:'TF-'+c.client,why:`Received on day ${c.days}. ${S} allows ${C.tf} days.`};
+  }
+  if(c.other==='primary')return {a:'PAY',rule:'COB',why:'The primary plan\u2019s EOB is attached, so pay as the secondary plan.'};
+  if(c.service==='mri')return {a:'PAY',rule:'PA-'+c.client,why:C.auth.includes('mri')?`Prior authorization is on file and day ${c.days} is inside ${S}\u2019s ${C.tf} days.`:`${S} doesn\u2019t require prior authorization for MRI, and day ${c.days} is inside its ${C.tf}-day limit.`};
+  return {a:'PAY',rule:'TF-'+c.client,why:`Received on day ${c.days}, inside ${S}\u2019s ${C.tf}-day limit.`};
+}
+function diagnose(B,c,ans,k){
+  if(ans===k.a)return null;
+  if(c.client){const o=decide(B,Object.assign({},c,{client:c.client==='NW'?'LK':'NW'}));if(o.a===ans)return 'Client mix-up';}
+  if(isExc(k.rule)&&k.a==='PAY'&&ans==='DENY_TF')return 'Missed the exception';
+  if(isExc(k.rule)&&k.a==='DENY_TF'&&ans==='PAY')return 'Accepted invalid proof';
+  if(k.a==='SUPER')return 'Should have escalated';
+  if(ans==='SUPER')return 'Escalated a routine case';
+  if(ans==='PEND_COB'||k.a==='PEND_COB')return 'COB confusion';
+  if(ans==='DENY_PA'||k.a==='DENY_PA')return 'Prior auth rule';
+  return 'Rule application';
+}
+
+/* =============== STORE =============== */
+const KEY='cleared-poc-v1';
+let ST,mem=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){mem=JSON.stringify(ST);}};
+const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s);}catch(e){if(mem)return JSON.parse(mem);}return null;};
+function newMastery(){const m={};Object.keys(RULES).forEach(k=>m[k]=.5);return m;}
+function learn(L,rule,ok,conf){
+  const m=L.mastery[rule]??.5,target=ok?1:0,rate=ok?.25:(conf==='sure'?.4:.3);
+  L.mastery[rule]=Math.max(0,Math.min(1,m+rate*(target-m)));
+}
+function seed(){
+  const r=mulberry(20261220);cseq=1000;
+  const B=JSON.parse(JSON.stringify(BASE_BOOK));
+  const people=[
+   ['Kavya N.','rt',{COB:.35},2,0],['Arjun K.','cx',{'TF-LK':.3,'EX-LK':.5},3,0],['Fatima R.','cx',{'EX-NW':.35,'EX-LK':.3,'TF-LK':.6},0,9],
+   ['Rohan M.','cx',{'EX-NW':.55,'EX-LK':.5},4,1],['Tenzin D.','rt',{'TF-LK':.55},1,2],['Imran Q.','rt',{'PA-NW':.45},0,1],
+   ['Priya J.','cx',{'EX-LK':.6},1,2],['Lakshmi V.','rt',{},0,3],['Sneha P.','rt',{},0,1],['Ankit B.','cx',{},0,2],['Dev P.','cx',{},0,0]
+  ];
+  const rules=Object.keys(RULES),L={};
+  const mk=(id,name,proc,day)=>({id,name,proc,day,modules:14,mastery:newMastery(),att:[],tutor:0,trainer:0,assigned:null,status:'training',rel:null,notes:[]});
+  people.forEach(([name,proc,weak,cw,tutor],i)=>{
+    const x=mk('L'+i,name,proc,ri(14,18,r));x.tutor=tutor;
+    if(name==='Ankit B.')x.modules=12;
+    let cwLeft=cw;
+    for(let j=0;j<28;j++){
+      const rule=pick(proc==='cx'&&j%3===0?['EX-NW','EX-LK']:rules,r),p=weak[rule]??(name==='Dev P.'||name==='Lakshmi V.'||name==='Sneha P.'||name==='Ankit B.'?.95:.84),ok=r()<p;
+      const conf=ok?'sure':(cwLeft>0&&j>18?(cwLeft--,'sure'):'unsure');
+      x.att.push({rule,ok,conf,label:ok?null:(rule.startsWith('TF')?'Client mix-up':rule.startsWith('EX')?'Missed the exception':rule==='COB'?'COB confusion':'Prior auth rule'),ver:'old'});learn(x,rule,ok,conf);
+    }
+    L[x.id]=x;
+  });
+  // Meera: designed history (oldest first)
+  const M=mk('M','Meera S.','cx',17);M.tutor=3;
+  const H=[['TF-LK',0,'sure','Client mix-up'],['EX-LK',0,'unsure','Missed the exception'],['TF-LK',0,'sure','Client mix-up'],['EX-NW',0,'unsure','Missed the exception'],
+   ['TF-NW',1],['EX-LK',0,'unsure','Missed the exception'],['TF-LK',0,'unsure','Client mix-up'],['PA-NW',1],['TF-NW',1],['EX-NW',1],['COB',1],['PA-LK',1],['TF-NW',1],['TF-LK',1],['EX-LK',0,'unsure','Missed the exception'],
+   ['PA-NW',1],['TF-NW',1],['COB',1],['EX-NW',1],['TF-LK',1],['PA-LK',1],['TF-NW',1],['COB',1],['TF-LK',1],['PA-NW',1]];
+  H.forEach(h=>{const ok=!!h[1],conf=h[2]||'sure';M.att.push({rule:h[0],ok,conf,label:h[3]||null,ver:'old'});learn(M,h[0],ok,conf);});
+  L.M=M;
+  ST={book:B,learners:L,rules:{rt:{thr:85,exc:2,mode:'auto'},cx:{thr:85,exc:5,mode:'sign'}},faq:[],esc:[{q:'Can a corrected claim restart the filing clock?',who:'a learner',when:'yesterday'},{q:'Does Lakeside count weekends in the 180 days?',who:'a learner',when:'2 days ago'}],published:false,log:[]};
+  save();
+}
+
+/* =============== DERIVED =============== */
+const PROC={rt:'Routine claims',cx:'Claims with exceptions'};
+function stats(L){
+  const w=L.att.slice(-25),last10=L.att.slice(-10);
+  return {n:w.length,acc:w.length?w.filter(a=>a.ok).length/w.length:0,exc:w.filter(a=>a.ok&&isExc(a.rule)).length,cw:last10.filter(a=>!a.ok&&a.conf==='sure').length,
+    last:[...L.att].reverse().find(a=>!a.ok)};
+}
+function skillVal(L,k){const rs=SKILL[k][1];return Math.round(rs.reduce((a,r)=>a+L.mastery[r],0)/rs.length*100);}
+function weakestRule(L){const n=r=>L.att.filter(a=>a.rule===r).length;let c=Object.keys(RULES).filter(r=>n(r)>=2);if(!c.length)c=Object.keys(RULES);return c.sort((a,b)=>L.mastery[a]-L.mastery[b])[0];}
+function verdict(L){
+  const rule=ST.rules[L.proc],s=stats(L);
+  const checks=[['Accuracy, last 25 cases',Math.round(s.acc*100)+'%','≥ '+rule.thr+'%',s.n>=25&&s.acc*100>=rule.thr],['Exceptions correct',String(s.exc),'≥ '+rule.exc,s.exc>=rule.exc],['Mandatory modules',L.modules+'/14','14/14',L.modules>=14],['Confident misses, last 10',String(s.cw),'≤ 1',s.cw<=1]];
+  if(L.held&&L.assigned)checks.push(['Supervisor hold','drill open','finish drill',false]);
+  if(L.held&&!L.assigned)L.held=false;
+  const ready=checks.every(c=>c[3]);
+  let status=L.status==='released'?'released':ready?(rule.mode==='auto'?'auto':'awaiting'):'training';
+  return {checks,ready,status,s};
+}
+function syncAuto(){Object.values(ST.learners).forEach(L=>{const v=verdict(L);if(v.status==='auto'&&L.status!=='released'){L.status='released';L.rel={by:'Rule (automatic)',day:L.day};}});}
+function flags(L){
+  const s=stats(L),out=[];if(L.status==='released')return out;
+  const wk=weakestRule(L),wv=Math.round(L.mastery[wk]*100);
+  if(s.cw>=2)out.push({t:'Confident misses',d:`${s.cw} wrong answers marked \u201csure\u201d in the last 10 cases`,act:'drill',rule:wk});
+  if(L.tutor>=6&&L.trainer===0&&s.acc<.8)out.push({t:'Quiet struggle',d:`${L.tutor} questions to the tutor, none to you; accuracy ${pc(s.acc)}`,act:'meet'});
+  if(wv<60&&L.att.filter(a=>a.rule===wk).length>=3){const lbl=L.att.slice(-15).filter(a=>!a.ok).map(a=>a.label);const top=lbl.sort((a,b)=>lbl.filter(x=>x===b).length-lbl.filter(x=>x===a).length)[0];
+    out.push({t:RULES[wk],d:`Mastery ${wv}%${top?'; most recent misses: '+top.toLowerCase():''}`,act:'drill',rule:wk});}
+  return out;
+}
+
+/* =============== LEARNER UI =============== */
+let cur=null,ans=null,conf=null,answered=false;
+const ME=()=>ST.learners.M;
+function nextRule(L){
+  if(L.assigned&&L.assigned.left>0)return L.assigned.rule;
+  if(R()<.6)return weakestRule(L);
+  return pick(Object.keys(RULES));
+}
+function newCase(twin){cur=twin&&cur?twinOf(cur):genCase(ST.book,nextRule(ME()));ans=null;conf=null;answered=false;drawCase();}
+function drawLearner(){
+  const L=ME(),v=verdict(L);
+  $('#lMeta').textContent=`Day ${L.day} · ${PROC[L.proc]} · prior claims experience`;
+  $('#lChk').innerHTML=v.checks.map(c=>`<li><span>${c[0]}</span><span><b>${c[1]}</b> <span class="mini">${c[2]}</span> <span class="${c[3]?'ok':'no'}">${c[3]?'✓':'·'}</span></span></li>`).join('');
+  $('#lStatus').innerHTML=v.status==='released'?`<span class="pill go">Released on day ${L.rel.day} · ${esc(L.rel.by)}</span>`:v.status==='awaiting'?'<span class="pill go">Meets the rule · waiting for supervisor sign-off</span>':'<span class="pill">Not yet ready</span>';
+  $('#lSkills').innerHTML=Object.keys(SKILL).map(k=>{const v2=skillVal(L,k);return `<div class="sk"><div class="r"><span>${SKILL[k][0]}</span><span>${v2}%</span></div><div class="bar"><i class="${v2<50?'b':v2<75?'w':''}" style="width:${v2}%"></i></div></div>`;}).join('');
+}
+function fact(l,v,hl){return `<div class="${hl?'hl':''}"><span>${l}</span>${v}</div>`;}
+function drawCase(){
+  const c=cur,B=ST.book,C=B[c.client],L=ME();
+  const drill=L.assigned&&L.assigned.left>0?`<div class="banner">Drill from your trainer: <b>${RULES[L.assigned.rule]}</b> · ${L.assigned.left} case${L.assigned.left>1?'s':''} left</div>`:'';
+  const proof=c.proof?`${PROOF[c.proof.type]}, ${c.proof.read?'first submitted on day '+c.proof.day:'date unreadable'}`:'None';
+  let h=drill+`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div class="lbl">Case ${c.id}${c.twin?' · twin: same claim, other client':''}</div><span class="pill">${RULES[c.rule]}</span></div>
+   <h3 style="font-size:19px;margin-top:4px">${C.name} <span class="xs mute">${C.plan}</span></h3>
+   <div class="claim">${fact('Service',SERV[c.service][0])}${fact('Billed','$'+SERV[c.service][1].toFixed(2))}${fact('Date of service',fmt(c.dos))}${fact('Received',fmt(c.recv)+' · day '+c.days,1)}
+   ${fact('Other coverage',c.other==='primary'?'Spouse\u2019s employer plan, primary':'None on file',c.other==='primary')}${fact('Primary EOB',c.other==='primary'?(c.eob?'Attached':'Not attached'):'n/a')}
+   ${fact('Prior auth',c.service==='mri'?(c.auth?'On file':'Not on file'):'n/a',c.service==='mri')}${fact('Proof of timely filing',proof,!!c.proof)}</div>
+   <div class="lbl" style="margin-bottom:8px">Your decision</div>
+   <div class="acts">${Object.keys(ACT).map(a=>`<button class="opt" data-a="${a}" ${answered?'disabled':''}>${ACT[a]}</button>`).join('')}</div>
+   <div class="conf"><span class="sm">How sure are you?</span><div class="seg" id="confSeg"><button data-c="sure">Sure</button><button data-c="unsure">Not sure</button></div><button class="btn go" id="subBtn" disabled>Submit</button></div>
+   <div id="fbBox"></div>`;
+  $('#caseCard').innerHTML=h;
+  $$('#caseCard .opt').forEach(b=>b.onclick=()=>{if(answered)return;ans=b.dataset.a;$$('#caseCard .opt').forEach(x=>x.style.borderColor=x===b?'var(--ink)':'');ready();});
+  $$('#confSeg button').forEach(b=>b.onclick=()=>{if(answered)return;conf=b.dataset.c;$$('#confSeg button').forEach(x=>x.classList.toggle('on',x===b));ready();});
+  $('#subBtn').onclick=submit;
+}
+const ready=()=>{$('#subBtn').disabled=!(ans&&conf)||answered;};
+function submit(){
+  if(answered||!ans||!conf)return;answered=true;
+  const L=ME(),k=decide(ST.book,cur),ok=ans===k.a,lab=diagnose(ST.book,cur,ans,k),C=ST.book[cur.client];
+  L.att.push({rule:k.rule,ok,conf,label:lab,ver:C.ver,twin:!!cur.twin});learn(L,k.rule,ok,conf);
+  if(L.assigned&&L.assigned.left>0&&k.rule===L.assigned.rule){L.assigned.left--;if(!L.assigned.left)L.assigned=null;}
+  syncAuto();save();
+  $$('#caseCard .opt').forEach(b=>{b.disabled=true;b.style.borderColor='';if(b.dataset.a===k.a)b.classList.add('ok');else if(b.dataset.a===ans)b.classList.add('no');});
+  $$('#confSeg button').forEach(b=>b.disabled=true);$('#subBtn').disabled=true;
+  const doc=docs(ST.book,ST.faq).find(d=>d.id===k.rule);
+  $('#fbBox').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct.':'Not quite. The answer is: '+ACT[k.a]+'.'}</b> ${k.why}${!ok?`<div style="margin-top:8px"><span class="pill bad">Labelled: ${lab}</span>${conf==='sure'?' <span class="pill warn">Confident miss · your trainer sees this</span>':''}</div>`:''}<br><span class="src">${doc?doc.src:''}</span></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="nextC">Next case</button>${cur.client&&!cur.twin?'<button class="btn ghost" id="twinC">Try its twin</button>':''}</div>`;
+  $('#nextC').onclick=()=>newCase(false);const t=$('#twinC');if(t)t.onclick=()=>newCase(true);
+  drawLearner();tourCheck();
+}
+function ask(q){
+  q=q.trim();if(!q)return;const L=ME();L.tutor++;
+  const hit=search(q,docs(ST.book,ST.faq));
+  if(hit){$('#qOut').innerHTML=`<div class="bub me">${esc(q)}</div><div class="bub ai"><b>${esc(hit.d.t)}.</b> ${esc(hit.d.x)}<br><span class="src">${esc(hit.d.src)}</span></div>`;}
+  else{ST.esc.unshift({q,who:'a learner',when:'just now'});$('#qOut').innerHTML=`<div class="bub me">${esc(q)}</div><div class="bub ai">I couldn\u2019t find this in the current rulebook, so I won\u2019t guess. I\u2019ve sent it to your trainer; the batch won\u2019t see your name.</div>`;}
+  ST.asked=true;save();tourCheck();
+}
+$('#sugg').innerHTML=['What proof does Lakeside accept?','When can I pay a late Northwind claim?','COB vs subrogation?'].map(s=>`<button>${s}</button>`).join('');
+$$('#sugg button').forEach(b=>b.onclick=()=>ask(b.textContent));
+$('#qGo').onclick=()=>{ask($('#qIn').value);$('#qIn').value='';};
+$('#qIn').addEventListener('keydown',e=>{if(e.key==='Enter'){ask(e.target.value);e.target.value='';}});
+
+/* =============== TRAINER UI =============== */
+let selId='M';
+function drawTrainer(){
+  const Ls=Object.values(ST.learners).map(L=>({L,v:verdict(L),f:flags(L),s:stats(L)})).sort((a,b)=>(b.f.length-a.f.length)||(a.s.acc-b.s.acc));
+  const need=Ls.filter(x=>x.f.length).length;
+  $('#tSum').textContent=`${Ls.length} learners shown · ${need} need you`;
+  $('#tTable').innerHTML='<thead><tr><th>Learner</th><th class="num">Last 25</th><th>Flag</th><th>Status</th></tr></thead><tbody>'+Ls.map(({L,v,f,s})=>`<tr data-id="${L.id}" class="${L.id===selId?'sel':''}" tabindex="0"><td><b>${esc(L.name)}</b><div class="mini">${PROC[L.proc]} · day ${L.day}</div></td><td class="num">${pc(s.acc)}</td><td>${f.length?`<span class="pill warn">${esc(f[0].t)}</span>`:'<span class="mini">None</span>'}</td><td>${v.status==='released'?'<span class="pill go">Released</span>':v.status==='awaiting'?'<span class="pill go">Ready</span>':L.assigned?'<span class="pill">Drill set</span>':'<span class="mini">Training</span>'}</td></tr>`).join('')+'</tbody>';
+  $$('#tTable tbody tr').forEach(tr=>{const g=()=>{selId=tr.dataset.id;drawTrainer();};tr.onclick=g;tr.onkeydown=e=>{if(e.key==='Enter')g();};});
+  const L=ST.learners[selId],f=flags(L),s=stats(L);
+  const recent=L.att.slice(-15).filter(a=>!a.ok).slice(-4).reverse();
+  $('#tDetail').innerHTML=`<div class="who"><div class="av l">${esc(L.name.split(' ').map(x=>x[0]).join(''))}</div><div><b>${esc(L.name)}</b><div class="mini">${PROC[L.proc]} · day ${L.day} · ${L.att.length} cases · ${L.tutor} tutor questions</div></div></div>
+   ${f.length?f.map(x=>`<div class="banner" style="margin:12px 0 0"><b>${esc(x.t)}</b><br>${esc(x.d)}</div>`).join(''):'<p class="sm soft" style="margin-top:12px">No flags. Accuracy '+pc(s.acc)+' over the last 25 cases.</p>'}
+   ${Object.keys(SKILL).map(k=>{const v2=skillVal(L,k);return `<div class="sk"><div class="r"><span>${SKILL[k][0]}</span><span>${v2}%</span></div><div class="bar"><i class="${v2<50?'b':v2<75?'w':''}" style="width:${v2}%"></i></div></div>`;}).join('')}
+   ${recent.length?'<div class="lbl" style="margin-top:12px">Recent misses</div><ul class="sm" style="padding-left:18px;margin:4px 0">'+recent.map(a=>`<li>${RULES[a.rule]}: ${esc(a.label||'')}${a.conf==='sure'?' (marked sure)':''}</li>`).join('')+'</ul>':''}
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${L.status==='released'?'':L.assigned?`<span class="pill">Drill set: ${RULES[L.assigned.rule]}, ${L.assigned.left} left</span>`:`<button class="btn go" id="drillBtn">Assign 5 cases: ${RULES[weakestRule(L)]}</button>`}${f.some(x=>x.act==='meet')&&!L.trainer?'<button class="btn ghost" id="meetBtn">Book a 15-min 1:1</button>':''}</div>`;
+  const d=$('#drillBtn');if(d)d.onclick=()=>{L.assigned={rule:weakestRule(L),left:5};save();toast('Drill sent to '+L.name);drawTrainer();if(L.id==='M'&&cur&&!answered)newCase(false);tourCheck();};
+  const m=$('#meetBtn');if(m)m.onclick=()=>{L.trainer=1;save();toast('1:1 booked with '+L.name);drawTrainer();};
+  $('#tEsc').innerHTML=ST.esc.length?ST.esc.map((e,i)=>`<div style="padding:10px 0;border-bottom:1px solid var(--rule)"><div class="sm"><b>${esc(e.q)}</b></div><div class="mini">${esc(e.who)} · ${esc(e.when)}</div><textarea id="ea${i}" placeholder="Your answer becomes a tutor answer, credited to you" aria-label="Answer"></textarea><button class="btn ghost" data-e="${i}" style="margin-top:6px;min-height:38px">Save answer</button></div>`).join(''):'<p class="sm soft" style="margin-top:8px">Nothing waiting.</p>';
+  $$('#tEsc [data-e]').forEach(b=>b.onclick=()=>{const i=+b.dataset.e,a=$('#ea'+i).value.trim();if(!a){toast('Type an answer first');return;}ST.faq.push({q:ST.esc[i].q,a,by:'Ritu T.',when:'today'});ST.esc.splice(i,1);save();toast('Saved. The tutor will use it from now on.');drawTrainer();});
+}
+
+/* =============== SUPERVISOR UI =============== */
+let sp='cx';
+function drawSuper(){
+  syncAuto();
+  const rule=ST.rules[sp];
+  $('#procSeg').innerHTML=Object.keys(PROC).map(p=>`<button data-p="${p}" class="${p===sp?'on':''}">${PROC[p]}</button>`).join('');
+  $$('#procSeg button').forEach(b=>b.onclick=()=>{sp=b.dataset.p;drawSuper();});
+  $('#rThr').value=rule.thr;$('#rThrV').textContent=rule.thr+'%';$('#rExc').value=rule.exc;$('#rExcV').textContent=rule.exc;
+  $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===rule.mode));
+  const B=ST.book;
+  $('#rbInfo').innerHTML=`Northwind v${B.NW.ver}: filing limit ${B.NW.tf} days<br>Lakeside v${B.LK.ver}: filing limit ${B.LK.tf} days<div class="mini" style="margin-top:4px">${B.NW.note}</div>`;
+  const Ls=Object.values(ST.learners).filter(L=>L.proc===sp).map(L=>({L,v:verdict(L)}));
+  const wait=Ls.filter(x=>x.v.status==='awaiting'),rel=Ls.filter(x=>x.v.status==='released'),tr=Ls.filter(x=>x.v.status==='training').sort((a,b)=>b.v.s.acc-a.v.s.acc);
+  const ev=({L,v})=>`<div class="card" style="margin-top:12px;padding:16px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(L.name)}</b><span class="mini">day ${L.day}</span></div>
+     <div class="ev">${v.checks.map(c=>`<div><b>${c[1]}</b><span>${c[0]}</span></div>`).join('')}</div>
+     <div class="mini">Last miss: ${v.s.last?RULES[v.s.last.rule]+' · '+esc(v.s.last.label||''):'none'}</div>
+     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn go" data-ap="${L.id}">Approve release</button><button class="btn ghost" data-ho="${L.id}">Hold: assign 5 exception cases</button></div></div>`;
+  $('#sList').innerHTML=`<div class="lbl">${PROC[sp]} · ${rule.mode==='auto'?'releases automatically':'needs your sign-off'}</div>
+    <h3 style="font-size:18px;margin:12px 0 0">Waiting for sign-off <span class="mini">${wait.length}</span></h3>${wait.length?wait.map(ev).join(''):'<p class="sm soft" style="margin-top:6px">No one is waiting.</p>'}
+    <h3 style="font-size:18px;margin:22px 0 6px">Released <span class="mini">${rel.length}</span></h3>${rel.length?rel.map(({L})=>`<div class="row"><div class="g"><b>${esc(L.name)}</b><div class="mini">Day ${L.rel.day} · ${esc(L.rel.by)}</div></div><span class="pill go">Released</span></div>`).join(''):'<p class="sm soft">None yet.</p>'}
+    <h3 style="font-size:18px;margin:22px 0 6px">Still training <span class="mini">${tr.length}</span></h3>${tr.map(({L,v})=>`<div class="row"><div class="g"><b>${esc(L.name)}</b><div class="mini">Missing: ${v.checks.filter(c=>!c[3]).map(c=>c[0].toLowerCase()).join(', ')}</div></div><span class="mini">${pc(v.s.acc)}</span></div>`).join('')}`;
+  $$('[data-ap]').forEach(b=>b.onclick=()=>{const L=ST.learners[b.dataset.ap];L.status='released';L.rel={by:'Signed off by Anand K.',day:L.day};save();toast(L.name+' released. Logged with the evidence.');drawSuper();tourCheck();});
+  $$('[data-ho]').forEach(b=>b.onclick=()=>{const L=ST.learners[b.dataset.ho];L.assigned={rule:L.mastery['EX-NW']<L.mastery['EX-LK']?'EX-NW':'EX-LK',left:5};L.held=true;save();toast('Held. 5 exception cases assigned.');drawSuper();});
+}
+$('#rThr').oninput=e=>{ST.rules[sp].thr=+e.target.value;save();drawSuper();};
+$('#rExc').oninput=e=>{ST.rules[sp].exc=+e.target.value;save();drawSuper();};
+$$('#modeSeg button').forEach(b=>b.onclick=()=>{ST.rules[sp].mode=b.dataset.m;save();drawSuper();});
+$('#pubBtn').onclick=()=>{
+  if(ST.published){toast('Already published as v2.5');return;}
+  const B=ST.book;B.LK.tf=120;B.LK.ver='2.5';B.LK.note='Changed today: filing limit cut from 180 to 120 days (v2.5).';ST.published=true;
+  let n=0;Object.values(ST.learners).forEach(L=>{if(L.status!=='released'&&L.att.some(a=>a.rule==='TF-LK')){n++;L.mastery['TF-LK']=Math.min(L.mastery['TF-LK'],.45);if(!L.assigned)L.assigned={rule:'TF-LK',left:3};}});
+  save();
+  $('#pubOut').innerHTML=`<div class="fb ok" style="margin-top:12px"><b>Lakeside v2.5 is live.</b> ${n} learners who practised the old 180-day rule got a 3-case refresher. New cases, scoring and tutor answers use 120 days from now on.</div>`;
+  drawSuper();if(cur&&!answered)newCase(false);
+};
+
+/* =============== ROUTING & TOUR =============== */
 function go(p){
   $$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
   $$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.go===p)));
-  if(p==='case'&&last)chart(last);
+  if(p==='learner'){drawLearner();if(!cur)newCase(false);}
+  if(p==='trainer')drawTrainer();
+  if(p==='super')drawSuper();
+  if(p==='case'){update();}
   window.scrollTo(0,0);
 }
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-
-/* ---------- demo ---------- */
-const ROLE={l:['MS','Meera S. · Learner','l'],t:['RT','Ritu T. · Trainer','t'],s:['AK','Anand K. · Supervisor','s']};
-const st={placed:false,a1:null,a2:null,asked:false,assigned:false,drilled:false,approved:false};
-let k=0;
-const ACTS=['Pay per contract','Deny: past filing limit','Ask for other-coverage details','Send to supervisor'];
-const claim=(id,client,cells)=>`<div class="lbl">${id} · sample claim</div><h3 style="font-size:19px;margin-top:4px">${client}</h3><div class="claim">${cells.map(c=>`<div class="${c[2]?'hl':''}"><span>${c[0]}</span>${c[1]}</div>`).join('')}</div>`;
-const CELLS=[['Service','Physical therapy ×4'],['Billed','$480.00'],['Date of service','12 Jun 2026'],['Received','25 Sep · day 105',1],['Provider','In network'],['Other coverage','None on file'],['Prior claims','None'],['Filing limit','Check the client rule']];
-function q(key,ans,okTxt,bad,src){
-  const a=st[key];
-  return `<div class="lbl" style="margin-bottom:8px">What do you do?</div><div class="opts">${ACTS.map((t,i)=>`<button class="opt ${a===null?'':i===ans?'ok':i===a?'no':''}" data-a="${i}" ${a===null?'':'disabled'}>${t}</button>`).join('')}</div>`+
-   (a===null?'':a===ans?`<div class="fb ok"><b>Correct.</b> ${okTxt}<br><span class="src">${src}</span></div>`:`<div class="fb no"><b>Not quite.</b> ${bad[a]}<br><span class="pill bad" style="margin-top:8px">Labelled: ${bad.lab[a]}</span> <span class="src">${src}</span></div>`);
-}
-const steps=[
- {r:'l',day:'Day 1',t:'Placement check',h:'Meera has done claims work before. 12 cases set her pace. Mandatory modules are never skipped.',
-  ready:()=>st.placed,
-  view:()=>st.placed?`<div class="pill go">Placement done</div><div class="ev" style="margin-top:16px"><div><b>11/12</b><span>routine claims</span></div><div><b>2/6</b><span>client rules and exceptions</span></div><div><b>11 h</b><span>optional practice skipped</span></div><div><b>14/14</b><span>mandatory modules still required</span></div></div><p class="sm soft">Her practice now starts where she's weak: client differences and exceptions.</p>`
-   :`<div class="who" style="margin-bottom:16px"><div class="av l">MS</div><div><b>Meera S.</b><div class="xs mute">Joined today · Claims adjudication · 2 years of prior claims work</div></div></div><p class="sm soft" style="margin-bottom:18px">12 quick sample claims. No score shown to anyone but her trainer.</p><button class="btn go" id="act">Run the placement check</button>`,
-  bind:()=>{const b=$('#act');if(b)b.onclick=()=>{st.placed=true;render();};}},
- {r:'l',day:'Day 9',t:'A case that looks like the floor',h:'Practice uses real-looking claims, not quiz questions. Every miss gets a label, so the trainer knows why.',
-  ready:()=>st.a1!==null,
-  view:()=>claim('NW-26-04417','Northwind Health Plan',CELLS)+q('a1',1,'Northwind allows 90 days. Day 105 is past it.',{0:'Northwind allows 90 days, not 180. That\u2019s Lakeside\u2019s rule.',2:'Other coverage only matters when some is on file.',3:'A routine denial doesn\u2019t need a supervisor.',lab:{0:'client difference',2:'terminology',3:'procedure'}},'Rulebook › Northwind › TF-02 · v3.1'),
-  bind:()=>$$('.opt').forEach(b=>b.onclick=()=>{st.a1=+b.dataset.a;render();})},
- {r:'l',day:'Day 9',t:'The twin case',h:'Same claim, different client. This mix-up is why cleared hires end up needing help on the floor.',
-  ready:()=>st.a2!==null,
-  view:()=>claim('LK-26-11802','Lakeside Care Advantage',CELLS)+q('a2',0,'Lakeside allows 180 days, so day 105 is fine. Same facts, different answer.',{1:'This is Lakeside, which allows 180 days. Day 105 is inside it.',2:'No other coverage is on file.',3:'Nothing here needs a supervisor.',lab:{1:'client difference',2:'terminology',3:'procedure'}},'Rulebook › Lakeside › TF-01 · v2.4'),
-  bind:()=>$$('.opt').forEach(b=>b.onclick=()=>{st.a2=+b.dataset.a;render();})},
- {r:'l',day:'Day 10',t:'Ask without asking in class',h:'First-time hires often don\u2019t raise a hand. The tutor answers privately, only from the approved rulebook.',
-  ready:()=>st.asked,
-  view:()=>`<div class="lbl">Ask Cleared · only you see this</div>`+(st.asked?`<div class="bub me">When can I still pay a Northwind claim after 90 days?</div><div class="bub ai">If the provider attaches proof the first claim went in on time, such as a clearinghouse acceptance report, pay it with code TF-EX1. If the proof is missing or unreadable, deny under TF-02.<br><span class="src">Rulebook › Northwind › TF-EX1 · v3.1</span></div><p class="xs mute" style="margin-top:12px">Questions the rulebook can't answer go to the trainer, without her name shown to the batch.</p>`
-   :`<div class="chips"><button class="chip" id="act">When can I still pay a Northwind claim after 90 days?</button></div>`),
-  bind:()=>{const b=$('#act');if(b)b.onclick=()=>{st.asked=true;render();};}},
- {r:'t',day:'Day 10',t:'A flag with a reason',h:'No side spreadsheet. The trainer sees who is slipping and why, and acts in one click.',
-  ready:()=>st.assigned,
-  view:()=>`<div class="lbl">Batch B-12 · needs attention</div>
-   <div class="row flag"><div class="av l">MS</div><div class="g"><b>Meera S.</b> <span class="pill warn">Client differences</span><div class="xs soft">5 of her last 6 misses apply one client's filing limit to another. 2 marked "sure".</div></div><b>62%</b></div>
-   <div class="row"><div class="av">KN</div><div class="g"><b>Kavya N.</b> <span class="pill">Terminology</span><div class="xs mute">Mixes up COB and subrogation</div></div><b>55%</b></div>
-   <div class="row"><div class="av">FR</div><div class="g"><b>Fatima R.</b> <span class="pill">Going quiet</span><div class="xs mute">9 questions to the tutor, none to you</div></div><b>49%</b></div>
-   <div style="margin-top:16px">${st.assigned?'<span class="pill go">8 twin cases assigned to Meera</span>':'<button class="btn go" id="act">Assign Meera 8 twin cases</button>'}</div>`,
-  bind:()=>{const b=$('#act');if(b)b.onclick=()=>{st.assigned=true;toast('Drill sent to Meera');render();};}},
- {r:'l',day:'Day 15',t:'Readiness, skill by skill',h:'Readiness is measured against the release rule her process owner set: 85%, with exceptions handled.',
-  ready:()=>st.drilled,
-  view:()=>{const v=st.drilled?[92,88,86,84]:[84,71,46,38];const o=st.drilled?87:62;const n=['Terminology','Rule application','Client differences','Exceptions'];
-   return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div class="lbl">Meera's readiness</div>${st.drilled?'<span class="pill go">Meets release rule</span>':'<span class="pill">Release rule 85%</span>'}</div><div class="big" style="margin:10px 0 4px">${o}%</div>`+
-   n.map((x,i)=>`<div class="sk"><div class="r"><span>${x}</span><span>${v[i]}%</span></div><div class="bar"><i class="${v[i]<50?'b':v[i]<75?'w':''}" style="width:${v[i]}%"></i><span class="rule"></span></div></div>`).join('')+
-   (st.drilled?'':'<button class="btn go" id="act" style="margin-top:8px">Finish the twin-case drill</button>');},
-  bind:()=>{const b=$('#act');if(b)b.onclick=()=>{st.drilled=true;render();};}},
- {r:'s',day:'Day 16',t:'Release on evidence',h:'Claims exceptions is a complex process, so a supervisor signs off from evidence instead of shadowing her.',
-  ready:()=>st.approved,
-  view:()=>`<div class="who" style="margin-bottom:4px"><div class="av l">MS</div><div><b>Meera S.</b><div class="xs mute">Claims adjudication, exceptions · rule: supervisor sign-off</div></div></div>
-   <div class="ev"><div><b>88%</b><span>last 25 cases</span></div><div><b>6</b><span>exceptions correct</span></div><div><b>14/14</b><span>mandatory modules</span></div><div><b>0</b><span>confident misses this week</span></div></div>
-   <p class="sm soft">Last miss: Lakeside filing limit on day 12, correct 9 times since.</p>
-   <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">${st.approved?'<span class="pill go">Approved · logged with evidence</span>':'<button class="btn go" id="act">Approve release</button><button class="btn ghost" id="hold">Hold for more practice</button>'}</div>`,
-  bind:()=>{const b=$('#act');if(b)b.onclick=()=>{st.approved=true;toast('Release approved and logged');render();};const h=$('#hold');if(h)h.onclick=()=>toast('In the pilot, hold assigns 5 exception cases. Approve to continue.');}},
- {r:'l',day:'Day 24',t:'Independent, and it holds',h:'Three days of light nesting, then her own queue. The floor check feeds new cases back into practice.',
-  ready:()=>true,
-  view:()=>`<div class="cmp"><div><span class="lbl">Today's norm</span><b>~30 days</b><span class="xs soft">to independent work</span></div><div class="go"><span class="lbl">Meera with Cleared</span><b>24 days</b><span class="xs soft">to independent work</span></div></div>
-   <div class="lbl">First 10 days on her own queue</div><p style="margin-top:4px"><span class="pill go">No repeated help needed</span></p>
-   <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-go2="case">See the business case</button><button class="btn ghost" id="replay">Replay the demo</button></div>`,
-  bind:()=>{$$('[data-go2]').forEach(b=>b.onclick=()=>go(b.dataset.go2));$('#replay').onclick=()=>{Object.assign(st,{placed:false,a1:null,a2:null,asked:false,assigned:false,drilled:false,approved:false});k=0;render();};}}
+const TOUR=[
+ {p:'learner',t:'Answer a claim as Meera',h:'Cases are generated from the rulebook, so each one is new. Pick an action, say how sure you are, submit.',done:()=>ME().att.length>ST.tour.base},
+ {p:'learner',t:'Try its twin',h:'Same claim, other client. Client mix-ups are why cleared hires end up needing help.',done:()=>ME().att.some(a=>a.twin)},
+ {p:'learner',t:'Ask the tutor a rules question',h:'It searches the current rulebook and shows the source, or passes the question to the trainer.',done:()=>!!ST.asked},
+ {p:'trainer',t:'Assign Meera the drill Cleared suggests',h:'Flags come from her answers: which rule she misses and whether she was sure.',done:()=>!!ME().assigned||verdict(ME()).ready},
+ {p:'learner',t:'Work the drill until Meera meets the release rule',h:'Watch the checklist on the left. The rule is set by her process owner.',done:()=>verdict(ME()).ready},
+ {p:'super',t:'Review Meera\u2019s evidence and approve her release',h:'Claims with exceptions need a supervisor; routine claims release automatically.',done:()=>ME().status==='released'},
+ {p:'case',t:'Meera is cleared on day 17, against about 30 today',h:'Here is what that is worth across 500 hires a month.',done:()=>true}
 ];
-function render(){
-  const s=steps[k],r=ROLE[s.r];
-  $('#who').innerHTML=`<div class="av ${r[2]}">${r[0]}</div><div><b>${r[1]}</b><div class="xs mute">${s.day}</div></div>`;
-  $('#prog').innerHTML=steps.map((_,i)=>`<i class="${i<k?'done':i===k?'cur':''}"></i>`).join('');
-  $('#hint').innerHTML=`<div><b>${s.t}</b><p>${s.h}</p></div>`;
-  $('#screen').innerHTML=s.view();s.bind();
-  $('#stepN').textContent=`Step ${k+1} of ${steps.length}`;
-  $('#back').disabled=k===0;
-  const n=$('#next');n.style.visibility=k===steps.length-1?'hidden':'visible';n.disabled=!s.ready();n.textContent=s.ready()?'Next':'Do the step above';
+let ti=-1;
+function tourShow(){
+  const t=TOUR[ti];$('#tour').hidden=false;$('#tourN').textContent=`Step ${ti+1} of ${TOUR.length}`;
+  $('#tourT').innerHTML=`${t.t}<span>${t.h}</span>`;
+  $('#tourNext').textContent=ti===TOUR.length-1?'Finish':'Next';tourCheck();
 }
-$('#back').onclick=()=>{if(k>0){k--;render();}};
-$('#next').onclick=()=>{if(k<steps.length-1&&steps[k].ready()){k++;render();window.scrollTo(0,0);}};
-render();
+function tourCheck(){if(ti<0)return;$('#tourNext').disabled=!TOUR[ti].done();}
+$('#startTour').onclick=()=>{ST.tour={base:ME().att.length};ST.asked=false;save();ti=0;go(TOUR[0].p);tourShow();};
+$('#tourNext').onclick=()=>{if(!TOUR[ti].done())return;if(ti===TOUR.length-1){ti=-1;$('#tour').hidden=true;return;}ti++;go(TOUR[ti].p);tourShow();};
+$('#tourSkip').onclick=()=>{ti=-1;$('#tour').hidden=true;};
+$('#resetBtn').onclick=()=>{seed();cur=null;ti=-1;$('#tour').hidden=true;toast('Demo reset');go('home');};
 
-/* ---------- business case ---------- */
+/* =============== BUSINESS CASE =============== */
 const S={cert:390,notCert:110,hires:500,trainerCost:80000};
 const REV_DAY=55699e6/39409/264,EBITDA=0.264,THR=S.trainerCost/(40*52/12);
 const DEF=[
- {k:'dSimple',key:1,l:'Days saved, simple processes',min:0,max:10,step:.5,v:7,f:v=>v+' days',why:'Of the ~10 days after training; release on evidence removes most of the approval wait.'},
- {k:'dComplex',key:1,l:'Days saved, complex processes',min:0,max:6,step:.5,v:2,f:v=>v+' days',why:'Supervisor sign-off stays; the queue gets shorter.'},
- {k:'share',key:1,l:'Hires in simple processes',min:0,max:1,step:.05,v:.5,f:pc,why:'Not in the case; a placeholder.'},
+ {k:'dSimple',key:1,l:'Days saved, routine processes',min:0,max:10,step:.5,v:7,f:v=>v+' days',why:'Of the ~10 days after training; automatic release removes most of the approval wait.'},
+ {k:'dComplex',key:1,l:'Days saved, exception processes',min:0,max:6,step:.5,v:2,f:v=>v+' days',why:'Supervisor sign-off stays; the queue gets shorter.'},
+ {k:'share',key:1,l:'Hires in routine processes',min:0,max:1,step:.05,v:.5,f:pc,why:'Not in the case; a placeholder until the process mix is known.'},
  {k:'pay',key:1,l:'New hire cost per month',min:18000,max:45000,step:1000,v:28000,f:v=>inr(v),why:'AmbitionBox midpoint for Sagility Process Associates (Rs 2.65 L a year) plus ~25% employer costs.'},
  {k:'buildCost',key:1,l:'Build and integration',min:2e6,max:9e6,step:5e5,v:4.5e6,f:v=>inr(v),why:'~3.5 people for 4 months (Rs 35 L) plus LMS and ID integration (Rs 10 L).'},
  {k:'assistCut',l:'Drop in repeated-help rate',min:0,max:.2,step:.01,v:.1,f:v=>Math.round(v*100)+' pts',why:'From 24% (12 of 50, case). Target is 12 points; I assume 10.'},
@@ -419,7 +731,7 @@ const DEF=[
  {k:'certDelay',l:'Extra days per late certification',min:0,max:15,step:1,v:5,f:v=>v+' days',why:'Retake and re-queue.'},
  {k:'trainerFree',l:'Trainer time returned',min:0,max:.6,step:.05,v:.3,f:pc,why:'Routine questions and tracking; checked with two weeks of logs.'},
  {k:'build',l:'Build months, no benefit',min:1,max:4,step:1,v:2,f:v=>v+' mo',why:'Groundwork and first release.'},
- {k:'pilot',l:'Pilot months',min:1,max:6,step:1,v:3,f:v=>v+' mo',why:'Simple process, then complex.'},
+ {k:'pilot',l:'Pilot months',min:1,max:6,step:1,v:3,f:v=>v+' mo',why:'Routine process, then exceptions.'},
  {k:'pilotCov',l:'Hires covered in pilot',min:.1,max:.5,step:.05,v:.2,f:pc,why:'About one cohort in five.'},
  {k:'fullCov',l:'Hires covered after scale-up',min:.5,max:1,step:.05,v:1,f:pc,why:'All processes in this program.'},
  {k:'lag',l:'Benefit delay per cohort',min:0,max:2,step:1,v:1,f:v=>v+' mo',why:'Days saved show when the cohort reaches the floor.'},
@@ -471,18 +783,21 @@ function update(){
   const v=vpd(A),d=days(A);
   $('#calc').innerHTML='<tr><th>Line</th><th class="num">Value</th></tr>'+[
    ['Value of a productive day',inr(v)],['Blended days saved',d.toFixed(1)+' days'],['Seat time released',(T.seat/264).toFixed(0)+' FTE-years'],
-   ['Benefit at full scale, per month',inr(S.cert*A.fullCov*d*v+S.notCert*A.fullCov*A.certCut*A.certDelay*v+S.cert*A.fullCov*A.assistCut*A.assistHrs*A.sup/173.33+thb*A.trainerFree*4.333*THR*A.fullCov)],
    ['One-time costs',inr(A.buildCost+A.sme+A.change)],['12-month cost',inr(T.cost)],['12-month benefit',inr(T.ben)]
   ].map(r=>`<tr><td>${r[0]}</td><td class="num"><b>${r[1]}</b></td></tr>`).join('');
-  // home stat always base
-  const sa=A,sb=basis,st2=thb;reset('base');basis='cost';thb=60;const B=model(A);A=sa;basis=sb;thb=st2;
-  $('#hRoi').textContent=pc(B.roi)+' ROI';$('#hRoiL').textContent='12-month base case, payback in month '+(B.pay||'12+');
+  const sa=A,sb=basis,st2=thb;reset('base');basis='cost';thb=60;const Bc=model(A);A=sa;basis=sb;thb=st2;
+  $('#hRoi').textContent=pc(Bc.roi)+' ROI';$('#hRoiL').textContent='12-month base case, payback in month '+(Bc.pay||'12+');
 }
 $$('#scen button').forEach(b=>b.addEventListener('click',()=>{$$('#scen button').forEach(x=>x.classList.toggle('on',x===b));reset(b.dataset.s);update();}));
 $$('#basis button').forEach(b=>b.addEventListener('click',()=>{$$('#basis button').forEach(x=>x.classList.toggle('on',x===b));basis=b.dataset.b;update();}));
 $$('#thb button').forEach(b=>b.addEventListener('click',()=>{$$('#thb button').forEach(x=>x.classList.toggle('on',x===b));thb=+b.dataset.t;update();}));
-reset('base');update();
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(last&&$('#p-case').classList.contains('on'))chart(last);});ro.observe($('#chart'));}
+
+/* =============== BOOT =============== */
+ST=load();if(!ST||!ST.learners||!ST.learners.M)seed();
+if(!ST.tour)ST.tour={base:ME().att.length};
+reset('base');update();
+window.__cleared={get ST(){return ST;},get cur(){return cur;},decide,genCase,search,docs,verdict,flags,twinOf};
 }
 </script>
 </body>
