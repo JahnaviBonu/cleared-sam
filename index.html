@@ -175,6 +175,13 @@ ol.plain li,ul.plain li{margin:6px 0}
 .rng label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
 input[type=range]{width:100%;height:36px;accent-color:var(--go)}
 .rng .why{font-size:13.5px;color:var(--mute);line-height:1.4}
+.ai{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;padding:1px 6px;border-radius:5px;background:var(--bluebg);color:var(--blue);vertical-align:2px;margin-left:4px}
+.who3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.who3>div{border-radius:12px;padding:14px;background:var(--fill)}
+.who3 h4{font-size:15px;margin-bottom:6px}
+.who3 ul{margin:0;padding-left:18px;font-size:15px}.who3 li{margin:4px 0}
+.who3 .a1{background:var(--bluebg)}.who3 .a2{background:var(--fill)}.who3 .a3{background:var(--gobg)}
+@media (max-width:720px){.who3{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60;max-width:92vw;text-align:center}
 @media (max-width:720px){.toast{bottom:88px}}
 .toast.on{opacity:1}
@@ -287,6 +294,22 @@ footer{padding:8px 0 28px;text-align:center;font-size:13.5px;color:var(--mute)}
     <p class="xs mute" style="margin-top:10px">The learning system (LMS) stays. Cleared reads completion from it and adds practice and readiness on top.</p>
   </div>
 
+  <div class="sec card">
+    <h3>Where AI sits, and where it doesn't</h3>
+    <div class="who3">
+      <div class="a1"><h4>AI does</h4><ul><li>Drafts practice claims from the approved rulebook</li><li>Answers questions only from the rulebook, with the source; passes unknowns to the trainer</li><li>Labels why a mistake happened</li><li>Writes the readiness summary for the supervisor</li></ul></div>
+      <div class="a2"><h4>Rules decide</h4><ul><li>The right answer to every claim</li><li>The release threshold for each process</li></ul></div>
+      <div class="a3"><h4>People approve</h4><ul><li>Release for complex work</li><li>New claim templates, before use</li><li>Every rulebook change</li></ul></div>
+    </div>
+    <div class="lbl" style="margin-top:14px">Quality guardrails</div>
+    <ul class="plain sm">
+      <li>Right answers come from rule logic, never from the model.</li>
+      <li>Being wrong but sure blocks release.</li>
+      <li>A 2-week check after release feeds mistakes back into practice.</li>
+      <li>The pilot stops if released hires need more help than today.</li>
+    </ul>
+  </div>
+
   <div class="sec">
     <h3>Three features, ranked</h3>
     <div class="stack">
@@ -348,7 +371,7 @@ footer{padding:8px 0 28px;text-align:center;font-size:13.5px;color:var(--mute)}
       <div class="stack">
         <div class="card" id="caseCard"></div>
         <div class="card">
-          <div class="lbl">Ask a question · only Meera sees this</div>
+          <div class="lbl">Ask a question<span class="ai">AI</span> · only Meera sees this</div>
           <div class="chips" id="chips"></div>
           <div class="qin"><input type="text" id="qIn" placeholder="Type a question" aria-label="Question"><button class="btn" id="qGo" style="min-height:48px">Ask</button></div>
           <div id="qOut" aria-live="polite"></div>
@@ -391,7 +414,7 @@ footer{padding:8px 0 28px;text-align:center;font-size:13.5px;color:var(--mute)}
       </div>
     </div>
   </div>
-  <p class="xs mute" style="margin-top:16px;text-align:center">Clients, people and claims are made up. Progress is saved in this browser. <button class="link" id="resetBtn">Start over</button></p>
+  <p class="xs mute" style="margin-top:16px;text-align:center"><span class="ai" style="margin:0 4px 0 0">AI</span>marks AI steps. In this demo file they run on rule logic and keyword search so it works offline; in production a model grounded in the same rulebook would do them. Clients, people and claims are made up. Progress is saved in this browser. <button class="link" id="resetBtn">Start over</button></p>
 </section>
 
 <!-- ============ ROI ============ -->
@@ -622,7 +645,7 @@ function drawCase(){
   var c=cur,L=ME(),acts=['PAY','DENY_TF','PEND','SUPER'];if(c.service==='mri')acts.splice(2,0,'DENY_PA');
   var drill=L.assigned&&L.assigned.left>0?'<div class="pill warn" style="margin-bottom:10px">Practice from trainer: '+RULES[L.assigned.rule]+' · '+L.assigned.left+' left</div>':'';
   $('#caseCard').innerHTML=drill+
-   '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="lbl">Practice claim '+esc(c.id)+(c.twin?' · same claim, other client':'')+'</span><span class="xs mute">Made up for practice</span></div>'+
+   '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="lbl">Practice claim '+esc(c.id)+(c.twin?' · same claim, other client':'')+'<span class="ai">AI</span></span><span class="xs mute">Drafted for practice, answer set by rules</span></div>'+
    '<div class="situ" style="margin-top:8px">'+situation(c)+'</div>'+
    '<details class="more" open><summary>Client rules (rulebook v'+ST.book.NW.ver+' / v'+ST.book.LK.ver+')</summary>'+rulesTable(c)+'</details>'+
    '<div class="lbl" style="margin-top:14px">1. What should happen to this claim?</div>'+
@@ -648,7 +671,7 @@ function submit(){
   var after=verdict(L),si=0;SKILL.forEach(function(s,i){if(s[1].indexOf(k.rule)>=0)si=i;});
   var change='<div style="margin-top:8px"><b>Readiness: '+after.met+' of '+after.checks.length+' checks met</b>'+(after.met>before?' (up from '+before+')':'')+(after.ready?' · ready for the supervisor':'')+'</div>';
   $('#fbBox').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Right.':'Not quite. The answer is \u201c'+ACT[k.a]+'\u201d.')+'</b> '+k.why+
-   (ok?'':'<div style="margin-top:8px"><span class="pill bad">Mistake type: '+lab+'</span>'+(conf==='sure'?' <span class="pill warn">Wrong but sure · trainer is told</span>':'')+'</div>')+change+
+   (ok?'':'<div style="margin-top:8px"><span class="pill bad">Mistake type: '+lab+'</span><span class="ai">AI</span>'+(conf==='sure'?' <span class="pill warn">Wrong but sure · trainer is told</span>':'')+'</div>')+change+
    '<span class="src">Source: '+RULES[k.rule]+', rulebook v'+C.ver+'</span></div>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="nextC">Next claim</button>'+(!cur.twin?'<button class="btn ghost" id="twinC">Same claim, other client</button>':'')+'</div>';
   $('#nextC').onclick=function(){newCase(false);$('#caseCard').scrollIntoView&&$('#caseCard').scrollIntoView({block:'start'});};
@@ -678,7 +701,7 @@ function drawTrainer(){
   var card=function(x,hi){var L=x.L,ini=L.name.split(' ').map(function(p){return p[0];}).join('');
     var act=L.status==='released'?'<span class="pill go">Released</span>':L.assigned?'<span class="pill">Practising: '+RULES[L.assigned.rule]+' · '+L.assigned.left+' left</span>':x.f?'<button class="btn go wide" data-dr="'+L.id+'">Give 5 practice claims: '+RULES[weakest(L)]+'</button>':x.v.status==='awaiting'?'<span class="pill go">Ready for sign-off</span>':'<span class="pill">On track</span>';
     return '<div class="lc'+(hi?' hi':'')+'"><div class="person"><div class="av">'+esc(ini)+'</div><div style="flex:1"><b>'+esc(L.name)+'</b><div class="xs mute">'+PROC[L.proc]+' · day '+L.day+' · right on '+pc(x.v.s.acc)+' of recent claims</div></div></div>'+
-      (x.f?'<div class="why"><b>'+esc(x.f.t)+'.</b> '+esc(x.f.d)+'</div>':'<div style="height:10px"></div>')+act+'</div>';};
+      (x.f?'<div class="why"><b>'+esc(x.f.t)+'.</b> '+esc(x.f.d)+'<span class="ai">AI</span></div>':'<div style="height:10px"></div>')+act+'</div>';};
   $('#tList').innerHTML=(need.length?need.map(function(x){return card(x,true);}).join(''):'<p class="sm soft">Nobody needs you right now.</p>')+
     '<details class="more"><summary>Everyone else ('+rest.length+')</summary>'+rest.map(function(x){return card(x,false);}).join('')+'</details>';
   $$('[data-dr]').forEach(function(b){b.onclick=function(){var L=ST.learners[b.getAttribute('data-dr')];L.assigned={rule:weakest(L),left:5};save();toast('Sent 5 practice claims to '+L.name);drawTrainer();if(L.id==='M'&&cur&&!answered)newCase(false);tourCheck();};});
@@ -696,7 +719,7 @@ function drawSuper(){
   var rel=Ls.filter(function(x){return x.v.status==='released';}),tr=Ls.filter(function(x){return x.v.status==='training';});
   var ev=function(x){var L=x.L,v=x.v;return '<div class="lc hi"><div class="person"><div class="av">'+esc(L.name.split(' ').map(function(p){return p[0];}).join(''))+'</div><div><b>'+esc(L.name)+'</b><div class="xs mute">Complex claims · day '+L.day+'</div></div></div>'+
     '<div class="ev"><div class="ok"><b>'+pc(v.s.acc)+'</b><span>right, last 25 claims</span></div><div class="ok"><b>'+v.s.exc+'</b><span>proof cases right</span></div><div class="ok"><b>'+L.modules+'/14</b><span>required modules</span></div><div class="ok"><b>'+v.s.cw+'</b><span>wrong but sure, last 10</span></div></div>'+
-    '<div class="xs mute">Last mistake: '+(v.s.last?esc(RULES[v.s.last.rule])+' ('+esc(v.s.last.label||'')+')':'none')+'</div>'+
+    '<div class="xs mute"><span class="ai" style="margin:0 4px 0 0">AI</span>Summary · last mistake: '+(v.s.last?esc(RULES[v.s.last.rule])+' ('+esc(v.s.last.label||'')+')':'none')+'</div>'+
     '<button class="btn go wide" data-ap="'+L.id+'" style="margin-top:12px">Approve to work alone</button><button class="link" data-ho="'+L.id+'" style="width:100%;margin-top:4px">Not yet: give 5 more practice claims</button></div>';};
   $('#sList').innerHTML='<div class="lbl">Waiting for your sign-off ('+wait.length+')</div><div style="margin-top:10px">'+(wait.length?wait.map(ev).join(''):'<p class="sm soft">No one is waiting. People appear here when they meet the release rule.</p>')+'</div>'+
     '<details class="more"><summary>Released ('+rel.length+')</summary>'+rel.map(function(x){return '<p class="sm" style="padding:6px 0"><b>'+esc(x.L.name)+'</b> · '+PROC[x.L.proc].toLowerCase()+' · '+esc(x.L.rel.by.toLowerCase())+' on day '+x.L.rel.day+'</p>';}).join('')+'</details>'+
